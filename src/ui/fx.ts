@@ -34,9 +34,9 @@ export function pulse(sel: string, color = "#e9c34a") {
   if (!el || reduced()) return;
   el.animate(
     [
-      { transform: "scale(1)", boxShadow: `0 0 0 0 ${color}00` },
-      { transform: "scale(1.14)", boxShadow: `0 0 14px 2px ${color}`, offset: 0.35 },
-      { transform: "scale(1)", boxShadow: `0 0 0 0 ${color}00` },
+      { transform: "translateY(-50%) scale(1)", filter: `drop-shadow(0 0 0 ${color}00)` },
+      { transform: "translateY(-50%) scale(1.28) rotate(-6deg)", filter: `drop-shadow(0 0 8px ${color})`, offset: 0.35 },
+      { transform: "translateY(-50%) scale(1)", filter: `drop-shadow(0 0 0 ${color}00)` },
     ],
     { duration: 380, easing: "cubic-bezier(.2,1.6,.4,1)" },
   );

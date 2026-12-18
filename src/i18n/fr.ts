@@ -13,6 +13,17 @@ export const fr: Record<string, string> = {
   "hud.save": "Sauver",
   "hud.dock": "Quai d'arrivée ({n})",
   "hud.pause": "Pause",
+  "hud.money": "Crédits",
+  "hud.yesterday": "Hier {net}",
+  "hud.noReport": "Bilan ce soir",
+  "hud.max": "Max : {n}",
+  "hud.stockTitle": "Stock global : {used}/{cap}. Construisez des entrepôts pour l'agrandir.",
+  "hud.collection": "Collection",
+  "hud.collectionTitle": "Variétés découvertes : {found}/{total}",
+  "hud.collect": "Collecter",
+  "hud.ready": "{n} bâtiments à vider",
+  "hud.dayTitle": "Jour {day}, {time}",
+  "dock.rarity": "Raretés",
 
   // toolbar
   "tool.select": "Sélection",

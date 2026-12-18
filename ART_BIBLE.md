@@ -44,6 +44,27 @@ monospace numerals, French labels.
 - Product bubbles show the item icon + quantity; full buffers show a red “!”.
 - Ghost placement turns red with the reason when a building cannot be placed.
 
+## UI (0.3)
+
+“Riveted agro-steel”: mobile-game furniture made from the farm's materials.
+
+- **Plates**: blued steel gradient `#566679 → #3b4758 → #283241`, 3 px ink
+  outline `#0d1117`, 16 px radius, four rivets, hard 5 px drop.
+- **Window headers**: hazard stripes (`#f5bb34` / `#1c180e`) around an inset
+  steel title plate; close = red disc.
+- **Buttons**: candy gradient + bottom lip; green = buy / go, gold = selected,
+  red = danger, steel = neutral. Disabled = desaturated, never hidden.
+- **Numbers**: Lilita One with a 4 px ink stroke (`paint-order: stroke`) and
+  a 2 px drop. Body text: Signika 400–700.
+- **Resources**: track (dark well, colour fill showing the cap) + number +
+  48 px icon biting the right end + small caption above. Icons bounce when
+  items or coins land on them.
+- **Icons**: 16×16 flat regions auto-shaded by `tools/art/ui-icons.ts`
+  (lit top/left, shaded bottom/right, ink outline), shown at 2–3×.
+- Motion only answers the player (button press, panel open, landing items),
+  plus three idle cues that ask for action: the breathing *Collecter* button
+  when something is ready, the nudging dock alert, the red stock alarm.
+
 ## Pipeline & provenance
 
 Every sprite is **generated from code** in `tools/art/` and written to
@@ -60,5 +81,9 @@ Every sprite is **generated from code** in `tools/art/` and written to
   (segmented body for the fictional Lumen; glows like other fictional rarities).
   `tools/art/preview/new-animals.ts` renders a review sheet of those rows.
 
-No external image, font sprite or asset pack is used. `screenshots/sprite-sheet.png`
+- `ui-icons.ts` — the 18 HUD/dock icons (coin, crate, book, sun, moon, tools…),
+  drawn by hand as flat colour regions and shaded by code.
+
+No external image, font sprite or asset pack is used (the two UI fonts are
+OFL-licensed web fonts, see README). `screenshots/sprite-sheet.png`
 is a 3× preview of the generated sheets.

@@ -83,10 +83,13 @@ try {
   await page.click('[data-act="build"][data-id="pen"]');
   const box = await page.evaluate(() => {
     const hb = (window as any).hb;
+    const cam = hb.scene.cameras.main;
+    const p = cam.getWorldPoint(0, 0);
     for (let y = 48; y < 64; y++) for (let x = 48; x < 64; x++) if (hb.sim.canPlace("pen", x, y).ok) {
-      const cam = hb.scene.cameras.main;
-      const p = cam.getWorldPoint(0, 0);
-      return { x: (x * 16 + 8 - p.x) * cam.zoom, y: (y * 16 + 8 - p.y) * cam.zoom };
+      const sx = (x * 16 + 8 - p.x) * cam.zoom;
+      const sy = (y * 16 + 8 - p.y) * cam.zoom;
+      // skip spots hidden under HUD plates: the click must reach the canvas
+      if (document.elementFromPoint(sx, sy)?.tagName === "CANVAS") return { x: sx, y: sy };
     }
     return null;
   });

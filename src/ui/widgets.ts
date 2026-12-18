@@ -66,3 +66,12 @@ export function sparkline(values: number[], ref: number, w = 90, h = 22): string
 export function secs(ticks: number, tps: number): number {
   return Math.max(0, Math.ceil(ticks / tps));
 }
+
+/** Shaded pixel UI icon (HUD resources, dock buttons). */
+export function uiIcon(id: string, scale = 2): string {
+  const ui = (manifest as unknown as { ui: Record<string, number> }).ui;
+  const idx = ui[id] ?? 0;
+  const n = Object.keys(ui).length;
+  const s = 16 * scale;
+  return `<span class="sprite uic" style="width:${s}px;height:${s}px;background-image:url(assets/ui/icons.png);background-size:${n * s}px ${s}px;background-position:-${idx * s}px 0"></span>`;
+}

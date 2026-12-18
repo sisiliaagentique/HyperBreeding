@@ -13,7 +13,10 @@ import { morph } from "./morph";
 import { uiApi } from "./api";
 import { sfx, type SfxName } from "./audio";
 import { MoneyTicker, coinsToMoney, floatText, itemsToStock } from "./fx";
-import { bar, esc, itemIcon, rarityBadge, secs, sparkline, spriteHTML, starsHTML, varietyName } from "./widgets";
+import { bar, esc, itemIcon, rarityBadge, secs, sparkline, spriteHTML, starsHTML, uiIcon, varietyName } from "./widgets";
+
+/** Lilita One has no narrow no-break space: group digits with a plain space instead. */
+const hudNum = (n: number) => fmtNum(Math.floor(n)).replace(/[\u202f\u00a0]/g, " ");
 
 type PanelId = "market" | "animals" | "research" | "encyclopedia" | "production" | "settings" | "rarity" | "build" | null;
 
@@ -76,8 +79,8 @@ export class UI {
       const shown = this.money.shown;
       this.money.update(Math.floor(this.sim.state.money), now);
       if (this.money.shown !== shown) {
-        const m = document.querySelector("#hud [data-hud=money]");
-        if (m) m.textContent = fmtMoney(this.money.shown);
+        const m = document.querySelector("#hud [data-hud-num=money]");
+        if (m) m.textContent = hudNum(this.money.shown);
       }
       if (now - last > 250) {
         last = now;
@@ -454,6 +457,7 @@ export class UI {
       const cost = Number(/"cost":(\d+)/.exec(text)?.[1] ?? 0);
       const paid = text.startsWith("log.upkeepPaid");
       const net = earned - (paid ? cost : 0);
+      this.lastNet = net;
       this.toast(t("day.report", { earned: fmtNum(earned), cost: fmtNum(cost), net: `${net >= 0 ? "+" : "−"}${fmtNum(Math.abs(net))}` }), net >= 0 ? "sale" : "error");
       if (paid) return;
     }
@@ -476,56 +480,97 @@ export class UI {
 
   // ───────────────────────────── HUD ─────────────────────────────
 
+  /** buildings holding something "Collect all" would take */
+  private readyCount(): number {
+    const sim = this.sim;
+    let n = 0;
+    for (const b of Object.values(sim.state.buildings)) {
+      const k = sim.def(b).kind;
+      const buf = k === "machine" ? b.output : k === "enclosure" || k === "collector" ? b.buffer : null;
+      if (!buf) continue;
+      for (const q of Object.values(buf)) if (q > 0) { n++; break; }
+    }
+    return n;
+  }
+
+  /** CoC-style resource: capped track + stroked number + big icon overlapping its end */
+  private resBar(cls: string, icon: string, hudId: string, num: string, fill: number, cap: string, title: string): string {
+    return `<div class="res ${cls}" title="${esc(title)}">
+      <small class="res-cap">${cap}</small>
+      <div class="res-track"><span class="res-fill" style="width:${(Math.max(0, Math.min(1, fill)) * 100).toFixed(1)}%"></span><b class="num" data-hud-num="${hudId}">${num}</b></div>
+      <span class="res-ico" data-hud="${hudId}">${uiIcon(icon, 3)}</span>
+    </div>`;
+  }
+
+  private lastNet: number | null = null;
+
   private renderHUD() {
     const sim = this.sim;
     const s = sim.state;
     const hour = Math.floor(sim.clockHours);
     const min = Math.floor((sim.clockHours * 60) % 60);
+    const time = `${String(hour).padStart(2, "0")}:${String(min).padStart(2, "0")}`;
     const used = sim.inventoryUsed();
     const cap = sim.inventoryCapacity();
     const dock = sim.dockAnimals().length;
     const prog = sim.collectionProgress();
+    const ready = this.readyCount();
+    const isDay = hour >= 6 && hour < 20;
     const speeds = [0, 1, 2, 4]
-      .map((v) => `<button class="spd${s.speed === v ? " on" : ""}" data-act="speed" data-v="${v}" title="${v === 0 ? t("hud.pause") : `×${v}`}">${v === 0 ? "❚❚" : "▶".repeat(Math.min(3, v === 4 ? 3 : v))}</button>`)
+      .map((v) => `<button class="spd${s.speed === v ? " on" : ""}" data-act="speed" data-v="${v}" title="${v === 0 ? `${t("hud.pause")} (Espace)` : `×${v}`}">${v === 0 ? "❚❚" : `×${v}`}</button>`)
       .join("");
+    const net = this.lastNet;
+    const netTxt = net === null ? t("hud.noReport") : t("hud.yesterday", { net: `<span class="${net >= 0 ? "up" : "down"}">${net >= 0 ? "+" : "−"}${fmtNum(Math.abs(net))}</span>` });
+    const full = used / cap;
     morph(this.el("hud"), `
-      <div class="brand">HYPER<span>BREEDING</span></div>
-      <div class="stat money" data-hud="money" title="Crédits">${fmtMoney(this.money.shown)}</div>
-      <div class="stat">${t("hud.day", { day: sim.day })} · ${String(hour).padStart(2, "0")}:${String(min).padStart(2, "0")}</div>
-      <div class="stat ${used >= cap ? "bad" : ""}" data-hud="stock" title="Stock global">${t("hud.storage", { used, cap })} ${bar(used / cap, used >= cap ? "bad" : "")}</div>
-      <div class="stat" title="${t("enc.title")}">📖 ${prog.found}/${prog.total}</div>
-      ${dock ? `<button class="stat warn" data-act="focusDock">${t("hud.dock", { n: dock })}</button>` : ""}
-      <div class="grow"></div>
-      <button data-act="collectAll" title="C">${t("hud.collectAll")}</button>
-      <div class="speeds">${speeds}</div>
-      <button data-act="save">${t("hud.save")}</button>`);
+      <div class="hud-left">
+        <div class="clock" title="${esc(t("hud.dayTitle", { day: sim.day, time }))}">
+          <span class="clock-ico">${uiIcon(isDay ? "sun" : "moon", 2)}</span>
+          <div class="clock-txt"><b class="num">${t("hud.day", { day: sim.day })}</b><span class="time">${time}</span></div>
+          <span class="clock-prog"><span style="width:${((sim.clockHours / 24) * 100).toFixed(1)}%"></span></span>
+        </div>
+        <div class="speeds">${speeds}</div>
+      </div>
+      <div class="hud-right">
+        ${dock ? `<button class="alert-pill" data-act="focusDock" title="${esc(t("hud.dock", { n: dock }))}">${uiIcon("dock", 2)}<b class="num">${dock}</b></button>` : ""}
+        ${this.resBar("gold", "coin", "money", hudNum(this.money.shown), 1, netTxt, t("hud.money"))}
+        ${this.resBar(`stock${full >= 1 ? " full" : full >= 0.85 ? " near" : ""}`, "crate", "stock", hudNum(used), full, t("hud.max", { n: fmtNum(cap) }), t("hud.stockTitle", { used, cap }))}
+        ${this.resBar("coll", "book", "coll", `${prog.found}<small>/${prog.total}</small>`, prog.found / prog.total, t("hud.collection"), t("hud.collectionTitle", { found: prog.found, total: prog.total }))}
+        <div class="hud-btns">
+          <button class="round" data-act="save" title="${t("hud.save")}">${uiIcon("save", 2)}</button>
+          <button class="round${this.panel === "settings" ? " on" : ""}" data-act="panel" data-id="settings" title="${t("tool.settings")}">${uiIcon("settings", 2)}</button>
+        </div>
+      </div>
+      <button class="fab collect${ready ? "" : " idle"}" data-act="collectAll" title="${t("hud.collectAll")} (C)${ready ? ` · ${t("hud.ready", { n: ready })}` : ""}">
+        ${uiIcon("collect", 3)}<span class="fab-label">${t("hud.collect")}</span>
+        ${ready ? `<span class="badge num">${ready}</span>` : ""}
+      </button>
+      <div class="zoom"><button class="round" data-act="zoom" data-v="1" title="Zoom + (+)">+</button><button class="round" data-act="zoom" data-v="-1" title="Zoom − (-)">−</button></div>`);
   }
 
   private renderToolbar() {
     const tools: [string, string, string][] = [
-      ["select", "⬚", t("tool.select")],
-      ["build", "▦", t("tool.build")],
-      ["parcel", "⌗", t("tool.parcel")],
-      ["demolish", "✖", t("tool.demolish")],
+      ["select", "select", t("tool.select")],
+      ["build", "build", t("tool.build")],
+      ["parcel", "parcel", t("tool.parcel")],
+      ["demolish", "demolish", t("tool.demolish")],
     ];
-    const panels: [string, string, string][] = [
-      ["market", "¢", t("tool.market")],
-      ["animals", "♞", t("tool.animals")],
-      ["research", "⚗", t("tool.research")],
-      ["encyclopedia", "📖", t("tool.encyclopedia")],
-      ["production", "⚙", t("tool.production")],
-      ["rarity", "★", t("tool.rarity")],
-      ["settings", "☰", t("tool.settings")],
+    const panels: [string, string, string, string][] = [
+      ["market", "market", t("tool.market"), "M"],
+      ["animals", "animals", t("tool.animals"), ""],
+      ["research", "research", t("tool.research"), ""],
+      ["encyclopedia", "book", t("tool.encyclopedia"), "E"],
+      ["production", "production", t("tool.production"), ""],
+      ["rarity", "rarity", t("dock.rarity"), ""],
     ];
     const toolBtn = ([id, ic, label]: [string, string, string]) =>
       id === "build"
-        ? `<button class="${this.panel === "build" || store.tool === "build" ? "on" : ""}" data-act="panel" data-id="build" title="${label} (B)"><i>${ic}</i><span>${label}</span></button>`
-        : `<button class="${store.tool === id && this.panel !== "build" ? "on" : ""}" data-act="tool" data-id="${id}" title="${label}"><i>${ic}</i><span>${label}</span></button>`;
+        ? `<button class="dk${this.panel === "build" || store.tool === "build" ? " on" : ""}" data-act="panel" data-id="build" title="${label} (B)">${uiIcon(ic, 2)}<span class="dk-l">${label}</span></button>`
+        : `<button class="dk${store.tool === id && this.panel !== "build" ? " on" : ""}${id === "demolish" ? " red" : ""}" data-act="tool" data-id="${id}" title="${label}">${uiIcon(ic, 2)}<span class="dk-l">${label}</span></button>`;
     this.el("toolbar").innerHTML =
-      tools.map(toolBtn).join("") +
-      `<hr>` +
-      panels.map(([id, ic, label]) => `<button class="${this.panel === id ? "on" : ""}" data-act="panel" data-id="${id}" title="${label}"><i>${ic}</i><span>${label}</span></button>`).join("") +
-      `<hr><div class="zoom"><button data-act="zoom" data-v="1" title="Zoom +">+</button><button data-act="zoom" data-v="-1" title="Zoom −">−</button></div>`;
+      `<div class="dk-group">${tools.map(toolBtn).join("")}</div><span class="dk-sep"></span><div class="dk-group">` +
+      panels.map(([id, ic, label, key]) => `<button class="dk${this.panel === id ? " on" : ""}" data-act="panel" data-id="${id}" title="${label}${key ? ` (${key})` : ""}">${uiIcon(ic, 2)}<span class="dk-l">${label}</span></button>`).join("") +
+      `</div>`;
   }
 
   private renderGhostTip() {
@@ -556,13 +601,17 @@ export class UI {
     if (s.tutorialStep >= TUTORIAL_STEPS.length) {
       if (!el.dataset.done) {
         el.dataset.done = "1";
-        el.innerHTML = `<b>✔ ${t("tuto.done")}</b>`;
+        el.innerHTML = `<b class="obj-title">✔ ${t("tuto.done")}</b>`;
         setTimeout(() => el.classList.add("hidden"), 8000);
       }
       return;
     }
     const step = TUTORIAL_STEPS[s.tutorialStep];
-    const html = `<div class="row"><b>${t("tuto.title")} ${s.tutorialStep + 1}/${TUTORIAL_STEPS.length} — ${t(`tuto.${step.id}`)}</b><span class="grow"></span><button class="link" data-act="tutoSkip">${t("tuto.skip")}</button></div><div class="hint">${t(`tuto.${step.id}.hint`)} <span class="reward">+${step.reward} ¢</span></div>`;
+    const dots = TUTORIAL_STEPS.map((_, i) => `<i class="${i < s.tutorialStep ? "done" : i === s.tutorialStep ? "cur" : ""}"></i>`).join("");
+    const html = `<div class="obj-head"><span class="obj-tag">${t("tuto.title")} ${s.tutorialStep + 1}/${TUTORIAL_STEPS.length}</span><span class="grow"></span><button class="link" data-act="tutoSkip">${t("tuto.skip")}</button></div>
+      <b class="obj-title">${t(`tuto.${step.id}`)}</b>
+      <div class="hint">${t(`tuto.${step.id}.hint`)}</div>
+      <div class="obj-foot"><span class="obj-dots">${dots}</span><span class="reward">${uiIcon("coin", 1)}<b class="num">+${step.reward}</b></span></div>`;
     if (el.innerHTML !== html) el.innerHTML = html;
   }
 
@@ -691,9 +740,9 @@ export class UI {
       <div class="kv"><span>${t("insp.buffer")} (${Object.values(b.buffer).reduce((a, c) => a + c, 0)}/${sim.def(b).buffer})</span><span>${this.bufferList(b.buffer)}</span></div>
       <div class="row"><button class="primary" data-act="collect" data-id="${b.id}">${t("insp.collect")}</button></div>
       ${bl ? `<div class="sub">${t("insp.inProgress")}</div>${bl}` : ""}
+      ${breedBox}
       <div class="sub">${t("insp.animals")}</div>
-      <ul class="animals">${list || `<li class="muted">${t("insp.empty")}</li>`}</ul>
-      ${breedBox}`;
+      <ul class="animals">${list || `<li class="muted">${t("insp.empty")}</li>`}</ul>`;
   }
 
   private animalInspector(a: AnimalInstance): string {
@@ -738,6 +787,7 @@ export class UI {
 
   private renderPanel(force: boolean, keepFocus = false) {
     const el = this.el("panel");
+    document.body.classList.toggle("panel-open", !!this.panel);
     if (!this.panel) {
       el.classList.add("hidden");
       return;
@@ -763,6 +813,10 @@ export class UI {
     void keepFocus;
   }
 
+  private moneyPill(): string {
+    return `<span class="money-pill">${uiIcon("coin", 1)}<b class="num">${hudNum(this.sim.state.money)}</b></span>`;
+  }
+
   private frame(title: string, body: string, head = ""): string {
     return `<div class="phead"><h2>${title}</h2>${head}<button class="x" data-act="closePanel" title="${t("close")} (Échap)">✕</button></div><div class="pbody">${body}</div>`;
   }
@@ -779,7 +833,7 @@ export class UI {
         const unlocked = sim.isBuildingUnlocked(b.id);
         const img = b.kind === "conveyor" ? `<span class="bimg conv"></span>` : `<img class="bimg" src="assets/sprites/buildings/${b.id}.png" style="width:${Math.min(96, b.w * 16 * 2)}px">`;
         return `<button class="bcard ${unlocked ? "" : "locked"} ${sim.state.money < b.cost ? "poor" : ""}" ${unlocked ? `data-act="build" data-id="${b.id}"` : ""} title="${esc(b.description)}">
-          ${img}<b>${esc(b.name)}</b><span>${fmtMoney(b.cost)} · ${b.w}×${b.h}</span>
+          ${img}<b>${esc(b.name)}</b><span class="bprice">${uiIcon("coin", 1)}<b class="num">${hudNum(b.cost)}</b><small>${b.w}×${b.h}</small></span>
           ${unlocked ? `<small>${esc(b.description)}</small>` : `<small class="lock">🔒 ${t("build.locked", { name: sim.cat.res(b.research!).name })}</small>`}
         </button>`;
       })
@@ -810,7 +864,7 @@ export class UI {
       t("market.title"),
       `<p class="muted small">${t("market.explain")}</p>
       <table class="market"><thead><tr><th></th><th>${t("market.item")}</th><th>${t("market.stock")}</th><th>${t("market.price")}</th><th>${t("market.ref")}</th><th>${t("market.trend")}</th><th>${t("market.sell")}</th></tr></thead><tbody>${rows}</tbody></table>`,
-      `<span class="muted">${t("hud.storage", { used: sim.inventoryUsed(), cap: sim.inventoryCapacity() })}</span>`,
+      `<span class="money-pill">${uiIcon("crate", 1)}<b class="num">${sim.inventoryUsed()}<small>/${sim.inventoryCapacity()}</small></b></span>`,
     );
   }
 
@@ -869,7 +923,7 @@ export class UI {
             }).join("")
           : `<p class="muted">${t("insp.empty")}</p>`);
     }
-    return this.frame(t("shop.title"), `<div class="tabs">${tabs}</div>${body}`, `<span class="money">${fmtMoney(sim.state.money)}</span>`);
+    return this.frame(t("shop.title"), `<div class="tabs">${tabs}</div>${body}`, this.moneyPill());
   }
 
   private researchPanel(): string {
@@ -889,7 +943,7 @@ export class UI {
         </div>`;
       })
       .join("");
-    return this.frame(t("research.title"), `<div class="rgrid">${cards}</div>`, `<span class="money">${fmtMoney(sim.state.money)}</span>`);
+    return this.frame(t("research.title"), `<div class="rgrid">${cards}</div>`, this.moneyPill());
   }
 
   private encyclopediaPanel(): string {

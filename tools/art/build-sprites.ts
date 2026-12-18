@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { PixelCanvas, drawMatrix } from "./pixel";
 import { renderAnimalFrame } from "./animals";
 import { buildingSprite, conveyorFrame, decorTile, groundTile, T } from "./world";
+import { UI_ICONS, shadeIcon } from "./ui-icons";
 import varieties from "../../data/varieties/varieties.json";
 import species from "../../data/species/species.json";
 import buildings from "../../data/buildings/buildings.json";
@@ -68,9 +69,20 @@ async function main() {
   });
   sheet.save(join(OUT, "ui", "items.png"));
 
+  // ── UI icons (HUD resources, dock) ──
+  const uiIds = Object.keys(UI_ICONS);
+  const uiSheet = new PixelCanvas(T * uiIds.length, T);
+  const uiIndex: Record<string, number> = {};
+  uiIds.forEach((id, i) => {
+    uiIndex[id] = i;
+    uiSheet.blit(shadeIcon(UI_ICONS[id]), i * T, 0);
+  });
+  uiSheet.save(join(OUT, "ui", "icons.png"));
+  uiSheet.scaled(4).save(join(ROOT, "tools", "art", "preview", "ui-icons.png"));
+
   writeFileSync(
     join(OUT, "manifest.json"),
-    JSON.stringify({ tile: T, animals: { frames: 2, rows }, buildings: bmeta, items: iconIndex, decorCount: 7 }, null, 1),
+    JSON.stringify({ tile: T, animals: { frames: 2, rows }, buildings: bmeta, items: iconIndex, ui: uiIndex, decorCount: 7 }, null, 1),
   );
 
   // ── contact sheet for docs ──

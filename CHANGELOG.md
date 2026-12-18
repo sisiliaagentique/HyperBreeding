@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.3.0 — 2026-12-18
+
+### Changed
+- Whole interface redesigned in a chunky mobile-game style (“riveted
+  agro-steel”): blued steel plates with rivets, hazard-striped window headers,
+  3D candy buttons (green = buy/go, gold = selected, red = danger), round
+  close buttons, stroked display numbers.
+- Resources shown like strategy/tycoon mobile games, top right: capped tracks
+  with a fill gauge, a big stroked number and a large icon overlapping the end
+  — credits (with yesterday's net result), global stock (“Max : N”, turns
+  orange near full and flashes red when full) and collection progress.
+- Clock plate with sun/moon and a day-progress strip; speed buttons as a
+  segmented plate; save and settings as round buttons.
+- Bottom dock with pixel icons for every tool and window; a large round
+  “Collecter” button with a red badge counting buildings to empty.
+- Build menu is now a sideways-scrolling tray above the dock with price tags.
+- Objective card with step dots and coin reward; toasts in the top centre;
+  breeding odds shown above the animal list; panels open with a short pop.
+- Fonts: Lilita One (display) and Signika (text), bundled with the build.
+
+### Added
+- 18 shaded 16×16 UI icons drawn as flat regions and auto-shaded by
+  `tools/art/ui-icons.ts` (sheet `public/assets/ui/icons.png`).
+
+### Fixed
+- Screenshot smoke test now clicks a tile that is not covered by UI plates;
+  `window.hbSelect` debug hook exists again, so screenshot 03 shows an
+  inspector.
+
 ## 0.2.0 — 2026-12-18
 
 ### Added

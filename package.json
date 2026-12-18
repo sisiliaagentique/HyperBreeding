@@ -1,6 +1,6 @@
 {
   "name": "hyperbreeding",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Industrial pixel-art farming tycoon and creature-collection game",
   "license": "MIT",
@@ -19,6 +19,8 @@
     "screenshots": "tsx tools/screenshots.ts"
   },
   "dependencies": {
+    "@fontsource/lilita-one": "^5.3.1",
+    "@fontsource/signika": "^5.3.1",
     "phaser": "3.90.0"
   },
   "devDependencies": {

@@ -3,6 +3,10 @@
  * fixed-timestep simulation into Phaser's loop, autosaves.
  */
 import Phaser from "phaser";
+import "@fontsource/lilita-one/400.css";
+import "@fontsource/signika/400.css";
+import "@fontsource/signika/600.css";
+import "@fontsource/signika/700.css";
 import "./ui/style.css";
 import { loadDefaultCatalog } from "./core/catalog";
 import { Sim } from "./simulation/sim";
@@ -117,4 +121,5 @@ document.addEventListener("visibilitychange", () => {
 window.addEventListener("beforeunload", save);
 
 // debugging / automated smoke-test hooks
-(window as unknown as Record<string, unknown>).hb = { sim, scene, save, game, cat };
+(window as unknown as Record<string, unknown>).hb = { sim, scene, save, game, cat, store };
+(window as unknown as Record<string, unknown>).hbSelect = (id: string) => store.select({ kind: "building", id });

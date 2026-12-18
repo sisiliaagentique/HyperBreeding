@@ -139,5 +139,25 @@
   "quilt": 20,
   "lumen_cloth": 21
  },
+ "ui": {
+  "coin": 0,
+  "crate": 1,
+  "book": 2,
+  "sun": 3,
+  "moon": 4,
+  "select": 5,
+  "build": 6,
+  "parcel": 7,
+  "demolish": 8,
+  "market": 9,
+  "animals": 10,
+  "research": 11,
+  "production": 12,
+  "rarity": 13,
+  "settings": 14,
+  "collect": 15,
+  "save": 16,
+  "dock": 17
+ },
  "decorCount": 7
 }

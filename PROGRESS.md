@@ -111,3 +111,25 @@ A regular browser tab was not benchmarked.
 1. Human playtest and mid-game re-tune (storage upkeep or deeper processed markets).
 2. Belt splitters/filters and a multi-input machine UI (neon textile line).
 3. Complete English strings; touch controls; Electron desktop build.
+
+## 0.3 — interface redesign (2026-12-18)
+
+Commands run and observed results:
+
+- `npx tsc --noEmit` — clean.
+- `npm test` — 5 files, 61 tests passed.
+- `npm run build` — OK (JS 1.36 MB / 372 KB gzip; CSS 34 KB; fonts bundled).
+- `npm run screenshots` — 9 screenshots, smoke test “pen built through the UI
+  (1 → 2 buildings)”, no console errors. The smoke test now checks with
+  `elementFromPoint` that its click lands on the canvas, since the HUD plates
+  cover more of the screen than before.
+- Visual review at 1440×900, 900×640 and 800×666 (HUD, dock, market, animals,
+  research, encyclopedia, build tray, inspector, confirm dialog).
+- Played with real clicks in the browser pane on a new game: build pen
+  through the tray, buy a Prim'Holstein, collect with the round button (items
+  fly into the crate, badge clears), sell eggs at the market (+18 ¢ float,
+  coins into the credits track). Objective card advanced 1 → 3.
+
+Bugs found while playing and fixed: objective card stayed hidden after
+picking a building in the tray; dock icons vanished below 960 px (the label
+rule hid them too).
