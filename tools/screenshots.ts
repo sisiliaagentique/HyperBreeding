@@ -52,6 +52,12 @@ try {
   });
   await shot(page, "02-farm");
   await page.evaluate(() => {
+    const cam = (window as any).hb.scene.cameras.main;
+    cam.setZoom(3.3);
+    cam.centerOn(73.5 * 16, 56.2 * 16);
+  });
+  await shot(page, "10-new-species");
+  await page.evaluate(() => {
     const hb = (window as any).hb;
     const coop = Object.values(hb.sim.state.buildings).find((b: any) => b.type === "coop") as any;
     document.querySelector<HTMLElement>(`[data-id]`); // ensure UI exists

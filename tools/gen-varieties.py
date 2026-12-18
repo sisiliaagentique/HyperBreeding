@@ -1,6 +1,6 @@
 import json
 VAL={r: round(50*1.52**(r-1)/5)*5 for r in range(1,21)}
-M=dict(chicken=1.0,pig=1.15,sheep=1.2,cow=1.35,ostrich=1.4,capybara=1.3,bison=1.45,neolapin=1.45,duck=1.4,goat=1.3,alpaca=1.4,lumen=1.48)  # < 1.52 so value stays monotonic in global rank across species
+M=dict(chicken=1.0,pig=1.15,sheep=1.2,cow=1.35,ostrich=1.4,capybara=1.3,bison=1.45,neolapin=1.45,duck=1.4,goat=1.3,alpaca=1.4,lumen=1.48,turkey=1.25,goose=1.3,quail=1.1,guineafowl=1.15,donkey=1.35,horse=1.45,buffalo=1.4,rabbit=1.2,emu=1.45,peafowl=1.45,yak=1.45,reindeer=1.45,voltortue=1.48,meduson=1.48,salamandre=1.49)  # < 1.52 so value stays monotonic in global rank across species
 T=["yellow","red","blue","purple"]
 def rk(t,s): return T.index(t)*5+s
 V=[]
@@ -81,5 +81,80 @@ v("lumen_ambre","lumen","Lumen ambré",True,"red",4,"Espèce fictive de biolab :
 v("lumen_azur","lumen","Lumen azur",True,"blue",1,"Variété fictive : sa soie bleutée éclaire faiblement le labo la nuit.",L("#6ab0ff","#3a74c0","#bfe0ff","#1a2a6a","glow",glow="#9ccfff"),[dict(a="lumen_ambre",b="lumen_ambre",chance=0.0075)],merchant=False)
 v("lumen_nacre","lumen","Lumen nacré",True,"blue",5,"Variété fictive aux anneaux irisés comme l'intérieur d'un coquillage.",L("#f0e8f8","#b8a8d0","#ffffff","#ad72f8","prism",glow="#f0d8ff"),[dict(a="lumen_azur",b="lumen_azur",chance=0.0045)],merchant=False)
 v("lumen_diademe","lumen","Lumen Diadème",True,"purple",2,"Variété fictive légendaire : une couronne de filaments lumineux se dresse sur sa tête.",L("#2a1840","#160c24","#4a2e70","#ad72f8","spectral",glow="#d6b8ff"),[dict(a="lumen_nacre",b="lumen_nacre",chance=0.0006)],merchant=False)
+# ── 0.4 content ──
+# turkey
+v("dinde_bronze","turkey","Dinde bronzée",False,"yellow",1,"Race américaine classique au plumage bronze à reflets métalliques ; le mâle fait la roue.",L("#5a4232","#3a2a1e","#8a6a4a","#c83a3a","speckle",extra="#2f5a4a"))
+v("dinde_sologne","turkey","Dinde noire de Sologne",False,"yellow",3,"Race française ancienne au plumage noir à reflets verts, rustique et élevée en plein air.",L("#24262a","#141518","#3a4a44","#c83a3a"),[dict(a="dinde_bronze",b="dinde_bronze",chance=0.0625)])
+v("royal_palm","turkey","Royal Palm",False,"yellow",5,"Dinde ornementale américaine au plumage blanc finement liseré de noir.",L("#efebe2","#c4beb1","#ffffff","#c83a3a","woolpatch",extra="#1e1c1a"),[dict(a="dinde_sologne",b="dinde_sologne",chance=0.05)])
+v("bourbon_red","turkey","Bourbon Red",False,"red",2,"Race du Kentucky au plumage acajou, rémiges et queue blanches.",L("#8a3a22","#5e2414","#b0603a","#c83a3a","points",extra="#f0e8dc"),[dict(a="royal_palm",b="royal_palm",chance=0.039)])
+v("dindon_vitrail","turkey","Dindon Vitrail",True,"blue",1,"Variété fictive : sa roue est faite de plumes translucides colorées comme un vitrail.",L("#3a4a6a","#22304a","#6a86b0","#ff5a7a","prism",glow="#ffd0f0"),[dict(a="bourbon_red",b="bourbon_red",chance=0.0075)],merchant=False)
+# goose
+v("oie_toulouse","goose","Oie de Toulouse",False,"yellow",1,"Grande oie grise du Sud-Ouest, calme et lourde, élevée pour ses œufs et son duvet.",L("#8a8c88","#5e605c","#b8bab4","#e8902e","none"))
+v("oie_emden","goose","Oie d'Emden",False,"yellow",2,"Race allemande entièrement blanche, grande et rustique.",L("#f2f0ea","#c6c2b8","#ffffff","#e8902e"),[dict(a="oie_toulouse",b="oie_toulouse",chance=0.075)])
+v("oie_cygnoide","goose","Oie cygnoïde",False,"yellow",4,"Oie domestique d'Asie issue de l'oie cygnoïde, reconnaissable à la bosse sur le bec.",L("#b8a080","#8a7458","#d8c4a4","#2a2420","none"),[dict(a="oie_emden",b="oie_emden",chance=0.05)])
+v("oie_sebastopol","goose","Oie de Sébastopol",False,"red",3,"Race aux plumes frisées et bouclées qui retombent jusqu'au sol.",L("#f4f2ec","#cac6bc","#ffffff","#e8902e","curly"),[dict(a="oie_cygnoide",b="oie_cygnoide",chance=0.0234)])
+v("oie_nimbus","goose","Oie Nimbus",True,"blue",5,"Variété fictive au plumage vaporeux qui laisse derrière elle une traînée de brume.",L("#e4ecf6","#a8b8cc","#ffffff","#7ab8ff","fluffy",glow="#d8ecff"),[dict(a="oie_sebastopol",b="oie_sebastopol",chance=0.0045)],merchant=False)
+# quail
+v("caille_japon","quail","Caille du Japon",False,"yellow",1,"Petite caille domestique (Coturnix japonica) qui pond un œuf moucheté presque chaque jour.",L("#9a7a52","#6a5236","#c4a47a","#3a2a1a","speckle",extra="#4a3826"))
+v("caille_tuxedo","quail","Caille Tuxedo",False,"yellow",2,"Variété de couleur de la caille du Japon, dos sombre et poitrine blanche.",L("#2e2a26","#1a1816","#f0ebe0","#3a2a1a","points",extra="#f0ebe0"),[dict(a="caille_japon",b="caille_japon",chance=0.075)])
+v("caille_celadon","quail","Caille Céladon",False,"yellow",4,"Lignée de caille du Japon qui pond des œufs bleu-vert pâle.",L("#a89070","#786448","#ccb896","#7ac8b8","speckle",extra="#5a4a36"),[dict(a="caille_tuxedo",b="caille_tuxedo",chance=0.05)])
+v("caille_quartz","quail","Caille Quartz",True,"blue",2,"Variété fictive : plumes cristallines qui tintent légèrement quand elle s'ébroue.",L("#e8e0f4","#b0a4cc","#ffffff","#ad72f8","stars",glow="#e8d8ff"),[dict(a="caille_celadon",b="caille_celadon",chance=0.006)],merchant=False)
+# guineafowl
+v("pintade_perlee","guineafowl","Pintade grise perlée",False,"yellow",2,"Volaille d'origine africaine au plumage gris semé de points blancs, très bruyante et vigilante.",L("#4a4c54","#2e3036","#6a6c76","#3a8acc","spots",extra="#f0f0f0"))
+v("pintade_lavande","guineafowl","Pintade lavande",False,"yellow",4,"Variété de couleur gris lavande, toujours perlée de blanc.",L("#8a8aa4","#62627a","#aaaac4","#3a8acc","spots",extra="#f4f4ff"),[dict(a="pintade_perlee",b="pintade_perlee",chance=0.05)])
+v("pintade_blanche","guineafowl","Pintade blanche",False,"red",1,"Variété entièrement blanche, rare dans les basses-cours.",L("#f2f0ea","#c8c4ba","#ffffff","#d84a4a"),[dict(a="pintade_lavande",b="pintade_lavande",chance=0.039)])
+v("pintade_constellation","guineafowl","Pintade Constellation",True,"blue",3,"Variété fictive : chacune de ses perles brille comme une étoile.",L("#1e2244","#10132a","#343a70","#ffe6a0","stars",glow="#fff0c0"),[dict(a="pintade_blanche",b="pintade_blanche",chance=0.0045)],merchant=False)
+# donkey
+v("ane_provence","donkey","Âne de Provence",False,"yellow",2,"Race française gris tourterelle marquée d'une croix sombre sur le dos et les épaules.",L("#9a9088","#6e665e","#c0b8b0","#2a2420","none"))
+v("ane_cotentin","donkey","Âne du Cotentin",False,"yellow",3,"Race normande gris cendré, docile, à la croix de Saint-André bien marquée.",L("#8a8a8c","#5e5e62","#b0b0b4","#1e1e20","none"),[dict(a="ane_provence",b="ane_provence",chance=0.0625)])
+v("ane_miniature","donkey","Âne miniature méditerranéen",False,"yellow",4,"Petit âne originaire de Sicile et de Sardaigne, moins d'un mètre au garrot.",L("#7a6656","#54443a","#a08a78","#2a2420","none"),[dict(a="ane_cotentin",b="ane_cotentin",chance=0.05)])
+v("baudet_poitou","donkey","Baudet du Poitou",False,"red",2,"Grand âne français au poil long qui forme des cadenettes ; la race a frôlé l'extinction.",L("#4a3a2e","#2e241c","#6a5646","#c8b8a0","shaggy"),[dict(a="ane_miniature",b="ane_miniature",chance=0.039)])
+v("ane_comete","donkey","Âne Comète",True,"blue",2,"Variété fictive : sa crinière laisse une traînée lumineuse quand il trotte.",L("#d8dce8","#9aa0b4","#ffffff","#59c8ff","glow",glow="#a8e4ff"),[dict(a="baudet_poitou",b="baudet_poitou",chance=0.006)],merchant=False)
+# horse
+v("comtois","horse","Comtois",False,"yellow",3,"Cheval de trait du massif du Jura, robe alezane aux crins lavés presque blonds.",L("#8a4a26","#5e3018","#b06a3e","#efd8a0","points",extra="#efd8a0"))
+v("percheron","horse","Percheron",False,"yellow",5,"Cheval de trait du Perche, souvent gris pommelé, puissant et calme.",L("#b8b8bc","#86868c","#dcdce0","#3a3a40","spots",extra="#8a8a92"),[dict(a="comtois",b="comtois",chance=0.0625)])
+v("frison","horse","Frison",False,"red",2,"Race néerlandaise toujours noire, aux longs crins et aux fanons abondants.",L("#1e1c1e","#0e0d0e","#3a383c","#2a2a2e","none"),[dict(a="percheron",b="percheron",chance=0.039)])
+v("akhal_teke","horse","Akhal-Teké",False,"red",5,"Race du Turkménistan dont la robe a des reflets métalliques dorés.",L("#d8a84a","#a47822","#f4d080","#6a4a1a","glow",glow="#ffe8a0"),[dict(a="frison",b="frison",chance=0.0195)])
+v("cheval_nebuleuse","horse","Cheval Nébuleuse",True,"purple",2,"Variété fictive : une nébuleuse violette tourne lentement dans sa robe sombre.",L("#2a1e44","#160f28","#4a3a7a","#ff7ad8","aurora",glow="#e8b8ff"),[dict(a="akhal_teke",b="akhal_teke",chance=0.0006)],secret=True,merchant=False)
+# buffalo
+v("bufflonne_med","buffalo","Bufflonne méditerranéenne",False,"yellow",3,"Buffle d'eau élevé en Campanie pour le lait de la mozzarella di bufala.",L("#3a3634","#24201e","#56504c","#cfc6b4","none"))
+v("carabao","buffalo","Carabao",False,"yellow",5,"Buffle des marais des Philippines, animal de trait et symbole national.",L("#5a524e","#3a3432","#7a706a","#cfc6b4","none"),[dict(a="bufflonne_med",b="bufflonne_med",chance=0.0625)])
+v("murrah","buffalo","Murrah",False,"red",1,"Race laitière indienne noir de jais aux cornes enroulées en spirale serrée.",L("#141214","#080708","#2e2a2e","#bcb0a0","none"),[dict(a="carabao",b="carabao",chance=0.039)])
+v("buffle_obsidienne","buffalo","Buffle Obsidienne",True,"blue",5,"Variété fictive : cuir vitreux noir aux arêtes coupantes de lumière verte.",L("#1a2420","#0c1210","#2e4a40","#5affb0","aurora",glow="#8affc8"),[dict(a="murrah",b="murrah",chance=0.0045)],merchant=False)
+# rabbit
+v("fauve_bourgogne","rabbit","Fauve de Bourgogne",False,"yellow",1,"Race française rustique au pelage fauve uniforme.",L("#c8864a","#94602e","#e8aa6e","#e8a0a0"))
+v("angora_francais","rabbit","Angora français",False,"yellow",3,"Lapin à long poil soyeux, peigné ou épilé à la mue pour la fibre angora.",L("#f2eee6","#c8c2b6","#ffffff","#e8a0a0","fluffy"),[dict(a="fauve_bourgogne",b="fauve_bourgogne",chance=0.0625)])
+v("belier_francais","rabbit","Bélier français",False,"yellow",4,"Grand lapin aux oreilles tombantes, calme et lourd.",L("#8a7a6a","#5e5246","#ae9e8c","#4a3e34","spots",extra="#5e5246"),[dict(a="angora_francais",b="angora_francais",chance=0.05)])
+v("castor_rex","rabbit","Castor Rex",False,"red",1,"Mutation française au poil court, dense et velouté comme celui d'un castor.",L("#6a4a32","#46301e","#8e6a4c","#2a1a10","none"),[dict(a="belier_francais",b="belier_francais",chance=0.039)])
+v("lapin_opale","rabbit","Lapin Opale",True,"blue",3,"Variété fictive : pelage nacré qui change de teinte selon l'angle.",L("#e8f0f4","#a8bcc8","#ffffff","#ff9ad8","prism",glow="#f0e0ff"),[dict(a="castor_rex",b="castor_rex",chance=0.0045)],merchant=False)
+# emu
+v("emeu","emu","Émeu",False,"red",2,"Grand oiseau coureur d'Australie ; la femelle pond des œufs vert sombre.",L("#5a4a3a","#3a2e24","#7a6650","#3a5a8a","shaggy"))
+v("emeu_blanc","emu","Émeu blanc",False,"red",4,"Forme leucique rare de l'émeu, plumage blanc crème.",L("#eee8dc","#c4bcac","#ffffff","#8a9ab0","shaggy"),[dict(a="emeu",b="emeu",chance=0.039)])
+v("emeu_malachite","emu","Émeu Malachite",True,"blue",2,"Variété fictive aux plumes vert malachite veinées comme la pierre.",L("#2a7a5a","#1a523c","#4aa87e","#c8ffe0","aurora",glow="#8affc8"),[dict(a="emeu_blanc",b="emeu_blanc",chance=0.006)],merchant=False)
+# peafowl
+v("paon_bleu","peafowl","Paon bleu",False,"red",1,"Paon indien (Pavo cristatus) : le mâle renouvelle chaque année sa traîne ocellée à la mue.",L("#2a5aa8","#1a3a74","#4a8ad8","#e8c24a","none",extra="#2e7a4a"))
+v("paon_blanc","peafowl","Paon blanc",False,"red",3,"Forme leucique du paon bleu, entièrement blanche, ocelles en relief.",L("#f4f2ee","#ccc8c0","#ffffff","#e0dcd2"),[dict(a="paon_bleu",b="paon_bleu",chance=0.039)])
+v("paon_panache","peafowl","Paon panaché",False,"red",5,"Variété de couleur où le bleu du paon est taché de blanc.",L("#2a5aa8","#1a3a74","#4a8ad8","#3aa87a","patch",extra="#f4f2ee"),[dict(a="paon_blanc",b="paon_blanc",chance=0.0195)])
+v("paon_hologramme","peafowl","Paon Hologramme",True,"purple",3,"Variété fictive légendaire : sa traîne projette des images flottantes.",L("#c8f0ff","#70b0d8","#ffffff","#ff7ad8","prism",glow="#c0f0ff"),[dict(a="paon_panache",b="paon_panache",chance=0.0005)],secret=True,merchant=False)
+# yak
+v("yak","yak","Yak domestique",False,"red",1,"Bovin des hauts plateaux de l'Himalaya ; son sous-poil, le khullu, est très doux.",L("#3a2e26","#241c16","#5a4a3e","#d9cfb5","shaggy"))
+v("yak_blanc","yak","Yak blanc de Tianzhu",False,"red",3,"Population de yaks entièrement blancs du Gansu, en Chine.",L("#f0ece4","#c8c0b2","#ffffff","#8a8070","shaggy"),[dict(a="yak",b="yak",chance=0.039)])
+v("yak_glacier","yak","Yak Glacier",True,"blue",1,"Variété fictive : toison bleutée où se forment de petites stalactites de glace.",L("#bfe0f4","#80a8c8","#eaf6ff","#4d91ff","shaggy",glow="#bfe6ff"),[dict(a="yak_blanc",b="yak_blanc",chance=0.0075)],merchant=False)
+# reindeer
+v("renne","reindeer","Renne de toundra",False,"red",2,"Cervidé arctique dont les deux sexes portent des bois, perdus et repoussés chaque année.",L("#7a6250","#544234","#a08670","#efe6d4","points",extra="#efe6d4"))
+v("renne_blanc","reindeer","Renne blanc",False,"red",4,"Forme leucique rare du renne, presque entièrement blanche.",L("#eeeae2","#c6c0b4","#ffffff","#bcb2a0","none"),[dict(a="renne",b="renne",chance=0.039)])
+v("renne_boreal","reindeer","Renne Boréal",True,"blue",4,"Variété fictive : ses bois s'illuminent des couleurs d'une aurore boréale.",L("#4a5a7a","#2e3a54","#7088aa","#59ffb0","aurora",glow="#7dffc4"),[dict(a="renne_blanc",b="renne_blanc",chance=0.00375)],merchant=False)
+# voltortue (fictional, lab)
+v("voltortue_cuivre","voltortue","Voltortue cuivrée",True,"red",5,"Espèce fictive de biolab : tortue dont la carapace stocke une charge électrique douce.",L("#b8743a","#82501e","#e0a066","#4ad0ff","none"))
+v("voltortue_ion","voltortue","Voltortue ionique",True,"blue",3,"Variété fictive : des arcs bleutés courent entre les écailles de sa carapace.",L("#3a8ab0","#22607e","#6ac0e8","#c8f4ff","glow",glow="#9ce8ff"),[dict(a="voltortue_cuivre",b="voltortue_cuivre",chance=0.0045)],merchant=False)
+v("voltortue_plasma","voltortue","Voltortue Plasma",True,"purple",4,"Variété fictive légendaire : carapace de plasma contenu, chaude au toucher.",L("#c84ae0","#8a2aa0","#f08aff","#ffffff","spectral",glow="#f0b0ff"),[dict(a="voltortue_ion",b="voltortue_ion",chance=0.0005)],secret=True,merchant=False,auction=False)
+# meduson (fictional, lab)
+v("meduson_brume","meduson","Méduson brumeux",True,"red",4,"Espèce fictive de biolab : méduse terrestre qui flotte à un pas du sol en sécrétant une gelée.",L("#c8d8e8","#8aa0b8","#eef6ff","#ff9ac8","none",glow="#e0f0ff"))
+v("meduson_corail","meduson","Méduson corail",True,"blue",1,"Variété fictive aux filaments corail qui scintillent dans le noir.",L("#ff9a8a","#c8665a","#ffd0c4","#ffffff","glow",glow="#ffc0b0"),[dict(a="meduson_brume",b="meduson_brume",chance=0.0075)],merchant=False)
+v("meduson_abyssal","meduson","Méduson Abyssal",True,"purple",2,"Variété fictive : corps d'encre traversé de points lumineux comme les abysses.",L("#141a3a","#0a0e22","#2a3470","#5ae0ff","stars",glow="#8ae8ff"),[dict(a="meduson_corail",b="meduson_corail",chance=0.0006)],merchant=False)
+# salamandre (fictional, lab)
+v("salamandre_braise","salamandre","Salamandre braise",True,"red",3,"Espèce fictive de biolab : salamandre dont les écailles mues gardent la chaleur des heures.",L("#2a2220","#161210","#4a3a34","#ff7a2a","spots",extra="#ffb020"))
+v("salamandre_magma","salamandre","Salamandre magma",True,"blue",2,"Variété fictive : peau noire fendue de rivières de lave.",L("#3a1e16","#20100a","#5a3226","#ff5a1a","aurora",glow="#ff9a4a"),[dict(a="salamandre_braise",b="salamandre_braise",chance=0.006)],merchant=False)
+v("salamandre_solaire","salamandre","Salamandre Solaire",True,"purple",5,"Variété fictive ultime : elle brille comme une petite étoile et réchauffe tout le labo.",L("#ffd84a","#e0a020","#fff4b0","#ff6a2a","glow",glow="#fff0a0"),[dict(a="salamandre_magma",b="salamandre_magma",chance=0.0004)],secret=True,merchant=False,auction=False)
 json.dump(dict(schemaVersion=1,varieties=V),open("data/varieties/varieties.json","w"),ensure_ascii=False,indent=1)
 ranks=sorted(set(rk(x["tier"],x["stars"]) for x in V)); print(len(V), ranks==list(range(1,21)))

@@ -11,6 +11,11 @@
     {"id": "goat_cheese", "name": "Affinage de fromage de chèvre", "inputs": [{"itemId": "goat_milk", "qty": 3}], "outputs": [{"itemId": "goat_cheese", "qty": 1}], "seconds": 16},
     {"id": "spin_alpaca", "name": "Filage d'alpaga", "inputs": [{"itemId": "alpaca_fiber", "qty": 2}], "outputs": [{"itemId": "premium_textile", "qty": 1}], "seconds": 16},
     {"id": "weave_lumen", "name": "Tissage lumen", "inputs": [{"itemId": "lumen_silk", "qty": 2}], "outputs": [{"itemId": "lumen_cloth", "qty": 1}], "seconds": 22},
-    {"id": "stuff_quilt", "name": "Garnissage de couette", "inputs": [{"itemId": "down", "qty": 4}, {"itemId": "textile", "qty": 1}], "outputs": [{"itemId": "quilt", "qty": 1}], "seconds": 18}
+    {"id": "stuff_quilt", "name": "Garnissage de couette", "inputs": [{"itemId": "down", "qty": 4}, {"itemId": "textile", "qty": 1}], "outputs": [{"itemId": "quilt", "qty": 1}], "seconds": 18},
+    {"id": "pack_quail_eggs", "name": "Emballage d'œufs de caille", "inputs": [{"itemId": "quail_egg", "qty": 12}], "outputs": [{"itemId": "egg_box", "qty": 1}], "seconds": 8},
+    {"id": "mozzarella", "name": "Filage de mozzarella", "inputs": [{"itemId": "buffalo_milk", "qty": 3}], "outputs": [{"itemId": "mozzarella", "qty": 1}], "seconds": 16},
+    {"id": "donkey_soap", "name": "Saponification au lait d'ânesse", "inputs": [{"itemId": "donkey_milk", "qty": 2}], "outputs": [{"itemId": "donkey_soap", "qty": 1}], "seconds": 18},
+    {"id": "spin_angora", "name": "Filage d'angora", "inputs": [{"itemId": "angora", "qty": 6}], "outputs": [{"itemId": "premium_textile", "qty": 1}], "seconds": 18},
+    {"id": "spin_yak", "name": "Filage de duvet de yak", "inputs": [{"itemId": "yak_down", "qty": 2}], "outputs": [{"itemId": "premium_textile", "qty": 1}], "seconds": 18}
   ]
 }

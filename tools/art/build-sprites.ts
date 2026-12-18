@@ -56,6 +56,9 @@ async function main() {
   if (existsSync(iconFile)) icons = (await import(iconFile)).ITEM_ICONS;
   const iconFile2 = join(ROOT, "tools", "art", "codex", "items2.ts");
   if (existsSync(iconFile2)) icons = { ...icons, ...(await import(iconFile2)).ITEM_ICONS_2 };
+  const codexCount = Object.keys(icons).length;
+  const handIcons = (await import(join(ROOT, "tools", "art", "items3.ts"))).ITEM_ICONS_3;
+  icons = { ...icons, ...handIcons };
   const itemList = items.items.map((i) => i.id);
   const sheet = new PixelCanvas(T * itemList.length, T);
   const iconIndex: Record<string, number> = {};
@@ -68,6 +71,7 @@ async function main() {
     sheet.blit(c, i * T, 0);
   });
   sheet.save(join(OUT, "ui", "items.png"));
+  sheet.scaled(4).save(join(ROOT, "tools", "art", "preview", "items.png"));
 
   // ── UI icons (HUD resources, dock) ──
   const uiIds = Object.keys(UI_ICONS);
@@ -106,7 +110,7 @@ async function main() {
   const neon = V.findIndex((v) => v.id === "poule_neon");
   fav.blit(renderAnimalFrame(fam[V[neon].speciesId], V[neon].look, 0, neon + 1), 0, 0);
   fav.scaled(2).save(join(ROOT, "public", "favicon.png"));
-  console.log(`sprites: ${V.length} varieties, ${Object.keys(bmeta).length} buildings, ${itemList.length} icons (${Object.keys(icons).length} from Codex batch)`);
+  console.log(`sprites: ${V.length} varieties, ${Object.keys(bmeta).length} buildings, ${itemList.length} icons (${codexCount} from Codex batch, ${Object.keys(handIcons).length} hand-authored, ${itemList.length - Object.keys(icons).length} fallback)`);
 }
 
 function fallbackIcon(c: PixelCanvas, i: number) {

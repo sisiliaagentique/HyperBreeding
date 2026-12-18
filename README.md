@@ -10,6 +10,7 @@ processing machines. Mouse-driven, playable in the browser, interface in French.
 | | |
 |---|---|
 | ![Industry line](screenshots/03-industry-line.png) | ![Encyclopedia](screenshots/05-encyclopedia-detail.png) |
+| ![0.4 species: turkeys, geese, horses, buffalo, yak, peafowl, emu, reindeer, lab species](screenshots/10-new-species.png) | ![Research](screenshots/09-research.png) |
 | ![Rarity guide](screenshots/06-rarity-guide.png) | ![Production](screenshots/08-production.png) |
 
 *Screenshots are captured automatically by `npm run screenshots` from a staged
@@ -30,11 +31,17 @@ npm run dev        # http://localhost:5178
 - **20-rank rarity system** — Jaune ● / Rouge ▲ / Bleu ◆ / Violet ✦ × 1–5 stars.
   One star of a higher tier always outranks five stars of the tier below.
   Colour is never the only signal (symbol + stars + “Rang n/20”).
-- **56 varieties of 12 species** — real breeds with factual descriptions
+- **115 varieties of 27 species** — real breeds with factual descriptions
   (Marans, Ayam Cemani, Highland, Mangalica, Nez noir du Valais, canard de
-  Rouen, chèvre col noir du Valais, alpaga Suri, bison des bois…) and clearly
-  labelled fictional ones (Poule Néon, Vache Aurore, Néolapin, larves Lumen…),
-  four of them secret.
+  Rouen, chèvre col noir du Valais, alpaga Suri, bison des bois, dinde noire
+  de Sologne, oie de Sébastopol, baudet du Poitou, Comtois, Frison,
+  Akhal-Teké, buffle Murrah, Angora français, yak blanc de Tianzhu…) and
+  clearly labelled fictional ones (Poule Néon, Vache Aurore, Néolapin, larves
+  Lumen, Voltortue, Méduson, Salamandre braise…), eight of them secret.
+- **Species by habitat** — coop: hen, duck, turkey, goose, quail, guineafowl,
+  rabbit; livestock pen: cow, pig, sheep, goat, bison, donkey, horse, water
+  buffalo, yak; exotic pen: ostrich, capybara, alpaca, emu, peafowl, reindeer;
+  bio-lab: Néolapin, Lumen, Voltortue, Méduson, Salamandre braise.
 - **Breeding with visible odds** — mutation table per pair, research
   multipliers, a pity counter, cooldowns, babies that grow up.
 - **Economy** — dynamic market with saturation and drift, coop shop, daily

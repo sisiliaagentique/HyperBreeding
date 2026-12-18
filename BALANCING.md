@@ -28,10 +28,10 @@ The bots are deliberately simple and only use the public commands the UI calls.
 | First animal pays for itself | 2–3 days | hen 60 ¢, nets ≈34 ¢/day before saturation | ✓ |
 | First parcel | day 15–25 for an active player | casual 21–23, industrial 17–20, breeder 17–22 | ✓ |
 | Idle never soft-locks, earns a floor | > 0, no aid needed | ≈90 ¢/day, 0 aid | ✓ |
-| First red variety (active breeder) | day 25–35 | 0.2: day 31–62 (median ≈45, 12 seeds) | ✗ slow |
-| First blue variety (active breeder) | day 60–110 | 0.2: day 67–119 on 6/12 seeds, none by day 120 on 6/12 | ✗ only half the runs |
+| First red variety (active breeder) | day 25–35 | 0.4: day 31–52 (median ≈40, 12 seeds) | ~ still a little slow |
+| First blue variety (active breeder) | day 60–110 | 0.4: day 76–118 on 11/12 seeds (median ≈93) | ✓ mostly (0.2: 6/12) |
 | First purple | not within 120 days by breeding (endgame / auction) | none | ✓ by design |
-| Automation worth building | industrial ≥ casual by day 120 | 0.2: 44 k vs 293 k net worth | ✗ raw-goods spam still wins |
+| Automation worth building | industrial ≥ casual by day 120 | 0.4: 65 k vs 310 k net worth | ✗ raw-goods spam still wins |
 
 ## Iterations (evidence → change)
 
@@ -51,6 +51,14 @@ The bots are deliberately simple and only use the public commands the UI calls.
 | 7 | Industrial net worth fell from 175 k to 41 k. `--diag` showed ducks bought into line coops: the collector put duck eggs and down on the egg belt and the packer refused them (belt jammed). A human hits the same wall. | Game: collector **item filter** + jam hints in the inspector. Bot: filters line collectors to hen eggs. |
 | 8 | Comparing with 0.1 via `--diag`: the 0.1 industrial “175 k” was mostly 2 000+ eggs/wool/milk hoarded in 27 warehouses, valued in net worth (it had 19.7 k cash). In 0.2 the bot sells across more markets and holds little stock; at ≈645 animals upkeep (≈3–4 k/day) eats what saturated markets pay. | No rule change; documented. The game now shows a **daily sales vs upkeep toast** so a player sees this plateau. Bot rules (skip unprofitable animals, storage first) produced identical numbers on these seeds — the plateau is market saturation, not bot waste. |
 | 9 | Breeder bot, 12 seeds: first red ≈ day 45, first blue on 6/12 seeds by day 120 (0.1 had 4/4 at day 99–104 on 4 seeds). With the 0.1 coop stock (no ducks/goats) the 4-seed run reached blue on 2/4 — part dilution over more species, part seed noise. | Tried red → blue ×1.2, then yellow → red ×1.25 + red → blue ×1.5, on the same 12 seeds: no measurable gain (still ≈6/12 blue; ×1.2 was byte-identical). **Reverted** to the 0.1 odds: the bot's pairing, not the odds, is the bottleneck. Needs a human playtest. |
+
+### 0.4.0 — 15 more species (27 species, 115 varieties)
+
+| # | Observation | Change |
+|---|---|---|
+| 10 | Payback check of every entry variety (price ÷ net income per day at reference prices): the Toulouse goose paid back in 1.67 days at the merchant vs 1.99 for the Leghorn, so it would replace hens in the coop. All other new farm species land between 2.3 and 4.4 days; exotic and lab species between 12.7 and 38.5 days, like the 0.1–0.2 ones. | Goose egg cycle 50 → 55 s, down 120 → 150 s → 2.06 days. |
+| 11 | With 20 farm species unlocked from the start, a uniform merchant pick almost never shows the next rarity of the species the player breeds (the 0.2 breeding-pace problem, iteration 9, gets worse). | Merchant **leans to owned species**: each offer has a 50 % chance (`merchant.ownedSpeciesBias`) of being drawn only from species already on the farm. Breeder, 12 seeds: first blue on **11/12** seeds (day 76–118) vs 6/12 in 0.2; first red median ≈40 vs ≈45. Casual 310 k, industrial 65 k (0.2: 293 k, 44 k). |
+| 12 | Tried adding five new breeds (quail, turkey, goose, rabbit, donkey) to the always-available coop shop. Breeder: blue on 9/12 seeds. Casual collapsed to 43 k: `--diag` showed it buying every species whose output still sold above upkeep (214 goats, 137 pigs, 60 donkeys, no warehouses), so upkeep ate the margin and it stopped buying parcels (7 vs 14). | **Reverted**: the coop shop keeps its six staple breeds. The new farm species reach the player through the merchant's other half (uniform over all unlocked species). |
 
 ## Rarity odds (current catalog)
 
@@ -78,6 +86,9 @@ genetics II ×1.5). Full table: `docs/balance-report.md`.
    (≈25 k each); fine as a sink, but late parcels feel punitive.
 4. Industrial bot only uses the egg line; dairy/textile/biogas/down/lumen chains
    are covered by unit tests, not by the balance bots.
-5. **Breeding pace regressed with more species** (iteration 9). A focused human
-   should beat the bot; if not, the lever is probably the merchant (more red
-   offers of the species you already breed) rather than raw odds.
+5. **Breeding pace** was fixed by the merchant lean (iteration 11). First red
+   is still ≈5 days later than the target.
+6. **Wide-catalog over-buying** (iteration 12): a player who buys every
+   species that still pays its upkeep ends up with hundreds of low-margin
+   animals. The daily sales vs upkeep toast shows it, but nothing stops it;
+   candidate fix: upkeep that grows with herd size per species.

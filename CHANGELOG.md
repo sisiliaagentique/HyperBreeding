@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.4.0 — 2026-12-18
+
+### Added
+- 15 species, 59 varieties (115 in total, all 20 ranks still covered):
+  - coop: turkey, goose, quail, guineafowl, rabbit;
+  - livestock pen: donkey, horse, water buffalo, yak;
+  - exotic pen: emu, peafowl, reindeer;
+  - bio-lab (fictional): Voltortue, Méduson, Salamandre braise.
+- 13 products: goose, quail and emu eggs, angora, donkey and buffalo milk,
+  horsehair, yak down, peacock feathers, shed antlers, biocells, star jelly,
+  ember scales; 2 processed goods: buffalo mozzarella and donkey-milk soap.
+- 5 recipes on existing machines: quail eggs → egg carton (packer),
+  mozzarella and soap (dairy), angora and yak down → premium textile (mill).
+- 3 research nodes: Volières exotiques (emu, peafowl), Faune des toundras
+  (yak, reindeer), Bio-ingénierie (the three lab species).
+- 13 new animal sprite families and 15 new item icons (hand-authored).
+- The showcase farm (`?showcase`) shows the new species.
+
+### Changed
+- Travelling merchant: half of the offers (`merchant.ownedSpeciesBias`) are
+  drawn from species already on the farm, so the rarer breeds of what you
+  raise still turn up now that 20 species are unlocked at the start. The
+  other half is drawn from every unlocked species, which is how the new farm
+  species show up from day 1. The coop shop keeps its six staple breeds
+  (adding the new ones there made the balance bots worse; see BALANCING.md).
+- Goose tuned so it does not out-earn the hen in the coop (egg cycle
+  50 → 55 s, down 120 → 150 s).
+
 ## 0.3.0 — 2026-12-18
 
 ### Changed

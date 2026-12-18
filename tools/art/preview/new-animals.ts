@@ -1,7 +1,7 @@
 import { PNG } from "pngjs"; import fs from "node:fs";
 const s = PNG.sync.read(fs.readFileSync("public/assets/sprites/animals.png"));
 const V = JSON.parse(fs.readFileSync("data/varieties/varieties.json","utf8")).varieties;
-const start = V.findIndex((v:any)=>v.speciesId==="duck"); const rows = V.length - start;
+const start = V.findIndex((v:any)=>v.speciesId===(process.argv[3]||"duck")); const rows = V.length - start;
 const k = 6, cols = 6, cw = 34;
 const o = new PNG({ width: cols*cw*k/2, height: Math.ceil(rows/cols)*18*k });
 for (let i=0;i<o.data.length;i+=4){o.data[i]=58;o.data[i+1]=66;o.data[i+2]=52;o.data[i+3]=255;}

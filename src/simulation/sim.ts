@@ -906,17 +906,29 @@ export class Sim {
 
   // ───────────────────────────── merchant & auctions ─────────────────────────────
 
-  private tierPool(tier: RarityTier, flag: "merchant" | "auction"): VarietyDef[] {
+  private tierPool(tier: RarityTier, flag: "merchant" | "auction", only?: Set<string>): VarietyDef[] {
     return [...this.cat.varieties.values()].filter(
-      (v) => v.tier === tier && v[flag] && this.effects.species.has(v.speciesId) && (!v.secret || this.state.encyclopedia[v.id]?.discovered),
+      (v) =>
+        v.tier === tier &&
+        v[flag] &&
+        this.effects.species.has(v.speciesId) &&
+        (!only || only.has(v.speciesId)) &&
+        (!v.secret || this.state.encyclopedia[v.id]?.discovered),
     );
   }
 
-  private pickByTier(weights: Record<string, number>, flag: "merchant" | "auction"): VarietyDef | null {
-    const tiers = RARITY_TIERS.filter((t) => (weights[t] ?? 0) > 0 && this.tierPool(t, flag).length > 0);
+  private pickByTier(weights: Record<string, number>, flag: "merchant" | "auction", only?: Set<string>): VarietyDef | null {
+    const tiers = RARITY_TIERS.filter((t) => (weights[t] ?? 0) > 0 && this.tierPool(t, flag, only).length > 0);
     if (tiers.length === 0) return null;
     const tier = weightedPick(this.state.rng, tiers, (t) => weights[t]);
-    return pick(this.state.rng, this.tierPool(tier, flag));
+    return pick(this.state.rng, this.tierPool(tier, flag, only));
+  }
+
+  /** Species the player currently keeps (the merchant leans towards these). */
+  ownedSpecies(): Set<string> {
+    const out = new Set<string>();
+    for (const a of Object.values(this.state.animals)) out.add(this.cat.speciesOf(a.varietyId).id);
+    return out;
   }
 
   refreshMerchant() {
@@ -924,8 +936,12 @@ export class Sim {
     const bal = this.cat.balance.merchant;
     const n = bal.offers + this.effects.merchantOffers;
     s.merchant.offers = [];
+    // With many species unlocked, a uniform pick rarely shows the species you
+    // breed; part of the offers lean towards the species already on the farm.
+    const owned = this.ownedSpecies();
     for (let i = 0; i < n; i++) {
-      const v = this.pickByTier(bal.tierWeights, "merchant");
+      const lean = owned.size > 0 && next(s.rng) < bal.ownedSpeciesBias;
+      const v = (lean ? this.pickByTier(bal.tierWeights, "merchant", owned) : null) ?? this.pickByTier(bal.tierWeights, "merchant");
       if (!v) break;
       const price = Math.round(v.baseValue * bal.markup * range(s.rng, 0.92, 1.15));
       s.merchant.offers.push({ varietyId: v.id, price, sold: false });

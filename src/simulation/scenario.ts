@@ -54,7 +54,7 @@ export function showcaseFarm(cat: Catalog, seed = 7): Sim {
   const sim = Sim.newGame(cat, seed);
   sim.skipTutorial();
   sim.state.money = 1e9;
-  for (const r of ["automation_1", "husbandry", "genetics_1", "exotic_fauna", "biolab", "merchant_network", "dairy_processing"]) sim.doResearch(r);
+  for (const r of ["automation_1", "husbandry", "genetics_1", "exotic_fauna", "biolab", "merchant_network", "dairy_processing", "aviary", "tundra", "bioengineering"]) sim.doResearch(r);
   const coop = Object.values(sim.state.buildings).find((b) => b.type === "coop")!;
   const place = (type: string, x: number, y: number, dir: 0 | 1 | 2 | 3 = 0) => {
     const r = sim.build(type, x, y, dir);
@@ -107,6 +107,27 @@ export function showcaseFarm(cat: Catalog, seed = 7): Sim {
   add("alpaga_givre", exotic.id);
   add("lumen_ambre", lab.id);
   add("lumen_azur", lab.id);
+  // 0.4 content: a second coop, a horse/buffalo pen, tundra + aviary pen and a bio-engineering lab
+  const coop2 = place("coop", 71, 49);
+  add("dinde_bronze", coop2.id);
+  add("oie_sebastopol", coop2.id);
+  add("caille_japon", coop2.id, 2);
+  add("pintade_constellation", coop2.id);
+  add("lapin_opale", coop2.id);
+  const horses = place("pen", 71, 53);
+  add("comtois", horses.id);
+  add("akhal_teke", horses.id);
+  add("baudet_poitou", horses.id);
+  add("murrah", horses.id);
+  add("yak_glacier", horses.id);
+  const aviary = place("exotic", 75, 53);
+  add("paon_bleu", aviary.id);
+  add("emeu", aviary.id);
+  add("renne_boreal", aviary.id);
+  const lab2 = place("lab", 71, 58);
+  add("voltortue_ion", lab2.id);
+  add("meduson_corail", lab2.id);
+  add("salamandre_magma", lab2.id);
   sim.tick(sim.tps * 150);
   sim.state.money = 12_480;
   return sim;

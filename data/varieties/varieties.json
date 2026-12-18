@@ -1493,6 +1493,1544 @@
     }
    ],
    "description": "Variété fictive légendaire : une couronne de filaments lumineux se dresse sur sa tête."
+  },
+  {
+   "id": "dinde_bronze",
+   "speciesId": "turkey",
+   "displayName": "Dinde bronzée",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 1,
+   "baseValue": 60,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#5a4232",
+    "shade": "#3a2a1e",
+    "light": "#8a6a4a",
+    "accent": "#c83a3a",
+    "pattern": "speckle",
+    "extra": "#2f5a4a"
+   },
+   "mutationSources": [],
+   "description": "Race américaine classique au plumage bronze à reflets métalliques ; le mâle fait la roue."
+  },
+  {
+   "id": "dinde_sologne",
+   "speciesId": "turkey",
+   "displayName": "Dinde noire de Sologne",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 3,
+   "baseValue": 145,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#24262a",
+    "shade": "#141518",
+    "light": "#3a4a44",
+    "accent": "#c83a3a",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "dinde_bronze",
+     "b": "dinde_bronze",
+     "chance": 0.0625
+    }
+   ],
+   "description": "Race française ancienne au plumage noir à reflets verts, rustique et élevée en plein air."
+  },
+  {
+   "id": "royal_palm",
+   "speciesId": "turkey",
+   "displayName": "Royal Palm",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 5,
+   "baseValue": 330,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#efebe2",
+    "shade": "#c4beb1",
+    "light": "#ffffff",
+    "accent": "#c83a3a",
+    "pattern": "woolpatch",
+    "extra": "#1e1c1a"
+   },
+   "mutationSources": [
+    {
+     "a": "dinde_sologne",
+     "b": "dinde_sologne",
+     "chance": 0.05
+    }
+   ],
+   "description": "Dinde ornementale américaine au plumage blanc finement liseré de noir."
+  },
+  {
+   "id": "bourbon_red",
+   "speciesId": "turkey",
+   "displayName": "Bourbon Red",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 2,
+   "baseValue": 770,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#8a3a22",
+    "shade": "#5e2414",
+    "light": "#b0603a",
+    "accent": "#c83a3a",
+    "pattern": "points",
+    "extra": "#f0e8dc"
+   },
+   "mutationSources": [
+    {
+     "a": "royal_palm",
+     "b": "royal_palm",
+     "chance": 0.039
+    }
+   ],
+   "description": "Race du Kentucky au plumage acajou, rémiges et queue blanches."
+  },
+  {
+   "id": "dindon_vitrail",
+   "speciesId": "turkey",
+   "displayName": "Dindon Vitrail",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 1,
+   "baseValue": 4110,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#3a4a6a",
+    "shade": "#22304a",
+    "light": "#6a86b0",
+    "accent": "#ff5a7a",
+    "pattern": "prism",
+    "glow": "#ffd0f0"
+   },
+   "mutationSources": [
+    {
+     "a": "bourbon_red",
+     "b": "bourbon_red",
+     "chance": 0.0075
+    }
+   ],
+   "description": "Variété fictive : sa roue est faite de plumes translucides colorées comme un vitrail."
+  },
+  {
+   "id": "oie_toulouse",
+   "speciesId": "goose",
+   "displayName": "Oie de Toulouse",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 1,
+   "baseValue": 65,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#8a8c88",
+    "shade": "#5e605c",
+    "light": "#b8bab4",
+    "accent": "#e8902e",
+    "pattern": "none"
+   },
+   "mutationSources": [],
+   "description": "Grande oie grise du Sud-Ouest, calme et lourde, élevée pour ses œufs et son duvet."
+  },
+  {
+   "id": "oie_emden",
+   "speciesId": "goose",
+   "displayName": "Oie d'Emden",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 2,
+   "baseValue": 100,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f2f0ea",
+    "shade": "#c6c2b8",
+    "light": "#ffffff",
+    "accent": "#e8902e",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "oie_toulouse",
+     "b": "oie_toulouse",
+     "chance": 0.075
+    }
+   ],
+   "description": "Race allemande entièrement blanche, grande et rustique."
+  },
+  {
+   "id": "oie_cygnoide",
+   "speciesId": "goose",
+   "displayName": "Oie cygnoïde",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 4,
+   "baseValue": 230,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#b8a080",
+    "shade": "#8a7458",
+    "light": "#d8c4a4",
+    "accent": "#2a2420",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "oie_emden",
+     "b": "oie_emden",
+     "chance": 0.05
+    }
+   ],
+   "description": "Oie domestique d'Asie issue de l'oie cygnoïde, reconnaissable à la bosse sur le bec."
+  },
+  {
+   "id": "oie_sebastopol",
+   "speciesId": "goose",
+   "displayName": "Oie de Sébastopol",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 3,
+   "baseValue": 1215,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f4f2ec",
+    "shade": "#cac6bc",
+    "light": "#ffffff",
+    "accent": "#e8902e",
+    "pattern": "curly"
+   },
+   "mutationSources": [
+    {
+     "a": "oie_cygnoide",
+     "b": "oie_cygnoide",
+     "chance": 0.0234
+    }
+   ],
+   "description": "Race aux plumes frisées et bouclées qui retombent jusqu'au sol."
+  },
+  {
+   "id": "oie_nimbus",
+   "speciesId": "goose",
+   "displayName": "Oie Nimbus",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 5,
+   "baseValue": 22840,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#e4ecf6",
+    "shade": "#a8b8cc",
+    "light": "#ffffff",
+    "accent": "#7ab8ff",
+    "pattern": "fluffy",
+    "glow": "#d8ecff"
+   },
+   "mutationSources": [
+    {
+     "a": "oie_sebastopol",
+     "b": "oie_sebastopol",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive au plumage vaporeux qui laisse derrière elle une traînée de brume."
+  },
+  {
+   "id": "caille_japon",
+   "speciesId": "quail",
+   "displayName": "Caille du Japon",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 1,
+   "baseValue": 55,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#9a7a52",
+    "shade": "#6a5236",
+    "light": "#c4a47a",
+    "accent": "#3a2a1a",
+    "pattern": "speckle",
+    "extra": "#4a3826"
+   },
+   "mutationSources": [],
+   "description": "Petite caille domestique (Coturnix japonica) qui pond un œuf moucheté presque chaque jour."
+  },
+  {
+   "id": "caille_tuxedo",
+   "speciesId": "quail",
+   "displayName": "Caille Tuxedo",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 2,
+   "baseValue": 80,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#2e2a26",
+    "shade": "#1a1816",
+    "light": "#f0ebe0",
+    "accent": "#3a2a1a",
+    "pattern": "points",
+    "extra": "#f0ebe0"
+   },
+   "mutationSources": [
+    {
+     "a": "caille_japon",
+     "b": "caille_japon",
+     "chance": 0.075
+    }
+   ],
+   "description": "Variété de couleur de la caille du Japon, dos sombre et poitrine blanche."
+  },
+  {
+   "id": "caille_celadon",
+   "speciesId": "quail",
+   "displayName": "Caille Céladon",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 4,
+   "baseValue": 195,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#a89070",
+    "shade": "#786448",
+    "light": "#ccb896",
+    "accent": "#7ac8b8",
+    "pattern": "speckle",
+    "extra": "#5a4a36"
+   },
+   "mutationSources": [
+    {
+     "a": "caille_tuxedo",
+     "b": "caille_tuxedo",
+     "chance": 0.05
+    }
+   ],
+   "description": "Lignée de caille du Japon qui pond des œufs bleu-vert pâle."
+  },
+  {
+   "id": "caille_quartz",
+   "speciesId": "quail",
+   "displayName": "Caille Quartz",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 2,
+   "baseValue": 5505,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#e8e0f4",
+    "shade": "#b0a4cc",
+    "light": "#ffffff",
+    "accent": "#ad72f8",
+    "pattern": "stars",
+    "glow": "#e8d8ff"
+   },
+   "mutationSources": [
+    {
+     "a": "caille_celadon",
+     "b": "caille_celadon",
+     "chance": 0.006
+    }
+   ],
+   "description": "Variété fictive : plumes cristallines qui tintent légèrement quand elle s'ébroue."
+  },
+  {
+   "id": "pintade_perlee",
+   "speciesId": "guineafowl",
+   "displayName": "Pintade grise perlée",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 2,
+   "baseValue": 85,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#4a4c54",
+    "shade": "#2e3036",
+    "light": "#6a6c76",
+    "accent": "#3a8acc",
+    "pattern": "spots",
+    "extra": "#f0f0f0"
+   },
+   "mutationSources": [],
+   "description": "Volaille d'origine africaine au plumage gris semé de points blancs, très bruyante et vigilante."
+  },
+  {
+   "id": "pintade_lavande",
+   "speciesId": "guineafowl",
+   "displayName": "Pintade lavande",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 4,
+   "baseValue": 200,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#8a8aa4",
+    "shade": "#62627a",
+    "light": "#aaaac4",
+    "accent": "#3a8acc",
+    "pattern": "spots",
+    "extra": "#f4f4ff"
+   },
+   "mutationSources": [
+    {
+     "a": "pintade_perlee",
+     "b": "pintade_perlee",
+     "chance": 0.05
+    }
+   ],
+   "description": "Variété de couleur gris lavande, toujours perlée de blanc."
+  },
+  {
+   "id": "pintade_blanche",
+   "speciesId": "guineafowl",
+   "displayName": "Pintade blanche",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 1,
+   "baseValue": 465,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f2f0ea",
+    "shade": "#c8c4ba",
+    "light": "#ffffff",
+    "accent": "#d84a4a",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "pintade_lavande",
+     "b": "pintade_lavande",
+     "chance": 0.039
+    }
+   ],
+   "description": "Variété entièrement blanche, rare dans les basses-cours."
+  },
+  {
+   "id": "pintade_constellation",
+   "speciesId": "guineafowl",
+   "displayName": "Pintade Constellation",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 3,
+   "baseValue": 8745,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#1e2244",
+    "shade": "#10132a",
+    "light": "#343a70",
+    "accent": "#ffe6a0",
+    "pattern": "stars",
+    "glow": "#fff0c0"
+   },
+   "mutationSources": [
+    {
+     "a": "pintade_blanche",
+     "b": "pintade_blanche",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive : chacune de ses perles brille comme une étoile."
+  },
+  {
+   "id": "ane_provence",
+   "speciesId": "donkey",
+   "displayName": "Âne de Provence",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 2,
+   "baseValue": 100,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#9a9088",
+    "shade": "#6e665e",
+    "light": "#c0b8b0",
+    "accent": "#2a2420",
+    "pattern": "none"
+   },
+   "mutationSources": [],
+   "description": "Race française gris tourterelle marquée d'une croix sombre sur le dos et les épaules."
+  },
+  {
+   "id": "ane_cotentin",
+   "speciesId": "donkey",
+   "displayName": "Âne du Cotentin",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 3,
+   "baseValue": 155,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#8a8a8c",
+    "shade": "#5e5e62",
+    "light": "#b0b0b4",
+    "accent": "#1e1e20",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "ane_provence",
+     "b": "ane_provence",
+     "chance": 0.0625
+    }
+   ],
+   "description": "Race normande gris cendré, docile, à la croix de Saint-André bien marquée."
+  },
+  {
+   "id": "ane_miniature",
+   "speciesId": "donkey",
+   "displayName": "Âne miniature méditerranéen",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 4,
+   "baseValue": 235,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#7a6656",
+    "shade": "#54443a",
+    "light": "#a08a78",
+    "accent": "#2a2420",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "ane_cotentin",
+     "b": "ane_cotentin",
+     "chance": 0.05
+    }
+   ],
+   "description": "Petit âne originaire de Sicile et de Sardaigne, moins d'un mètre au garrot."
+  },
+  {
+   "id": "baudet_poitou",
+   "speciesId": "donkey",
+   "displayName": "Baudet du Poitou",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 2,
+   "baseValue": 830,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#4a3a2e",
+    "shade": "#2e241c",
+    "light": "#6a5646",
+    "accent": "#c8b8a0",
+    "pattern": "shaggy"
+   },
+   "mutationSources": [
+    {
+     "a": "ane_miniature",
+     "b": "ane_miniature",
+     "chance": 0.039
+    }
+   ],
+   "description": "Grand âne français au poil long qui forme des cadenettes ; la race a frôlé l'extinction."
+  },
+  {
+   "id": "ane_comete",
+   "speciesId": "donkey",
+   "displayName": "Âne Comète",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 2,
+   "baseValue": 6755,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#d8dce8",
+    "shade": "#9aa0b4",
+    "light": "#ffffff",
+    "accent": "#59c8ff",
+    "pattern": "glow",
+    "glow": "#a8e4ff"
+   },
+   "mutationSources": [
+    {
+     "a": "baudet_poitou",
+     "b": "baudet_poitou",
+     "chance": 0.006
+    }
+   ],
+   "description": "Variété fictive : sa crinière laisse une traînée lumineuse quand il trotte."
+  },
+  {
+   "id": "comtois",
+   "speciesId": "horse",
+   "displayName": "Comtois",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 3,
+   "baseValue": 165,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#8a4a26",
+    "shade": "#5e3018",
+    "light": "#b06a3e",
+    "accent": "#efd8a0",
+    "pattern": "points",
+    "extra": "#efd8a0"
+   },
+   "mutationSources": [],
+   "description": "Cheval de trait du massif du Jura, robe alezane aux crins lavés presque blonds."
+  },
+  {
+   "id": "percheron",
+   "speciesId": "horse",
+   "displayName": "Percheron",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 5,
+   "baseValue": 385,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#b8b8bc",
+    "shade": "#86868c",
+    "light": "#dcdce0",
+    "accent": "#3a3a40",
+    "pattern": "spots",
+    "extra": "#8a8a92"
+   },
+   "mutationSources": [
+    {
+     "a": "comtois",
+     "b": "comtois",
+     "chance": 0.0625
+    }
+   ],
+   "description": "Cheval de trait du Perche, souvent gris pommelé, puissant et calme."
+  },
+  {
+   "id": "frison",
+   "speciesId": "horse",
+   "displayName": "Frison",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 2,
+   "baseValue": 890,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#1e1c1e",
+    "shade": "#0e0d0e",
+    "light": "#3a383c",
+    "accent": "#2a2a2e",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "percheron",
+     "b": "percheron",
+     "chance": 0.039
+    }
+   ],
+   "description": "Race néerlandaise toujours noire, aux longs crins et aux fanons abondants."
+  },
+  {
+   "id": "akhal_teke",
+   "speciesId": "horse",
+   "displayName": "Akhal-Teké",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 5,
+   "baseValue": 3140,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#d8a84a",
+    "shade": "#a47822",
+    "light": "#f4d080",
+    "accent": "#6a4a1a",
+    "pattern": "glow",
+    "glow": "#ffe8a0"
+   },
+   "mutationSources": [
+    {
+     "a": "frison",
+     "b": "frison",
+     "chance": 0.0195
+    }
+   ],
+   "description": "Race du Turkménistan dont la robe a des reflets métalliques dorés."
+  },
+  {
+   "id": "cheval_nebuleuse",
+   "speciesId": "horse",
+   "displayName": "Cheval Nébuleuse",
+   "isFictional": true,
+   "tier": "purple",
+   "stars": 2,
+   "baseValue": 58865,
+   "secret": true,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#2a1e44",
+    "shade": "#160f28",
+    "light": "#4a3a7a",
+    "accent": "#ff7ad8",
+    "pattern": "aurora",
+    "glow": "#e8b8ff"
+   },
+   "mutationSources": [
+    {
+     "a": "akhal_teke",
+     "b": "akhal_teke",
+     "chance": 0.0006
+    }
+   ],
+   "description": "Variété fictive : une nébuleuse violette tourne lentement dans sa robe sombre."
+  },
+  {
+   "id": "bufflonne_med",
+   "speciesId": "buffalo",
+   "displayName": "Bufflonne méditerranéenne",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 3,
+   "baseValue": 160,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#3a3634",
+    "shade": "#24201e",
+    "light": "#56504c",
+    "accent": "#cfc6b4",
+    "pattern": "none"
+   },
+   "mutationSources": [],
+   "description": "Buffle d'eau élevé en Campanie pour le lait de la mozzarella di bufala."
+  },
+  {
+   "id": "carabao",
+   "speciesId": "buffalo",
+   "displayName": "Carabao",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 5,
+   "baseValue": 370,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#5a524e",
+    "shade": "#3a3432",
+    "light": "#7a706a",
+    "accent": "#cfc6b4",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "bufflonne_med",
+     "b": "bufflonne_med",
+     "chance": 0.0625
+    }
+   ],
+   "description": "Buffle des marais des Philippines, animal de trait et symbole national."
+  },
+  {
+   "id": "murrah",
+   "speciesId": "buffalo",
+   "displayName": "Murrah",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 1,
+   "baseValue": 565,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#141214",
+    "shade": "#080708",
+    "light": "#2e2a2e",
+    "accent": "#bcb0a0",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "carabao",
+     "b": "carabao",
+     "chance": 0.039
+    }
+   ],
+   "description": "Race laitière indienne noir de jais aux cornes enroulées en spirale serrée."
+  },
+  {
+   "id": "buffle_obsidienne",
+   "speciesId": "buffalo",
+   "displayName": "Buffle Obsidienne",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 5,
+   "baseValue": 24600,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#1a2420",
+    "shade": "#0c1210",
+    "light": "#2e4a40",
+    "accent": "#5affb0",
+    "pattern": "aurora",
+    "glow": "#8affc8"
+   },
+   "mutationSources": [
+    {
+     "a": "murrah",
+     "b": "murrah",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive : cuir vitreux noir aux arêtes coupantes de lumière verte."
+  },
+  {
+   "id": "fauve_bourgogne",
+   "speciesId": "rabbit",
+   "displayName": "Fauve de Bourgogne",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 1,
+   "baseValue": 60,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#c8864a",
+    "shade": "#94602e",
+    "light": "#e8aa6e",
+    "accent": "#e8a0a0",
+    "pattern": "none"
+   },
+   "mutationSources": [],
+   "description": "Race française rustique au pelage fauve uniforme."
+  },
+  {
+   "id": "angora_francais",
+   "speciesId": "rabbit",
+   "displayName": "Angora français",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 3,
+   "baseValue": 140,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f2eee6",
+    "shade": "#c8c2b6",
+    "light": "#ffffff",
+    "accent": "#e8a0a0",
+    "pattern": "fluffy"
+   },
+   "mutationSources": [
+    {
+     "a": "fauve_bourgogne",
+     "b": "fauve_bourgogne",
+     "chance": 0.0625
+    }
+   ],
+   "description": "Lapin à long poil soyeux, peigné ou épilé à la mue pour la fibre angora."
+  },
+  {
+   "id": "belier_francais",
+   "speciesId": "rabbit",
+   "displayName": "Bélier français",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 4,
+   "baseValue": 210,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#8a7a6a",
+    "shade": "#5e5246",
+    "light": "#ae9e8c",
+    "accent": "#4a3e34",
+    "pattern": "spots",
+    "extra": "#5e5246"
+   },
+   "mutationSources": [
+    {
+     "a": "angora_francais",
+     "b": "angora_francais",
+     "chance": 0.05
+    }
+   ],
+   "description": "Grand lapin aux oreilles tombantes, calme et lourd."
+  },
+  {
+   "id": "castor_rex",
+   "speciesId": "rabbit",
+   "displayName": "Castor Rex",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 1,
+   "baseValue": 485,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#6a4a32",
+    "shade": "#46301e",
+    "light": "#8e6a4c",
+    "accent": "#2a1a10",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "belier_francais",
+     "b": "belier_francais",
+     "chance": 0.039
+    }
+   ],
+   "description": "Mutation française au poil court, dense et velouté comme celui d'un castor."
+  },
+  {
+   "id": "lapin_opale",
+   "speciesId": "rabbit",
+   "displayName": "Lapin Opale",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 3,
+   "baseValue": 9125,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#e8f0f4",
+    "shade": "#a8bcc8",
+    "light": "#ffffff",
+    "accent": "#ff9ad8",
+    "pattern": "prism",
+    "glow": "#f0e0ff"
+   },
+   "mutationSources": [
+    {
+     "a": "castor_rex",
+     "b": "castor_rex",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive : pelage nacré qui change de teinte selon l'angle."
+  },
+  {
+   "id": "emeu",
+   "speciesId": "emu",
+   "displayName": "Émeu",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 2,
+   "baseValue": 890,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#5a4a3a",
+    "shade": "#3a2e24",
+    "light": "#7a6650",
+    "accent": "#3a5a8a",
+    "pattern": "shaggy"
+   },
+   "mutationSources": [],
+   "description": "Grand oiseau coureur d'Australie ; la femelle pond des œufs vert sombre."
+  },
+  {
+   "id": "emeu_blanc",
+   "speciesId": "emu",
+   "displayName": "Émeu blanc",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 4,
+   "baseValue": 2065,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#eee8dc",
+    "shade": "#c4bcac",
+    "light": "#ffffff",
+    "accent": "#8a9ab0",
+    "pattern": "shaggy"
+   },
+   "mutationSources": [
+    {
+     "a": "emeu",
+     "b": "emeu",
+     "chance": 0.039
+    }
+   ],
+   "description": "Forme leucique rare de l'émeu, plumage blanc crème."
+  },
+  {
+   "id": "emeu_malachite",
+   "speciesId": "emu",
+   "displayName": "Émeu Malachite",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 2,
+   "baseValue": 7255,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#2a7a5a",
+    "shade": "#1a523c",
+    "light": "#4aa87e",
+    "accent": "#c8ffe0",
+    "pattern": "aurora",
+    "glow": "#8affc8"
+   },
+   "mutationSources": [
+    {
+     "a": "emeu_blanc",
+     "b": "emeu_blanc",
+     "chance": 0.006
+    }
+   ],
+   "description": "Variété fictive aux plumes vert malachite veinées comme la pierre."
+  },
+  {
+   "id": "paon_bleu",
+   "speciesId": "peafowl",
+   "displayName": "Paon bleu",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 1,
+   "baseValue": 585,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#2a5aa8",
+    "shade": "#1a3a74",
+    "light": "#4a8ad8",
+    "accent": "#e8c24a",
+    "pattern": "none",
+    "extra": "#2e7a4a"
+   },
+   "mutationSources": [],
+   "description": "Paon indien (Pavo cristatus) : le mâle renouvelle chaque année sa traîne ocellée à la mue."
+  },
+  {
+   "id": "paon_blanc",
+   "speciesId": "peafowl",
+   "displayName": "Paon blanc",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 3,
+   "baseValue": 1355,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f4f2ee",
+    "shade": "#ccc8c0",
+    "light": "#ffffff",
+    "accent": "#e0dcd2",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "paon_bleu",
+     "b": "paon_bleu",
+     "chance": 0.039
+    }
+   ],
+   "description": "Forme leucique du paon bleu, entièrement blanche, ocelles en relief."
+  },
+  {
+   "id": "paon_panache",
+   "speciesId": "peafowl",
+   "displayName": "Paon panaché",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 5,
+   "baseValue": 3140,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#2a5aa8",
+    "shade": "#1a3a74",
+    "light": "#4a8ad8",
+    "accent": "#3aa87a",
+    "pattern": "patch",
+    "extra": "#f4f2ee"
+   },
+   "mutationSources": [
+    {
+     "a": "paon_blanc",
+     "b": "paon_blanc",
+     "chance": 0.0195
+    }
+   ],
+   "description": "Variété de couleur où le bleu du paon est taché de blanc."
+  },
+  {
+   "id": "paon_hologramme",
+   "speciesId": "peafowl",
+   "displayName": "Paon Hologramme",
+   "isFictional": true,
+   "tier": "purple",
+   "stars": 3,
+   "baseValue": 89470,
+   "secret": true,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#c8f0ff",
+    "shade": "#70b0d8",
+    "light": "#ffffff",
+    "accent": "#ff7ad8",
+    "pattern": "prism",
+    "glow": "#c0f0ff"
+   },
+   "mutationSources": [
+    {
+     "a": "paon_panache",
+     "b": "paon_panache",
+     "chance": 0.0005
+    }
+   ],
+   "description": "Variété fictive légendaire : sa traîne projette des images flottantes."
+  },
+  {
+   "id": "yak",
+   "speciesId": "yak",
+   "displayName": "Yak domestique",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 1,
+   "baseValue": 585,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#3a2e26",
+    "shade": "#241c16",
+    "light": "#5a4a3e",
+    "accent": "#d9cfb5",
+    "pattern": "shaggy"
+   },
+   "mutationSources": [],
+   "description": "Bovin des hauts plateaux de l'Himalaya ; son sous-poil, le khullu, est très doux."
+  },
+  {
+   "id": "yak_blanc",
+   "speciesId": "yak",
+   "displayName": "Yak blanc de Tianzhu",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 3,
+   "baseValue": 1355,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f0ece4",
+    "shade": "#c8c0b2",
+    "light": "#ffffff",
+    "accent": "#8a8070",
+    "pattern": "shaggy"
+   },
+   "mutationSources": [
+    {
+     "a": "yak",
+     "b": "yak",
+     "chance": 0.039
+    }
+   ],
+   "description": "Population de yaks entièrement blancs du Gansu, en Chine."
+  },
+  {
+   "id": "yak_glacier",
+   "speciesId": "yak",
+   "displayName": "Yak Glacier",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 1,
+   "baseValue": 4770,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#bfe0f4",
+    "shade": "#80a8c8",
+    "light": "#eaf6ff",
+    "accent": "#4d91ff",
+    "pattern": "shaggy",
+    "glow": "#bfe6ff"
+   },
+   "mutationSources": [
+    {
+     "a": "yak_blanc",
+     "b": "yak_blanc",
+     "chance": 0.0075
+    }
+   ],
+   "description": "Variété fictive : toison bleutée où se forment de petites stalactites de glace."
+  },
+  {
+   "id": "renne",
+   "speciesId": "reindeer",
+   "displayName": "Renne de toundra",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 2,
+   "baseValue": 890,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#7a6250",
+    "shade": "#544234",
+    "light": "#a08670",
+    "accent": "#efe6d4",
+    "pattern": "points",
+    "extra": "#efe6d4"
+   },
+   "mutationSources": [],
+   "description": "Cervidé arctique dont les deux sexes portent des bois, perdus et repoussés chaque année."
+  },
+  {
+   "id": "renne_blanc",
+   "speciesId": "reindeer",
+   "displayName": "Renne blanc",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 4,
+   "baseValue": 2065,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#eeeae2",
+    "shade": "#c6c0b4",
+    "light": "#ffffff",
+    "accent": "#bcb2a0",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "renne",
+     "b": "renne",
+     "chance": 0.039
+    }
+   ],
+   "description": "Forme leucique rare du renne, presque entièrement blanche."
+  },
+  {
+   "id": "renne_boreal",
+   "speciesId": "reindeer",
+   "displayName": "Renne Boréal",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 4,
+   "baseValue": 16760,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#4a5a7a",
+    "shade": "#2e3a54",
+    "light": "#7088aa",
+    "accent": "#59ffb0",
+    "pattern": "aurora",
+    "glow": "#7dffc4"
+   },
+   "mutationSources": [
+    {
+     "a": "renne_blanc",
+     "b": "renne_blanc",
+     "chance": 0.00375
+    }
+   ],
+   "description": "Variété fictive : ses bois s'illuminent des couleurs d'une aurore boréale."
+  },
+  {
+   "id": "voltortue_cuivre",
+   "speciesId": "voltortue",
+   "displayName": "Voltortue cuivrée",
+   "isFictional": true,
+   "tier": "red",
+   "stars": 5,
+   "baseValue": 3205,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#b8743a",
+    "shade": "#82501e",
+    "light": "#e0a066",
+    "accent": "#4ad0ff",
+    "pattern": "none"
+   },
+   "mutationSources": [],
+   "description": "Espèce fictive de biolab : tortue dont la carapace stocke une charge électrique douce."
+  },
+  {
+   "id": "voltortue_ion",
+   "speciesId": "voltortue",
+   "displayName": "Voltortue ionique",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 3,
+   "baseValue": 11255,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#3a8ab0",
+    "shade": "#22607e",
+    "light": "#6ac0e8",
+    "accent": "#c8f4ff",
+    "pattern": "glow",
+    "glow": "#9ce8ff"
+   },
+   "mutationSources": [
+    {
+     "a": "voltortue_cuivre",
+     "b": "voltortue_cuivre",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive : des arcs bleutés courent entre les écailles de sa carapace."
+  },
+  {
+   "id": "voltortue_plasma",
+   "speciesId": "voltortue",
+   "displayName": "Voltortue Plasma",
+   "isFictional": true,
+   "tier": "purple",
+   "stars": 4,
+   "baseValue": 138810,
+   "secret": true,
+   "merchant": false,
+   "auction": false,
+   "look": {
+    "body": "#c84ae0",
+    "shade": "#8a2aa0",
+    "light": "#f08aff",
+    "accent": "#ffffff",
+    "pattern": "spectral",
+    "glow": "#f0b0ff"
+   },
+   "mutationSources": [
+    {
+     "a": "voltortue_ion",
+     "b": "voltortue_ion",
+     "chance": 0.0005
+    }
+   ],
+   "description": "Variété fictive légendaire : carapace de plasma contenu, chaude au toucher."
+  },
+  {
+   "id": "meduson_brume",
+   "speciesId": "meduson",
+   "displayName": "Méduson brumeux",
+   "isFictional": true,
+   "tier": "red",
+   "stars": 4,
+   "baseValue": 2110,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#c8d8e8",
+    "shade": "#8aa0b8",
+    "light": "#eef6ff",
+    "accent": "#ff9ac8",
+    "pattern": "none",
+    "glow": "#e0f0ff"
+   },
+   "mutationSources": [],
+   "description": "Espèce fictive de biolab : méduse terrestre qui flotte à un pas du sol en sécrétant une gelée."
+  },
+  {
+   "id": "meduson_corail",
+   "speciesId": "meduson",
+   "displayName": "Méduson corail",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 1,
+   "baseValue": 4870,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#ff9a8a",
+    "shade": "#c8665a",
+    "light": "#ffd0c4",
+    "accent": "#ffffff",
+    "pattern": "glow",
+    "glow": "#ffc0b0"
+   },
+   "mutationSources": [
+    {
+     "a": "meduson_brume",
+     "b": "meduson_brume",
+     "chance": 0.0075
+    }
+   ],
+   "description": "Variété fictive aux filaments corail qui scintillent dans le noir."
+  },
+  {
+   "id": "meduson_abyssal",
+   "speciesId": "meduson",
+   "displayName": "Méduson Abyssal",
+   "isFictional": true,
+   "tier": "purple",
+   "stars": 2,
+   "baseValue": 60080,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#141a3a",
+    "shade": "#0a0e22",
+    "light": "#2a3470",
+    "accent": "#5ae0ff",
+    "pattern": "stars",
+    "glow": "#8ae8ff"
+   },
+   "mutationSources": [
+    {
+     "a": "meduson_corail",
+     "b": "meduson_corail",
+     "chance": 0.0006
+    }
+   ],
+   "description": "Variété fictive : corps d'encre traversé de points lumineux comme les abysses."
+  },
+  {
+   "id": "salamandre_braise",
+   "speciesId": "salamandre",
+   "displayName": "Salamandre braise",
+   "isFictional": true,
+   "tier": "red",
+   "stars": 3,
+   "baseValue": 1395,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#2a2220",
+    "shade": "#161210",
+    "light": "#4a3a34",
+    "accent": "#ff7a2a",
+    "pattern": "spots",
+    "extra": "#ffb020"
+   },
+   "mutationSources": [],
+   "description": "Espèce fictive de biolab : salamandre dont les écailles mues gardent la chaleur des heures."
+  },
+  {
+   "id": "salamandre_magma",
+   "speciesId": "salamandre",
+   "displayName": "Salamandre magma",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 2,
+   "baseValue": 7455,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#3a1e16",
+    "shade": "#20100a",
+    "light": "#5a3226",
+    "accent": "#ff5a1a",
+    "pattern": "aurora",
+    "glow": "#ff9a4a"
+   },
+   "mutationSources": [
+    {
+     "a": "salamandre_braise",
+     "b": "salamandre_braise",
+     "chance": 0.006
+    }
+   ],
+   "description": "Variété fictive : peau noire fendue de rivières de lave."
+  },
+  {
+   "id": "salamandre_solaire",
+   "speciesId": "salamandre",
+   "displayName": "Salamandre Solaire",
+   "isFictional": true,
+   "tier": "purple",
+   "stars": 5,
+   "baseValue": 212415,
+   "secret": true,
+   "merchant": false,
+   "auction": false,
+   "look": {
+    "body": "#ffd84a",
+    "shade": "#e0a020",
+    "light": "#fff4b0",
+    "accent": "#ff6a2a",
+    "pattern": "glow",
+    "glow": "#fff0a0"
+   },
+   "mutationSources": [
+    {
+     "a": "salamandre_magma",
+     "b": "salamandre_magma",
+     "chance": 0.0004
+    }
+   ],
+   "description": "Variété fictive ultime : elle brille comme une petite étoile et réchauffe tout le labo."
   }
  ]
 }

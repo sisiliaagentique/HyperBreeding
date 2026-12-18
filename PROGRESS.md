@@ -133,3 +133,15 @@ Commands run and observed results:
 Bugs found while playing and fixed: objective card stayed hidden after
 picking a building in the tray; dock icons vanished below 960 px (the label
 rule hid them too).
+
+## 0.4 — 15 more species (2026-12-18)
+
+Commands run and observed results:
+
+- `python3 tools/gen-varieties.py` — 115 varieties, all 20 ranks covered.
+- `npm run sprites` — 115 varieties, 37 item icons (22 Codex, 15 hand-authored, 0 fallback); review sheets checked by eye.
+- `npx tsc --noEmit` — clean. `npm test` — 5 files, 67 tests passed (6 new: catalog, production per habitat, research gates, recipe value, mozzarella, merchant lean).
+- `npm run build` — OK (JS 1.40 MB / 380 KB gzip).
+- `npm run screenshots` — 10 screenshots (new `10-new-species.png`), UI smoke test passed, no console errors.
+- `npm run balance -- --days 120 --seeds 12` — casual 310 k, breeder 66 k (blue on 11/12 seeds), industrial 65 k; see BALANCING.md iterations 10–12.
+- Played in the browser pane with real clicks: bought a quail and a turkey at the coop shop, collected 10 quail eggs + feathers after 2 in-game minutes, sold 11 quail eggs (+36 ¢). Showcase farm, research panel (3 new nodes) and encyclopedia (115 entries) checked, no console errors.

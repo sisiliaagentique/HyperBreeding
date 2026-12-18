@@ -22,6 +22,21 @@
     {"id": "lumen_silk", "name": "Soie lumen", "nameEn": "Lumen silk", "refPrice": 140, "marketDepth": 18, "category": "raw"},
     {"id": "goat_cheese", "name": "Fromage de chèvre", "nameEn": "Goat cheese", "refPrice": 82, "marketDepth": 40, "category": "processed"},
     {"id": "quilt", "name": "Couette", "nameEn": "Quilt", "refPrice": 205, "marketDepth": 25, "category": "processed"},
-    {"id": "lumen_cloth", "name": "Étoffe lumen", "nameEn": "Lumen cloth", "refPrice": 390, "marketDepth": 15, "category": "processed"}
+    {"id": "lumen_cloth", "name": "Étoffe lumen", "nameEn": "Lumen cloth", "refPrice": 390, "marketDepth": 15, "category": "processed"},
+    {"id": "goose_egg", "name": "Œuf d'oie", "nameEn": "Goose egg", "refPrice": 14, "marketDepth": 60, "category": "raw"},
+    {"id": "quail_egg", "name": "Œuf de caille", "nameEn": "Quail egg", "refPrice": 3, "marketDepth": 160, "category": "raw"},
+    {"id": "angora", "name": "Fibre angora", "nameEn": "Angora fiber", "refPrice": 22, "marketDepth": 50, "category": "raw"},
+    {"id": "donkey_milk", "name": "Lait d'ânesse", "nameEn": "Donkey milk", "refPrice": 30, "marketDepth": 40, "category": "raw"},
+    {"id": "horsehair", "name": "Crin de cheval", "nameEn": "Horsehair", "refPrice": 40, "marketDepth": 35, "category": "raw"},
+    {"id": "buffalo_milk", "name": "Lait de bufflonne", "nameEn": "Buffalo milk", "refPrice": 20, "marketDepth": 60, "category": "raw"},
+    {"id": "yak_down", "name": "Duvet de yak", "nameEn": "Yak down", "refPrice": 65, "marketDepth": 30, "category": "raw"},
+    {"id": "emu_egg", "name": "Œuf d'émeu", "nameEn": "Emu egg", "refPrice": 55, "marketDepth": 25, "category": "raw"},
+    {"id": "peacock_feather", "name": "Plume de paon", "nameEn": "Peacock feather", "refPrice": 50, "marketDepth": 30, "category": "raw"},
+    {"id": "antler", "name": "Bois de mue", "nameEn": "Shed antler", "refPrice": 90, "marketDepth": 20, "category": "raw"},
+    {"id": "biocell", "name": "Biocellule", "nameEn": "Biocell", "refPrice": 150, "marketDepth": 18, "category": "raw"},
+    {"id": "star_jelly", "name": "Gelée stellaire", "nameEn": "Star jelly", "refPrice": 130, "marketDepth": 18, "category": "raw"},
+    {"id": "ember_scale", "name": "Écaille ignée", "nameEn": "Ember scale", "refPrice": 170, "marketDepth": 15, "category": "raw"},
+    {"id": "mozzarella", "name": "Mozzarella di bufala", "nameEn": "Buffalo mozzarella", "refPrice": 95, "marketDepth": 40, "category": "processed"},
+    {"id": "donkey_soap", "name": "Savon au lait d'ânesse", "nameEn": "Donkey milk soap", "refPrice": 100, "marketDepth": 30, "category": "processed"}
   ]
 }

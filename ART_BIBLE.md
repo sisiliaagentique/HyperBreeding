@@ -81,6 +81,14 @@ Every sprite is **generated from code** in `tools/art/` and written to
   (segmented body for the fictional Lumen; glows like other fictional rarities).
   `tools/art/preview/new-animals.ts` renders a review sheet of those rows.
 
+- 0.4 added 13 animal families (turkey, goose, quail, guinea, donkey,
+  equine, buffalo, yak, peafowl, cervid, tortoise, jelly, salamander) and
+  `items3.ts`, 15 item icons hand-authored in the same palette + rows format
+  as the Codex batch (they are **not** Codex output; the sprite build log
+  counts both sources separately). Review sheets: `npx tsx
+  tools/art/preview/new-animals.ts out.png <firstSpeciesId>` and
+  `tools/art/preview/items.png`.
+
 - `ui-icons.ts` — the 18 HUD/dock icons (coin, crate, book, sun, moon, tools…),
   drawn by hand as flat colour regions and shaded by code.
 

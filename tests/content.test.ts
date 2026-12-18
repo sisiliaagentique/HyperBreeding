@@ -94,3 +94,105 @@ describe("content 0.2", () => {
     expect((coop.buffer.duck_egg ?? 0) + (coop.buffer.down ?? 0)).toBeGreaterThan(0);
   });
 });
+
+/** Content added in 0.4.0: 15 more species, their products and processing. */
+describe("content 0.4", () => {
+  const NEW = ["turkey", "goose", "quail", "guineafowl", "rabbit", "donkey", "horse", "buffalo", "yak", "emu", "peafowl", "reindeer", "voltortue", "meduson", "salamandre"];
+  const HABITAT_BUILDING: Record<string, string> = { coop: "coop", pen: "pen", exotic: "exotic", lab: "lab" };
+
+  const researchAll = (sim: ReturnType<typeof newSim>, id: string): void => {
+    if (sim.state.research.includes(id)) return;
+    for (const pre of cat.research.get(id)!.prerequisites) researchAll(sim, pre);
+    expect(sim.doResearch(id).ok).toBe(true);
+  };
+
+  it("catalog: 27 species, each new one with a sprite template, an entry variety and priced products", async () => {
+    const { TEMPLATES } = await import("../tools/art/animals");
+    expect(cat.species.size).toBe(27);
+    for (const sp of NEW) {
+      const s = cat.species.get(sp)!;
+      expect(s, sp).toBeDefined();
+      expect(TEMPLATES[s.visualFamily], s.visualFamily).toBeDefined();
+      const vs = [...cat.varieties.values()].filter((v) => v.speciesId === sp);
+      expect(vs.length).toBeGreaterThanOrEqual(3);
+      // at least one variety the merchant can sell, so the species is obtainable
+      expect(vs.some((v) => v.merchant && !v.secret)).toBe(true);
+      for (const p of s.products) expect(cat.items.get(p.itemId)!.refPrice).toBeGreaterThan(0);
+    }
+  });
+
+  it("every new species produces its products in its own habitat", () => {
+    const sim = rich(newSim());
+    for (const r of ["exotic_fauna", "aviary", "tundra", "bioengineering"]) researchAll(sim, r);
+    const o = origin(sim);
+    const spots: Record<string, [number, number]> = { pen: [o.x + 1, o.y + 1], exotic: [o.x + 8, o.y + 1], lab: [o.x + 1, o.y + 8] };
+    const encl: Record<string, string> = { coop: enclosureOf(sim).id };
+    for (const [hab, [x, y]] of Object.entries(spots)) {
+      const b = sim.build(HABITAT_BUILDING[hab], x, y);
+      if (!b.ok) throw new Error(`${hab}: ${b.error}`);
+      encl[hab] = b.value.id;
+    }
+    for (const sp of NEW) {
+      const s = cat.species.get(sp)!;
+      const v = [...cat.varieties.values()].find((x) => x.speciesId === sp && x.merchant)!;
+      const b = sim.state.buildings[encl[s.habitat]];
+      for (const k of Object.keys(b.buffer)) delete b.buffer[k];
+      for (const a of Object.values(sim.state.animals)) if (a.enclosureId === b.id) delete sim.state.animals[a.id];
+      (sim as unknown as { addAnimal: (...a: unknown[]) => unknown }).addAnimal(v.id, b.id, "coop", null, true);
+      seconds(sim, Math.max(...s.products.map((p) => p.seconds)) * 2 + 5);
+      for (const p of s.products) expect(b.buffer[p.itemId] ?? 0, `${sp} → ${p.itemId}`).toBeGreaterThan(0);
+    }
+  });
+
+  it("research gates: farm species are free, exotic and lab ones need research", () => {
+    const sim = rich(newSim());
+    for (const sp of ["turkey", "goose", "quail", "guineafowl", "rabbit", "donkey", "horse", "buffalo"]) expect(sim.effects.species.has(sp), sp).toBe(true);
+    for (const sp of ["yak", "emu", "peafowl", "reindeer", "voltortue", "meduson", "salamandre"]) expect(sim.effects.species.has(sp), sp).toBe(false);
+    researchAll(sim, "aviary");
+    expect(sim.effects.species.has("emu") && sim.effects.species.has("peafowl")).toBe(true);
+    researchAll(sim, "tundra");
+    expect(sim.effects.species.has("yak") && sim.effects.species.has("reindeer")).toBe(true);
+    researchAll(sim, "bioengineering");
+    for (const sp of ["voltortue", "meduson", "salamandre"]) expect(sim.effects.species.has(sp)).toBe(true);
+  });
+
+  it("new recipes add value over selling their inputs raw", () => {
+    for (const id of ["pack_quail_eggs", "mozzarella", "donkey_soap", "spin_angora", "spin_yak"]) {
+      const r = cat.recipes.get(id)!;
+      const value = (io: { itemId: string; qty: number }[]) => io.reduce((s, x) => s + cat.items.get(x.itemId)!.refPrice * x.qty, 0);
+      expect(value(r.outputs), id).toBeGreaterThan(value(r.inputs));
+      expect([...cat.buildings.values()].some((b) => b.recipes?.includes(id)), `${id} has a machine`).toBe(true);
+    }
+  });
+
+  it("buffalo milk → mozzarella in the dairy", () => {
+    const sim = rich(newSim());
+    sim.doResearch("dairy_processing");
+    const o = origin(sim);
+    const m = sim.build("dairy", o.x + 1, o.y + 4);
+    if (!m.ok) throw new Error(m.error);
+    expect(sim.setRecipe(m.value.id, "mozzarella").ok).toBe(true);
+    sim.state.inventory.buffalo_milk = 6;
+    sim.loadMachine(m.value.id);
+    seconds(sim, 40);
+    expect(m.value.output.mozzarella ?? 0).toBe(2);
+  });
+
+  it("merchant leans towards species already on the farm", () => {
+    const sim = rich(newSim(7));
+    // start farm = hens only; 20 farm species are unlocked
+    expect(sim.ownedSpecies()).toEqual(new Set(["chicken"]));
+    let chicken = 0;
+    let total = 0;
+    for (let i = 0; i < 200; i++) {
+      sim.refreshMerchant();
+      for (const o of sim.state.merchant.offers) {
+        total++;
+        if (cat.speciesOf(o.varietyId).id === "chicken") chicken++;
+      }
+    }
+    // uniform pick would give ≈1/20 hens; the 50 % lean gives well over a third
+    expect(chicken / total).toBeGreaterThan(0.35);
+    expect(chicken / total).toBeLessThan(0.8);
+  });
+});
