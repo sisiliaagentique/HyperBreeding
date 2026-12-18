@@ -21,7 +21,7 @@ const hudNum = (n: number) => fmtNum(Math.floor(n)).replace(/[\u202f\u00a0]/g, "
 const shortMoney = (n: number) =>
   (n < 1000 ? String(Math.round(n)) : n < 1_000_000 ? `${fmtNum(n / 1000, n < 10_000 ? 1 : 0)}k` : `${fmtNum(n / 1_000_000, 1)}M`).replace(/[\u202f\u00a0]/g, " ");
 
-type PanelId = "market" | "animals" | "research" | "encyclopedia" | "production" | "settings" | "rarity" | "build" | null;
+type PanelId = "market" | "animals" | "research" | "encyclopedia" | "production" | "settings" | "rarity" | "build" | "family" | null;
 
 export interface UiHost {
   save(): void;
@@ -57,6 +57,8 @@ export class UI {
   private panel: PanelId = null;
   private shopTab: "coop" | "merchant" | "auction" | "dock" = "coop";
   private marketTab: "sell" | "orders" = "sell";
+  /** animal whose family tree is shown */
+  private familyOf: string | null = null;
   private encFilter = { species: "", tier: "", found: false, sort: "rankDesc", q: "" };
   private encDetail: string | null = null;
   private buildCat: "enclosure" | "industry" | "logistics" = "enclosure";
@@ -266,6 +268,11 @@ export class UI {
         break;
       case "selectAnimal":
         store.select({ kind: "animal", id: d.id! });
+        break;
+      case "family":
+        this.familyOf = d.id!;
+        store.select(null); // the tree needs the room of the inspector
+        this.openPanel("family");
         break;
       case "selectBuilding": {
         store.select({ kind: "building", id: d.id! });
@@ -846,7 +853,10 @@ export class UI {
     const prod = sp.products
       .map((p) => `${itemIcon(p.itemId, 1)} ${esc(sim.cat.item(p.itemId).name)} : ${fmtNum((60 / p.seconds) * p.qty * sim.effects.productionMult * (a.condition >= 1 ? 1 : 0.5), 1)}/min`)
       .join("<br>");
-    const parents = a.parentIds?.map((id) => sim.state.animals[id]?.name ?? "†").map(esc).join(" × ");
+    const parents = a.parentIds?.map((id) => sim.ancestor(id)?.name ?? "?").map(esc).join(" × ");
+    const lin = sim.cat.balance.lineage;
+    const pure = a.lineage >= lin.pureFrom;
+    const ownBonus = Math.round(Math.min(lin.maxBonus, lin.bonusPerGen * (a.lineage - 1)) * 100);
     const homes = Object.values(sim.state.buildings).filter((b) => b.id !== a.enclosureId && sim.def(b).kind === "enclosure" && sim.def(b).habitat === sp.habitat);
     const moveOpts = homes.map((b) => `<option value="${b.id}">${esc(sim.def(b).name)} (${sim.usedSlots(b.id)}/${sim.capacityOf(b)})</option>`).join("");
     const hasPlant = Object.values(sim.state.buildings).some((b) => sim.def(b).kind === "slaughter");
@@ -866,7 +876,9 @@ export class UI {
       <div class="kv"><span>${t("insp.production")}</span><span>${adult ? prod : "—"}</span></div>
       <div class="kv"><span>État</span><span>${adult ? t("insp.age.adult") : t("insp.age.young", { secs: secs(a.adultAtTick - sim.state.tick, sim.tps) })} · ${a.condition >= 1 ? t("insp.condition.fed") : t("insp.condition.hungry")}${cd}</span></div>
       <div class="kv"><span>${t("insp.origin")}</span><span>${t(`origin.${a.origin}`)}${parents ? ` · ${t("insp.parents")} : ${parents}` : ""}</span></div>
+      <div class="kv"><span>${t("insp.lineage")}</span><span>${t("insp.lineageGen", { n: a.lineage })}${pure ? ` <b class="pure-badge">✦ ${t("insp.pureLine")}</b>` : ""}${ownBonus ? `<br><small class="muted">${t("insp.lineageBonus", { pct: ownBonus })}</small>` : ""}</span></div>
       <div class="kv"><span>${t("insp.value")}</span><span>${fmtMoney(v.baseValue)}</span></div>
+      <button class="family-btn" data-act="family" data-id="${a.id}">🌳 ${t("insp.familyBtn")}</button>
       <div class="row rename"><input value="${esc(a.name)}" maxlength="24"><button data-act="rename" data-id="${a.id}">${t("insp.rename")}</button></div>
       ${homes.length ? `<div class="row move"><select>${moveOpts}</select><button data-act="move" data-id="${a.id}">${t("insp.move")}</button></div>` : ""}
       <div class="row">
@@ -898,10 +910,11 @@ export class UI {
       case "production": html = this.productionPanel(); break;
       case "settings": html = this.settingsPanel(); break;
       case "rarity": html = this.rarityPanel(); break;
+      case "family": html = this.familyPanel(); break;
     }
     el.classList.remove("hidden");
     // a different panel or tab starts at the top (morph keeps the scroll of the old one otherwise)
-    const view = `${this.panel}:${this.panel === "market" ? this.marketTab : this.panel === "animals" ? this.shopTab : ""}`;
+    const view = `${this.panel}:${this.panel === "market" ? this.marketTab : this.panel === "animals" ? this.shopTab : this.panel === "family" ? this.familyOf : ""}`;
     const changed = el.dataset.view !== view;
     el.dataset.panel = this.panel;
     el.dataset.view = view;
@@ -1158,6 +1171,69 @@ export class UI {
       `<p class="muted small rt-help">${t("research.treeHelp")}</p>
        <div class="rt-scroll"><div class="rtree" style="width:${width}px;height:${height}px">${lanesHTML}<svg class="rt-links" width="${width}" height="${height}">${links}</svg>${nodes}</div></div>`,
       `<span class="money-pill rt-progress">${uiIcon("research", 1)}<b class="num">${doneN}<small>/${all.length}</small></b></span>${this.moneyPill()}`,
+    );
+  }
+
+  private familyPanel(): string {
+    const sim = this.sim;
+    const root = this.familyOf ? sim.ancestor(this.familyOf) : null;
+    if (!root) return this.frame(t("family.titleEmpty"), `<p class="muted">${t("family.gone")}</p>`);
+    const W = 196, NH = 58, SLOT = 64, GAP = 40, GENS = 4, HEADH = 24;
+    const height = HEADH + SLOT * 2 ** (GENS - 1);
+    const width = GENS * W + (GENS - 1) * GAP;
+    type N = NonNullable<ReturnType<Sim["ancestor"]>>;
+    const nodes: string[] = [];
+    const links: string[] = [];
+    const yOf = (g: number, i: number) => HEADH + (i + 0.5) * SLOT * 2 ** (GENS - 1 - g);
+    const node = (n: N, g: number, i: number) => {
+      const v = sim.cat.variety(n.varietyId);
+      const x = g * (W + GAP), y = yOf(g, i) - NH / 2;
+      const tags = [
+        n.origin === "mutation" ? `<span class="ft mut">⚡ ${t("family.mutation")}</span>` : "",
+        n.lineage >= sim.cat.balance.lineage.pureFrom ? `<span class="ft pure">✦ ${t("family.gen", { n: n.lineage })}</span>` : n.lineage > 1 ? `<span class="ft">${t("family.gen", { n: n.lineage })}</span>` : "",
+        n.alive ? "" : `<span class="ft gone">${t("family.sold")}</span>`,
+      ].join("");
+      nodes.push(`<button class="fnode tier-${v.tier}${n.alive ? "" : " gone"}${g === 0 ? " root" : ""}" style="left:${x}px;top:${y}px;width:${W}px;height:${NH}px" data-act="family" data-id="${n.id}" title="${esc(v.displayName)}">
+        <span class="fsprite">${spriteHTML(n.varietyId, 2)}</span>
+        <span class="finfo"><b>${esc(n.name)}</b><small style="color:${TIER_STYLES[v.tier].color}">${TIER_STYLES[v.tier].symbol} ${esc(v.displayName)}</small><span class="ftags">${tags}</span></span></button>`);
+    };
+    const leaf = (label: string, g: number, i: number, from: { x: number; y: number }) => {
+      const x = g * (W + GAP), y = yOf(g, i * 2 + 0.5) - 16;
+      nodes.push(`<div class="fleaf" style="left:${x}px;top:${y}px;width:${W}px">${label}</div>`);
+      links.push(`<path class="f-link leaf" d="M${from.x} ${from.y} H${x}"/>`);
+    };
+    const walk = (n: N, g: number, i: number) => {
+      node(n, g, i);
+      if (g >= GENS - 1) return;
+      const from = { x: g * (W + GAP) + W, y: yOf(g, i) };
+      if (!n.parentIds) {
+        leaf(t("family.bought", { origin: t(`origin.${n.origin}`) }), g + 1, i, from);
+        return;
+      }
+      n.parentIds.forEach((pid, k) => {
+        const p = sim.ancestor(pid);
+        const ci = i * 2 + k;
+        const to = { x: (g + 1) * (W + GAP), y: yOf(g + 1, ci) };
+        const mx = (from.x + to.x) / 2;
+        const cls = n.origin === "mutation" ? "mut" : p && p.varietyId === n.varietyId ? "same" : "";
+        links.push(`<path class="f-link ${cls}" d="M${from.x} ${from.y} C${mx} ${from.y} ${mx} ${to.y} ${to.x} ${to.y}"/>`);
+        if (p) walk(p, g + 1, ci);
+        else nodes.push(`<div class="fnode unknown" style="left:${to.x}px;top:${to.y - NH / 2}px;width:${W}px;height:${NH}px"><span class="finfo"><b>?</b><small class="muted">${t("family.forgotten")}</small></span></div>`);
+      });
+    };
+    walk(root, 0, 0);
+    const heads = Array.from({ length: GENS }, (_, g) => `<span class="fhead" style="left:${g * (W + GAP)}px;width:${W}px">${t(`family.col.${g}`)}</span>`).join("");
+    const lin = sim.cat.balance.lineage;
+    const bonus = Math.round(Math.min(lin.maxBonus, lin.bonusPerGen * (root.lineage - 1)) * 100);
+    const v = sim.cat.variety(root.varietyId);
+    const summary = root.lineage > 1
+      ? t("family.summaryLine", { n: root.lineage, variety: esc(v.displayName) }) + (bonus ? " " + t("family.summaryBonus", { pct: bonus }) : "")
+      : root.origin === "mutation" ? t("family.summaryMutation", { variety: esc(v.displayName) }) : root.parentIds ? t("family.summaryCross", { variety: esc(v.displayName) }) : t("family.summaryFounder");
+    return this.frame(
+      t("family.title", { name: esc(root.name) }),
+      `<p class="fam-summary">${summary}</p><p class="muted small">${t("family.help", { gens: lin.keepGenerations, pure: lin.pureFrom })}</p>
+       <div class="rt-scroll"><div class="ftree" style="width:${width}px;height:${height}px">${heads}<svg class="rt-links" width="${width}" height="${height}">${links.join("")}</svg>${nodes.join("")}</div></div>`,
+      root.alive ? `<button data-act="selectAnimal" data-id="${root.id}">${t("family.select")}</button>` : "",
     );
   }
 

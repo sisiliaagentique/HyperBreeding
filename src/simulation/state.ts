@@ -4,7 +4,7 @@
  */
 import type { RngState } from "../core/rng";
 
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 export type Dir = 0 | 1 | 2 | 3; // 0=E, 1=S, 2=W, 3=N
 
@@ -53,6 +53,17 @@ export interface AnimalInstance {
   breedCooldownUntil: number;
   /** how the animal was obtained */
   origin: "start" | "coop" | "merchant" | "auction" | "breeding" | "mutation";
+  /** generations of the same variety in a row (1 = founder: bought, or a mutation) */
+  lineage: number;
+}
+
+/** what the farm remembers of an ancestor that left (sold, processed) */
+export interface PedigreeEntry {
+  varietyId: string;
+  name: string;
+  parentIds: [string, string] | null;
+  origin: AnimalInstance["origin"];
+  lineage: number;
 }
 
 export interface Breeding {
@@ -157,6 +168,8 @@ export interface GameState {
   nameCounter: number;
   lastDay: number;
   orders: Order[];
+  /** ancestors no longer on the farm, kept while a living animal descends from them (3 generations) */
+  pedigree: Record<string, PedigreeEntry>;
   /** separate stream so orders never shift the main simulation RNG (keeps balance runs comparable) */
   orderRng: RngState;
 }

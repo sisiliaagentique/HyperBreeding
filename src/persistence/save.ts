@@ -78,6 +78,18 @@ export const MIGRATIONS: Record<number, Migration> = {
     s.schemaVersion = 3;
     return s;
   },
+  3: (s) => {
+    // v3 → v4: family trees. Lineage is rebuilt from the parents still on the farm, oldest first;
+    // ancestors already sold were never remembered, so their lines restart at 1.
+    s.pedigree ??= {};
+    const animals = Object.values<any>(s.animals ?? {}).sort((a, b) => a.bornTick - b.bornTick);
+    for (const a of animals) {
+      const ps = (a.parentIds ?? []).map((id: string) => s.animals[id]).filter(Boolean);
+      a.lineage ??= ps.length === 2 && ps.every((p: any) => p.varietyId === a.varietyId && p.lineage) ? Math.min(99, Math.min(ps[0].lineage, ps[1].lineage) + 1) : 1;
+    }
+    s.schemaVersion = 4;
+    return s;
+  },
 };
 
 export function migrate(raw: Record<string, any>): Record<string, any> {
@@ -113,7 +125,10 @@ export function validateState(s: any, cat: Catalog): GameState {
   for (const a of Object.values<any>(s.animals)) {
     need(cat.varieties.has(a.varietyId), `variety ${a.varietyId}`);
     need(a.enclosureId === null || s.buildings[a.enclosureId], `animal ${a.id} enclosure`);
+    need(Number.isInteger(a.lineage) && a.lineage >= 1, `animal ${a.id} lineage`);
   }
+  need(typeof s.pedigree === "object" && s.pedigree !== null, "pedigree");
+  for (const [id, p] of Object.entries<any>(s.pedigree)) need(cat.varieties.has(p.varietyId) && Number.isInteger(p.lineage), `pedigree ${id}`);
   for (const [item, q] of Object.entries<any>(s.inventory ?? {})) need(cat.items.has(item) && Number.isInteger(q) && q >= 0, `inventory ${item}`);
   for (const r of s.research ?? []) need(cat.research.has(r), `research ${r}`);
   for (const id of Object.keys(s.encyclopedia ?? {})) need(cat.varieties.has(id), `encyclopedia ${id}`);

@@ -17,6 +17,7 @@ import {
   type GameState,
   type LogEntry,
   type Order,
+  type PedigreeEntry,
 } from "./state";
 
 export type Result<T = undefined> = { ok: true; value: T } | { ok: false; error: string; params?: Record<string, string | number> };
@@ -133,6 +134,7 @@ export class Sim {
       nameCounter: 0,
       lastDay: 0,
       orders: [],
+      pedigree: {},
       orderRng: createRng(seed ^ ORDER_SEED),
     };
     for (const it of cat.items.values()) state.market[it.id] = newMarketEntry(it.refPrice);
@@ -246,6 +248,7 @@ export class Sim {
   private onNewDay() {
     const s = this.state;
     this.stepOrders();
+    this.prunePedigree();
     // upkeep
     let cost = 0;
     for (const a of Object.values(s.animals)) {
@@ -578,6 +581,7 @@ export class Sim {
       parentIds: parents,
       breedCooldownUntil: 0,
       origin,
+      lineage: this.lineageOf(varietyId, parents),
     };
     this.state.animals[a.id] = a;
     this.discover(varietyId, origin);
@@ -638,7 +642,50 @@ export class Sim {
     return this.state.breedings.some((b) => b.parentA === animalId || b.parentB === animalId);
   }
 
+  /** a baby continues its parents' line when both are its own variety; anything else starts a new line */
+  private lineageOf(varietyId: string, parents: [string, string] | null): number {
+    if (!parents) return 1;
+    const [a, b] = parents.map((id) => this.ancestor(id));
+    if (!a || !b || a.varietyId !== varietyId || b.varietyId !== varietyId) return 1;
+    return Math.min(99, Math.min(a.lineage, b.lineage) + 1);
+  }
+
+  /** a living animal or a remembered ancestor */
+  ancestor(id: string): (PedigreeEntry & { id: string; alive: boolean }) | null {
+    const a = this.state.animals[id];
+    if (a) return { id, varietyId: a.varietyId, name: a.name, parentIds: a.parentIds, origin: a.origin, lineage: a.lineage, alive: true };
+    const p = this.state.pedigree[id];
+    return p ? { id, ...p, alive: false } : null;
+  }
+
+  /** mutation bonus of a pair: +5 % per shared generation of pure line, capped */
+  lineageBonus(aId: string, bId: string): number {
+    const a = this.state.animals[aId];
+    const b = this.state.animals[bId];
+    if (!a || !b || a.varietyId !== b.varietyId) return 1;
+    const l = this.cat.balance.lineage;
+    return 1 + Math.min(l.maxBonus, l.bonusPerGen * (Math.min(a.lineage, b.lineage) - 1));
+  }
+
+  /** drop remembered ancestors no living animal descends from (within keepGenerations) */
+  private prunePedigree() {
+    const s = this.state;
+    if (!Object.keys(s.pedigree).length) return;
+    const keep = new Set<string>();
+    const walk = (ids: [string, string] | null, depth: number) => {
+      if (!ids || depth > this.cat.balance.lineage.keepGenerations) return;
+      for (const id of ids) {
+        if (s.pedigree[id]) keep.add(id);
+        walk(this.ancestor(id)?.parentIds ?? null, depth + 1);
+      }
+    };
+    for (const a of Object.values(s.animals)) walk(a.parentIds, 1);
+    for (const id of Object.keys(s.pedigree)) if (!keep.has(id)) delete s.pedigree[id];
+  }
+
   private removeAnimal(id: string) {
+    const a = this.state.animals[id];
+    if (a) this.state.pedigree[id] = { varietyId: a.varietyId, name: a.name, parentIds: a.parentIds, origin: a.origin, lineage: a.lineage };
     delete this.state.animals[id];
     this.events.emit("animalRemoved", id);
   }
@@ -739,7 +786,7 @@ export class Sim {
     const a = this.state.animals[aId];
     const b = this.state.animals[bId];
     if (!a || !b) return [];
-    return mutationOdds(this.cat, a.varietyId, b.varietyId, this.breedingMultiplier(this.cat.speciesOf(a.varietyId).id));
+    return mutationOdds(this.cat, a.varietyId, b.varietyId, this.breedingMultiplier(this.cat.speciesOf(a.varietyId).id) * this.lineageBonus(aId, bId));
   }
 
   canBreed(aId: string, bId: string): Result<number> {
@@ -786,7 +833,7 @@ export class Sim {
       const b = s.animals[br.parentB];
       if (!a || !b || !s.buildings[br.enclosureId]) continue;
       const sp = this.cat.speciesOf(a.varietyId);
-      const res = rollOffspring(this.cat, s.rng, a.varietyId, b.varietyId, this.breedingMultiplier(sp.id));
+      const res = rollOffspring(this.cat, s.rng, a.varietyId, b.varietyId, this.breedingMultiplier(sp.id) * this.lineageBonus(a.id, b.id));
       const cd = this.seconds(sp.breedCooldown);
       a.breedCooldownUntil = s.tick + cd;
       b.breedCooldownUntil = s.tick + cd;

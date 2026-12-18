@@ -47,6 +47,9 @@ npm run dev        # http://localhost:5178
   with its odds, watch the parents meet under a heart, and the baby appear
   between them and grow up (growth bar); pity counter, cooldowns, research
   multipliers.
+- **Family trees and pure lines** — open any animal's pedigree over four
+  generations (sold ancestors are remembered); breeding the same variety
+  generation after generation raises mutation odds by up to +25 %.
 - **Client orders** — bakeries, hotels and labs order your goods at a fixed
   premium that ignores market saturation; deliver in time to build reputation
   and raise every future reward.
@@ -69,7 +72,7 @@ npm run dev        # http://localhost:5178
   yesterday's net, stock with its cap, collection), a bottom dock of pixel
   icons, a big round *Collecter* button with a badge, stroked numbers, candy
   buttons, a build tray, objective card.
-- **17 research nodes**, 7-step skippable tutorial, encyclopedia with
+- **24 research nodes in a tree** (five branches, prerequisite links), 7-step skippable tutorial, encyclopedia with
   silhouettes, filters, hints and collection progress, production dashboard
   with bottlenecks.
 - **Saves** — autosave every 60 s, checksum, atomic write with backup rotation,

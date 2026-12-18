@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.10.0 — 2026-12-18
+
+### Added
+- Family trees: every animal sheet has a "Family tree" button that opens
+  its pedigree over four generations (animal, parents, grandparents,
+  great-grandparents). Links show a pure line (same variety, gold), a cross
+  (grey) or a mutation (purple, dashed); bought founders end the tree.
+  Clicking an ancestor opens its own tree, even after it left the farm.
+- Lineage: each animal counts how many generations of its variety came in a
+  row (bought animals and mutations start a new line at 1). Two partners of
+  the same line get +5 % mutation chance per shared generation, up to +25 %;
+  from generation 5 the sheet shows "Pure line".
+- The farm remembers ancestors that were sold for as long as a living animal
+  descends from them (3 generations); the rest is forgotten each morning, so
+  saves stay small.
+
+### Changed
+- Save format 4: existing saves rebuild lineages from the parents still on
+  the farm.
+
 ## 0.9.0 — 2026-12-18
 
 ### Changed

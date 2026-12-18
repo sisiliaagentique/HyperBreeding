@@ -49,7 +49,7 @@
    "itemsSold": {
     "egg": 2160
    },
-   "msPerDay": 6.07,
+   "msPerDay": 5.61,
    "rarest": "leghorn",
    "daily": [
     {
@@ -187,7 +187,7 @@
    "itemsSold": {
     "egg": 2160
    },
-   "msPerDay": 5.75,
+   "msPerDay": 5.52,
    "rarest": "leghorn",
    "daily": [
     {
@@ -325,7 +325,7 @@
    "itemsSold": {
     "egg": 2160
    },
-   "msPerDay": 6.04,
+   "msPerDay": 5.7,
    "rarest": "leghorn",
    "daily": [
     {
@@ -463,7 +463,7 @@
    "itemsSold": {
     "egg": 2160
    },
-   "msPerDay": 8.27,
+   "msPerDay": 5.67,
    "rarest": "leghorn",
    "daily": [
     {
@@ -601,7 +601,7 @@
    "itemsSold": {
     "egg": 2160
    },
-   "msPerDay": 10.75,
+   "msPerDay": 5.64,
    "rarest": "leghorn",
    "daily": [
     {
@@ -739,7 +739,7 @@
    "itemsSold": {
     "egg": 2160
    },
-   "msPerDay": 5.89,
+   "msPerDay": 5.62,
    "rarest": "leghorn",
    "daily": [
     {
@@ -877,7 +877,7 @@
    "itemsSold": {
     "egg": 2160
    },
-   "msPerDay": 5.58,
+   "msPerDay": 5.66,
    "rarest": "leghorn",
    "daily": [
     {
@@ -1015,7 +1015,7 @@
    "itemsSold": {
     "egg": 2160
    },
-   "msPerDay": 5.9,
+   "msPerDay": 5.91,
    "rarest": "leghorn",
    "daily": [
     {
@@ -1153,7 +1153,7 @@
    "itemsSold": {
     "egg": 2160
    },
-   "msPerDay": 11.05,
+   "msPerDay": 5.82,
    "rarest": "leghorn",
    "daily": [
     {
@@ -1291,7 +1291,7 @@
    "itemsSold": {
     "egg": 2160
    },
-   "msPerDay": 6.63,
+   "msPerDay": 5.64,
    "rarest": "leghorn",
    "daily": [
     {
@@ -1429,7 +1429,7 @@
    "itemsSold": {
     "egg": 2160
    },
-   "msPerDay": 5.51,
+   "msPerDay": 5.57,
    "rarest": "leghorn",
    "daily": [
     {
@@ -1567,7 +1567,7 @@
    "itemsSold": {
     "egg": 2160
    },
-   "msPerDay": 5.44,
+   "msPerDay": 5.49,
    "rarest": "leghorn",
    "daily": [
     {
@@ -1718,7 +1718,7 @@
     "milk": 4407,
     "manure": 10115
    },
-   "msPerDay": 198.48,
+   "msPerDay": 205.69,
    "rarest": "leghorn",
    "daily": [
     {
@@ -1869,7 +1869,7 @@
     "goat_milk": 4662,
     "milk": 6150
    },
-   "msPerDay": 221.67,
+   "msPerDay": 236.69,
    "rarest": "leghorn",
    "daily": [
     {
@@ -2020,7 +2020,7 @@
     "milk": 3748,
     "manure": 30565
    },
-   "msPerDay": 163.69,
+   "msPerDay": 161.41,
    "rarest": "leghorn",
    "daily": [
     {
@@ -2171,7 +2171,7 @@
     "milk": 4104,
     "manure": 5680
    },
-   "msPerDay": 199.38,
+   "msPerDay": 179.02,
    "rarest": "leghorn",
    "daily": [
     {
@@ -2322,7 +2322,7 @@
     "milk": 4036,
     "manure": 38097
    },
-   "msPerDay": 184.21,
+   "msPerDay": 179.59,
    "rarest": "leghorn",
    "daily": [
     {
@@ -2473,7 +2473,7 @@
     "milk": 4005,
     "manure": 7092
    },
-   "msPerDay": 209.5,
+   "msPerDay": 202.37,
    "rarest": "leghorn",
    "daily": [
     {
@@ -2624,7 +2624,7 @@
     "down": 2191,
     "milk": 17118
    },
-   "msPerDay": 182.38,
+   "msPerDay": 178.07,
    "rarest": "leghorn",
    "daily": [
     {
@@ -2775,7 +2775,7 @@
     "milk": 3440,
     "manure": 26654
    },
-   "msPerDay": 175.34,
+   "msPerDay": 178.35,
    "rarest": "leghorn",
    "daily": [
     {
@@ -2926,7 +2926,7 @@
     "milk": 6761,
     "manure": 11042
    },
-   "msPerDay": 184.53,
+   "msPerDay": 183.64,
    "rarest": "leghorn",
    "daily": [
     {
@@ -3077,7 +3077,7 @@
     "down": 2592,
     "manure": 49071
    },
-   "msPerDay": 224.97,
+   "msPerDay": 226.14,
    "rarest": "leghorn",
    "daily": [
     {
@@ -3228,7 +3228,7 @@
     "down": 2273,
     "milk": 7632
    },
-   "msPerDay": 189.62,
+   "msPerDay": 187.34,
    "rarest": "leghorn",
    "daily": [
     {
@@ -3379,7 +3379,7 @@
     "milk": 3754,
     "manure": 12386
    },
-   "msPerDay": 182.81,
+   "msPerDay": 184.69,
    "rarest": "leghorn",
    "daily": [
     {
@@ -3488,10 +3488,10 @@
    "seed": 1000,
    "final": {
     "day": 120,
-    "money": 6017,
-    "netWorth": 58396,
-    "earnedToday": 4097,
-    "animals": 201,
+    "money": 5256,
+    "netWorth": 53468,
+    "earnedToday": 2822,
+    "animals": 200,
     "buildings": 124,
     "parcels": 7,
     "discovered": 36,
@@ -3499,8 +3499,8 @@
    },
    "firstTier": {
     "yellow": 0,
-    "red": 45.5,
-    "blue": 118.8,
+    "red": 39.6,
+    "blue": null,
     "purple": null
    },
    "milestones": {
@@ -3520,25 +3520,26 @@
     "productivity",
     "biolab"
    ],
-   "breedings": 1053,
-   "mutations": 121,
+   "breedings": 1057,
+   "mutations": 130,
    "aid": 0,
-   "orders": 6,
+   "orders": 1,
    "lines": 0,
    "failures": {},
    "itemsSold": {
-    "egg": 5772,
-    "wool": 2519,
-    "duck_egg": 1773,
-    "down": 471,
-    "goat_milk": 1995,
-    "milk": 2111,
-    "feather": 19,
-    "manure": 853,
-    "donkey_milk": 15
+    "egg": 5577,
+    "wool": 3136,
+    "duck_egg": 1562,
+    "down": 400,
+    "goat_milk": 1827,
+    "milk": 1060,
+    "manure": 3072,
+    "truffle": 34,
+    "buffalo_milk": 92,
+    "antler": 3
    },
-   "msPerDay": 94.05,
-   "rarest": "dindon_vitrail",
+   "msPerDay": 90.67,
+   "rarest": "bison_bois",
    "daily": [
     {
      "day": 1,
@@ -3597,43 +3598,43 @@
     },
     {
      "day": 50,
-     "money": 284,
-     "netWorth": 13800,
-     "earnedToday": 1587,
-     "animals": 58,
-     "buildings": 82,
+     "money": 535,
+     "netWorth": 14605,
+     "earnedToday": 1529,
+     "animals": 57,
+     "buildings": 75,
      "parcels": 5,
-     "discovered": 13,
+     "discovered": 14,
      "research": 4
     },
     {
      "day": 75,
-     "money": 5050,
-     "netWorth": 28120,
-     "earnedToday": 1638,
-     "animals": 110,
+     "money": 4299,
+     "netWorth": 30377,
+     "earnedToday": 4782,
+     "animals": 113,
      "buildings": 99,
      "parcels": 6,
-     "discovered": 23,
-     "research": 7
+     "discovered": 26,
+     "research": 6
     },
     {
      "day": 100,
-     "money": 1845,
-     "netWorth": 38314,
-     "earnedToday": 1595,
-     "animals": 157,
+     "money": 4996,
+     "netWorth": 42679,
+     "earnedToday": 2448,
+     "animals": 158,
      "buildings": 124,
      "parcels": 7,
-     "discovered": 32,
+     "discovered": 31,
      "research": 7
     },
     {
      "day": 120,
-     "money": 6017,
-     "netWorth": 58396,
-     "earnedToday": 4097,
-     "animals": 201,
+     "money": 5256,
+     "netWorth": 53468,
+     "earnedToday": 2822,
+     "animals": 200,
      "buildings": 124,
      "parcels": 7,
      "discovered": 36,
@@ -3646,19 +3647,19 @@
    "seed": 8919,
    "final": {
     "day": 120,
-    "money": 611,
-    "netWorth": 58046,
-    "earnedToday": 2272,
-    "animals": 216,
-    "buildings": 117,
-    "parcels": 8,
-    "discovered": 39,
+    "money": 1479,
+    "netWorth": 66144,
+    "earnedToday": 2260,
+    "animals": 224,
+    "buildings": 101,
+    "parcels": 7,
+    "discovered": 38,
     "research": 7
    },
    "firstTier": {
     "yellow": 0,
-    "red": 33.5,
-    "blue": 68.9,
+    "red": 28.7,
+    "blue": 72.8,
     "purple": null
    },
    "milestones": {
@@ -3678,27 +3679,24 @@
     "productivity",
     "biolab"
    ],
-   "breedings": 1145,
-   "mutations": 115,
+   "breedings": 1286,
+   "mutations": 154,
    "aid": 0,
-   "orders": 5,
+   "orders": 6,
    "lines": 0,
    "failures": {},
    "itemsSold": {
-    "egg": 6018,
-    "goat_milk": 2191,
-    "wool": 2275,
-    "duck_egg": 3799,
-    "down": 1064,
-    "milk": 1259,
-    "manure": 1115,
-    "feather": 74,
-    "bison_fiber": 103,
-    "antler": 2,
-    "horsehair": 1
+    "egg": 5572,
+    "goat_milk": 2303,
+    "wool": 2973,
+    "duck_egg": 3974,
+    "down": 1094,
+    "milk": 285,
+    "manure": 4,
+    "angora": 83
    },
-   "msPerDay": 129.93,
-   "rarest": "porc_phosphore",
+   "msPerDay": 111.52,
+   "rarest": "lapin_opale",
    "daily": [
     {
      "day": 1,
@@ -3746,57 +3744,57 @@
     },
     {
      "day": 30,
-     "money": 257,
-     "netWorth": 7804,
-     "earnedToday": 1646,
-     "animals": 49,
-     "buildings": 43,
+     "money": 378,
+     "netWorth": 7243,
+     "earnedToday": 1280,
+     "animals": 46,
+     "buildings": 33,
      "parcels": 3,
-     "discovered": 12,
-     "research": 3
+     "discovered": 11,
+     "research": 4
     },
     {
      "day": 50,
-     "money": 2936,
-     "netWorth": 21212,
-     "earnedToday": 2392,
-     "animals": 100,
+     "money": 626,
+     "netWorth": 18229,
+     "earnedToday": 1862,
+     "animals": 104,
      "buildings": 72,
-     "parcels": 5,
-     "discovered": 25,
+     "parcels": 6,
+     "discovered": 22,
      "research": 4
     },
     {
      "day": 75,
-     "money": 4184,
-     "netWorth": 40965,
-     "earnedToday": 1981,
-     "animals": 153,
-     "buildings": 88,
+     "money": 2198,
+     "netWorth": 36305,
+     "earnedToday": 2241,
+     "animals": 156,
+     "buildings": 87,
      "parcels": 6,
-     "discovered": 32,
+     "discovered": 31,
      "research": 6
     },
     {
      "day": 100,
-     "money": 1793,
-     "netWorth": 50950,
-     "earnedToday": 2397,
-     "animals": 194,
+     "money": 1802,
+     "netWorth": 58233,
+     "earnedToday": 2639,
+     "animals": 193,
      "buildings": 101,
      "parcels": 7,
-     "discovered": 37,
+     "discovered": 36,
      "research": 7
     },
     {
      "day": 120,
-     "money": 611,
-     "netWorth": 58046,
-     "earnedToday": 2272,
-     "animals": 216,
-     "buildings": 117,
-     "parcels": 8,
-     "discovered": 39,
+     "money": 1479,
+     "netWorth": 66144,
+     "earnedToday": 2260,
+     "animals": 224,
+     "buildings": 101,
+     "parcels": 7,
+     "discovered": 38,
      "research": 7
     }
    ]
@@ -3806,19 +3804,19 @@
    "seed": 16838,
    "final": {
     "day": 120,
-    "money": 987,
-    "netWorth": 61616,
-    "earnedToday": 5215,
-    "animals": 202,
-    "buildings": 122,
-    "parcels": 9,
-    "discovered": 41,
+    "money": 2936,
+    "netWorth": 69803,
+    "earnedToday": 2376,
+    "animals": 193,
+    "buildings": 120,
+    "parcels": 8,
+    "discovered": 40,
     "research": 7
    },
    "firstTier": {
     "yellow": 0,
     "red": 40.1,
-    "blue": 110.9,
+    "blue": 89.5,
     "purple": null
    },
    "milestones": {
@@ -3838,25 +3836,23 @@
     "productivity",
     "biolab"
    ],
-   "breedings": 1053,
-   "mutations": 115,
+   "breedings": 982,
+   "mutations": 105,
    "aid": 0,
-   "orders": 5,
+   "orders": 9,
    "lines": 0,
    "failures": {},
    "itemsSold": {
-    "egg": 5841,
-    "wool": 3408,
-    "duck_egg": 2147,
-    "down": 601,
-    "goat_milk": 1972,
-    "feather": 77,
-    "manure": 1685,
-    "milk": 487,
-    "horsehair": 52,
-    "antler": 18
+    "egg": 5874,
+    "wool": 3295,
+    "duck_egg": 1608,
+    "down": 430,
+    "goat_milk": 2184,
+    "feather": 37,
+    "manure": 347,
+    "milk": 467
    },
-   "msPerDay": 95.85,
+   "msPerDay": 88.17,
    "rarest": "canard_mercure",
    "daily": [
     {
@@ -3927,35 +3923,35 @@
     },
     {
      "day": 75,
-     "money": 2549,
-     "netWorth": 28587,
-     "earnedToday": 2611,
-     "animals": 118,
+     "money": 1309,
+     "netWorth": 27772,
+     "earnedToday": 2667,
+     "animals": 120,
      "buildings": 76,
      "parcels": 6,
-     "discovered": 27,
-     "research": 6
+     "discovered": 31,
+     "research": 7
     },
     {
      "day": 100,
-     "money": 695,
-     "netWorth": 38132,
-     "earnedToday": 3638,
-     "animals": 161,
+     "money": 849,
+     "netWorth": 59053,
+     "earnedToday": 2370,
+     "animals": 171,
      "buildings": 97,
      "parcels": 8,
-     "discovered": 33,
+     "discovered": 37,
      "research": 7
     },
     {
      "day": 120,
-     "money": 987,
-     "netWorth": 61616,
-     "earnedToday": 5215,
-     "animals": 202,
-     "buildings": 122,
-     "parcels": 9,
-     "discovered": 41,
+     "money": 2936,
+     "netWorth": 69803,
+     "earnedToday": 2376,
+     "animals": 193,
+     "buildings": 120,
+     "parcels": 8,
+     "discovered": 40,
      "research": 7
     }
    ]
@@ -3965,19 +3961,19 @@
    "seed": 24757,
    "final": {
     "day": 120,
-    "money": 5065,
-    "netWorth": 64434,
-    "earnedToday": 1763,
-    "animals": 203,
+    "money": 3117,
+    "netWorth": 55839,
+    "earnedToday": 2509,
+    "animals": 209,
     "buildings": 147,
-    "parcels": 8,
-    "discovered": 39,
+    "parcels": 7,
+    "discovered": 38,
     "research": 7
    },
    "firstTier": {
     "yellow": 0,
-    "red": 35.1,
-    "blue": 104.8,
+    "red": 35.6,
+    "blue": 91.8,
     "purple": null
    },
    "milestones": {
@@ -3986,7 +3982,7 @@
     "firstSale": 0.5,
     "firstBreed": 0.5,
     "builtEnclosure": 1.1,
-    "firstParcel": 19
+    "firstParcel": 19.4
    },
    "researched": [
     "genetics_1",
@@ -3997,25 +3993,24 @@
     "productivity",
     "biolab"
    ],
-   "breedings": 1007,
-   "mutations": 110,
+   "breedings": 1226,
+   "mutations": 144,
    "aid": 0,
-   "orders": 3,
+   "orders": 1,
    "lines": 0,
    "failures": {},
    "itemsSold": {
-    "egg": 5606,
-    "wool": 2068,
-    "duck_egg": 1522,
-    "down": 409,
-    "goat_milk": 2470,
-    "milk": 2150,
-    "manure": 1507,
-    "horsehair": 28,
-    "buffalo_milk": 192
+    "egg": 5448,
+    "wool": 2312,
+    "duck_egg": 1063,
+    "down": 254,
+    "milk": 2626,
+    "goat_milk": 2978,
+    "manure": 969,
+    "horsehair": 36
    },
-   "msPerDay": 99.8,
-   "rarest": "lapin_opale",
+   "msPerDay": 112.65,
+   "rarest": "dindon_vitrail",
    "daily": [
     {
      "day": 1,
@@ -4052,68 +4047,68 @@
     },
     {
      "day": 20,
-     "money": 341,
-     "netWorth": 2887,
-     "earnedToday": 528,
-     "animals": 18,
-     "buildings": 18,
+     "money": 378,
+     "netWorth": 3010,
+     "earnedToday": 554,
+     "animals": 20,
+     "buildings": 17,
      "parcels": 2,
-     "discovered": 6,
+     "discovered": 7,
      "research": 0
     },
     {
      "day": 30,
-     "money": 858,
-     "netWorth": 6030,
-     "earnedToday": 930,
-     "animals": 32,
-     "buildings": 33,
+     "money": 1078,
+     "netWorth": 6365,
+     "earnedToday": 1008,
+     "animals": 36,
+     "buildings": 39,
      "parcels": 2,
-     "discovered": 10,
-     "research": 1
+     "discovered": 11,
+     "research": 2
     },
     {
      "day": 50,
-     "money": 2963,
-     "netWorth": 16590,
-     "earnedToday": 1626,
-     "animals": 54,
-     "buildings": 81,
+     "money": 2925,
+     "netWorth": 18563,
+     "earnedToday": 2290,
+     "animals": 79,
+     "buildings": 101,
      "parcels": 5,
-     "discovered": 14,
+     "discovered": 20,
      "research": 4
     },
     {
      "day": 75,
-     "money": 738,
-     "netWorth": 26801,
-     "earnedToday": 2441,
-     "animals": 116,
-     "buildings": 97,
+     "money": 1721,
+     "netWorth": 31927,
+     "earnedToday": 2309,
+     "animals": 133,
+     "buildings": 121,
      "parcels": 6,
-     "discovered": 26,
-     "research": 7
+     "discovered": 30,
+     "research": 6
     },
     {
      "day": 100,
-     "money": 2544,
-     "netWorth": 40458,
-     "earnedToday": 2580,
-     "animals": 155,
-     "buildings": 122,
+     "money": 923,
+     "netWorth": 47713,
+     "earnedToday": 2601,
+     "animals": 183,
+     "buildings": 141,
      "parcels": 7,
-     "discovered": 33,
+     "discovered": 34,
      "research": 7
     },
     {
      "day": 120,
-     "money": 5065,
-     "netWorth": 64434,
-     "earnedToday": 1763,
-     "animals": 203,
+     "money": 3117,
+     "netWorth": 55839,
+     "earnedToday": 2509,
+     "animals": 209,
      "buildings": 147,
-     "parcels": 8,
-     "discovered": 39,
+     "parcels": 7,
+     "discovered": 38,
      "research": 7
     }
    ]
@@ -4123,13 +4118,13 @@
    "seed": 32676,
    "final": {
     "day": 120,
-    "money": 4037,
-    "netWorth": 37971,
-    "earnedToday": 1661,
-    "animals": 152,
-    "buildings": 89,
-    "parcels": 6,
-    "discovered": 31,
+    "money": 3379,
+    "netWorth": 48134,
+    "earnedToday": 1806,
+    "animals": 187,
+    "buildings": 125,
+    "parcels": 7,
+    "discovered": 32,
     "research": 7
    },
    "firstTier": {
@@ -4155,26 +4150,25 @@
     "productivity",
     "biolab"
    ],
-   "breedings": 644,
-   "mutations": 71,
+   "breedings": 805,
+   "mutations": 89,
    "aid": 0,
    "orders": 4,
    "lines": 0,
    "failures": {},
    "itemsSold": {
-    "egg": 5261,
-    "wool": 1862,
-    "goat_milk": 1786,
-    "duck_egg": 1259,
-    "down": 301,
-    "milk": 1265,
-    "manure": 2031,
-    "antler": 54,
-    "horsehair": 69,
-    "buffalo_milk": 31
+    "egg": 5271,
+    "wool": 2112,
+    "goat_milk": 1550,
+    "duck_egg": 1135,
+    "down": 258,
+    "milk": 1851,
+    "manure": 1287,
+    "antler": 58,
+    "truffle": 10
    },
-   "msPerDay": 57.6,
-   "rarest": "ayam_cemani",
+   "msPerDay": 65.2,
+   "rarest": "valais_blacknose",
    "daily": [
     {
      "day": 1,
@@ -4244,35 +4238,35 @@
     },
     {
      "day": 75,
-     "money": 303,
-     "netWorth": 16323,
-     "earnedToday": 1488,
-     "animals": 64,
-     "buildings": 83,
-     "parcels": 6,
-     "discovered": 18,
+     "money": 1813,
+     "netWorth": 20849,
+     "earnedToday": 1596,
+     "animals": 77,
+     "buildings": 73,
+     "parcels": 5,
+     "discovered": 22,
      "research": 4
     },
     {
      "day": 100,
-     "money": 1623,
-     "netWorth": 27610,
-     "earnedToday": 1910,
-     "animals": 117,
-     "buildings": 89,
+     "money": 6054,
+     "netWorth": 36873,
+     "earnedToday": 3315,
+     "animals": 135,
+     "buildings": 100,
      "parcels": 6,
-     "discovered": 29,
+     "discovered": 27,
      "research": 7
     },
     {
      "day": 120,
-     "money": 4037,
-     "netWorth": 37971,
-     "earnedToday": 1661,
-     "animals": 152,
-     "buildings": 89,
-     "parcels": 6,
-     "discovered": 31,
+     "money": 3379,
+     "netWorth": 48134,
+     "earnedToday": 1806,
+     "animals": 187,
+     "buildings": 125,
+     "parcels": 7,
+     "discovered": 32,
      "research": 7
     }
    ]
@@ -4282,19 +4276,19 @@
    "seed": 40595,
    "final": {
     "day": 120,
-    "money": 2105,
-    "netWorth": 57153,
-    "earnedToday": 3866,
-    "animals": 226,
-    "buildings": 137,
-    "parcels": 9,
-    "discovered": 36,
+    "money": 1266,
+    "netWorth": 51124,
+    "earnedToday": 1596,
+    "animals": 225,
+    "buildings": 89,
+    "parcels": 6,
+    "discovered": 39,
     "research": 7
    },
    "firstTier": {
     "yellow": 0,
     "red": 36.5,
-    "blue": null,
+    "blue": 119.5,
     "purple": null
    },
    "milestones": {
@@ -4314,24 +4308,24 @@
     "productivity",
     "biolab"
    ],
-   "breedings": 1058,
-   "mutations": 115,
+   "breedings": 1039,
+   "mutations": 129,
    "aid": 0,
    "orders": 7,
    "lines": 0,
    "failures": {},
    "itemsSold": {
-    "egg": 6855,
-    "wool": 2358,
-    "duck_egg": 3483,
-    "down": 944,
-    "goat_milk": 1808,
-    "milk": 760,
-    "manure": 505,
-    "feather": 16
+    "egg": 7040,
+    "wool": 2374,
+    "duck_egg": 3411,
+    "down": 934,
+    "goat_milk": 1564,
+    "milk": 663,
+    "manure": 408,
+    "feather": 9
    },
-   "msPerDay": 121.85,
-   "rarest": "faisan_amherst",
+   "msPerDay": 108.61,
+   "rarest": "chevre_basalte",
    "daily": [
     {
      "day": 1,
@@ -4412,24 +4406,24 @@
     },
     {
      "day": 100,
-     "money": 1526,
-     "netWorth": 41022,
-     "earnedToday": 2189,
-     "animals": 174,
-     "buildings": 121,
-     "parcels": 8,
-     "discovered": 31,
+     "money": 1550,
+     "netWorth": 39733,
+     "earnedToday": 1995,
+     "animals": 186,
+     "buildings": 89,
+     "parcels": 6,
+     "discovered": 34,
      "research": 7
     },
     {
      "day": 120,
-     "money": 2105,
-     "netWorth": 57153,
-     "earnedToday": 3866,
-     "animals": 226,
-     "buildings": 137,
-     "parcels": 9,
-     "discovered": 36,
+     "money": 1266,
+     "netWorth": 51124,
+     "earnedToday": 1596,
+     "animals": 225,
+     "buildings": 89,
+     "parcels": 6,
+     "discovered": 39,
      "research": 7
     }
    ]
@@ -4439,19 +4433,19 @@
    "seed": 48514,
    "final": {
     "day": 120,
-    "money": 7770,
-    "netWorth": 63425,
-    "earnedToday": 4152,
-    "animals": 193,
-    "buildings": 132,
-    "parcels": 8,
-    "discovered": 38,
+    "money": 1105,
+    "netWorth": 53654,
+    "earnedToday": 2955,
+    "animals": 194,
+    "buildings": 140,
+    "parcels": 9,
+    "discovered": 40,
     "research": 7
    },
    "firstTier": {
     "yellow": 0,
-    "red": 42,
-    "blue": 115.3,
+    "red": 40.5,
+    "blue": 116.5,
     "purple": null
    },
    "milestones": {
@@ -4471,25 +4465,25 @@
     "productivity",
     "biolab"
    ],
-   "breedings": 1013,
-   "mutations": 115,
+   "breedings": 871,
+   "mutations": 110,
    "aid": 0,
-   "orders": 7,
+   "orders": 10,
    "lines": 0,
    "failures": {},
    "itemsSold": {
-    "egg": 6674,
-    "duck_egg": 3021,
-    "down": 779,
-    "wool": 2190,
-    "goat_milk": 2169,
-    "milk": 1508,
-    "manure": 160,
-    "donkey_milk": 65,
-    "bison_fiber": 10
+    "egg": 6326,
+    "duck_egg": 3303,
+    "down": 849,
+    "wool": 1808,
+    "goat_milk": 2134,
+    "manure": 1048,
+    "feather": 50,
+    "milk": 1526,
+    "donkey_milk": 20
    },
-   "msPerDay": 100.14,
-   "rarest": "lapin_opale",
+   "msPerDay": 86.72,
+   "rarest": "poule_neon",
    "daily": [
     {
      "day": 1,
@@ -4526,9 +4520,9 @@
     },
     {
      "day": 20,
-     "money": 242,
-     "netWorth": 3767,
-     "earnedToday": 642,
+     "money": 246,
+     "netWorth": 3717,
+     "earnedToday": 623,
      "animals": 17,
      "buildings": 23,
      "parcels": 2,
@@ -4537,57 +4531,57 @@
     },
     {
      "day": 30,
-     "money": 90,
-     "netWorth": 5033,
-     "earnedToday": 1210,
-     "animals": 32,
+     "money": 860,
+     "netWorth": 6337,
+     "earnedToday": 1365,
+     "animals": 40,
      "buildings": 29,
-     "parcels": 3,
+     "parcels": 2,
      "discovered": 8,
      "research": 3
     },
     {
      "day": 50,
-     "money": 1983,
-     "netWorth": 14815,
-     "earnedToday": 2131,
-     "animals": 60,
+     "money": 308,
+     "netWorth": 12611,
+     "earnedToday": 1793,
+     "animals": 47,
      "buildings": 69,
-     "parcels": 5,
+     "parcels": 6,
      "discovered": 12,
      "research": 4
     },
     {
      "day": 75,
-     "money": 1893,
-     "netWorth": 27026,
-     "earnedToday": 1515,
-     "animals": 117,
+     "money": 3115,
+     "netWorth": 28080,
+     "earnedToday": 2564,
+     "animals": 103,
      "buildings": 87,
      "parcels": 6,
-     "discovered": 27,
+     "discovered": 26,
      "research": 6
     },
     {
      "day": 100,
-     "money": 2660,
-     "netWorth": 42144,
-     "earnedToday": 2433,
-     "animals": 175,
-     "buildings": 109,
-     "parcels": 7,
-     "discovered": 31,
+     "money": 1084,
+     "netWorth": 39724,
+     "earnedToday": 2439,
+     "animals": 149,
+     "buildings": 131,
+     "parcels": 8,
+     "discovered": 33,
      "research": 7
     },
     {
      "day": 120,
-     "money": 7770,
-     "netWorth": 63425,
-     "earnedToday": 4152,
-     "animals": 193,
-     "buildings": 132,
-     "parcels": 8,
-     "discovered": 38,
+     "money": 1105,
+     "netWorth": 53654,
+     "earnedToday": 2955,
+     "animals": 194,
+     "buildings": 140,
+     "parcels": 9,
+     "discovered": 40,
      "research": 7
     }
    ]
@@ -4597,19 +4591,19 @@
    "seed": 56433,
    "final": {
     "day": 120,
-    "money": 563,
-    "netWorth": 66908,
-    "earnedToday": 4716,
-    "animals": 209,
-    "buildings": 140,
-    "parcels": 10,
-    "discovered": 36,
+    "money": 1498,
+    "netWorth": 68094,
+    "earnedToday": 2888,
+    "animals": 213,
+    "buildings": 118,
+    "parcels": 8,
+    "discovered": 39,
     "research": 7
    },
    "firstTier": {
     "yellow": 0,
-    "red": 34.3,
-    "blue": 70.8,
+    "red": 25.1,
+    "blue": 87.1,
     "purple": null
    },
    "milestones": {
@@ -4618,7 +4612,7 @@
     "firstSale": 0.5,
     "firstBreed": 1.5,
     "builtEnclosure": 3.5,
-    "firstParcel": 14.5
+    "firstParcel": 17.5
    },
    "researched": [
     "genetics_1",
@@ -4629,25 +4623,23 @@
     "productivity",
     "biolab"
    ],
-   "breedings": 1239,
-   "mutations": 134,
+   "breedings": 1120,
+   "mutations": 128,
    "aid": 0,
-   "orders": 14,
+   "orders": 13,
    "lines": 0,
    "failures": {},
    "itemsSold": {
-    "egg": 10942,
-    "wool": 3426,
-    "duck_egg": 3008,
-    "down": 821,
-    "goat_milk": 752,
-    "milk": 271,
-    "feather": 124,
-    "manure": 19,
-    "antler": 6
+    "egg": 11434,
+    "wool": 2429,
+    "duck_egg": 2637,
+    "down": 729,
+    "goat_milk": 1745,
+    "milk": 729,
+    "manure": 298
    },
-   "msPerDay": 103.64,
-   "rarest": "poule_neon",
+   "msPerDay": 97.85,
+   "rarest": "lapin_opale",
    "daily": [
     {
      "day": 1,
@@ -4673,9 +4665,9 @@
     },
     {
      "day": 10,
-     "money": 276,
-     "netWorth": 1937,
-     "earnedToday": 970,
+     "money": 273,
+     "netWorth": 1941,
+     "earnedToday": 967,
      "animals": 18,
      "buildings": 10,
      "parcels": 1,
@@ -4684,68 +4676,68 @@
     },
     {
      "day": 20,
-     "money": 1123,
-     "netWorth": 4821,
-     "earnedToday": 918,
-     "animals": 30,
+     "money": 552,
+     "netWorth": 3773,
+     "earnedToday": 895,
+     "animals": 26,
      "buildings": 20,
      "parcels": 2,
-     "discovered": 7,
-     "research": 0
+     "discovered": 6,
+     "research": 2
     },
     {
      "day": 30,
-     "money": 435,
-     "netWorth": 6569,
-     "earnedToday": 1409,
-     "animals": 41,
-     "buildings": 35,
+     "money": 247,
+     "netWorth": 6533,
+     "earnedToday": 821,
+     "animals": 30,
+     "buildings": 36,
      "parcels": 3,
-     "discovered": 8,
+     "discovered": 9,
      "research": 4
     },
     {
      "day": 50,
-     "money": 2128,
-     "netWorth": 19219,
-     "earnedToday": 1904,
-     "animals": 69,
-     "buildings": 77,
+     "money": 229,
+     "netWorth": 16215,
+     "earnedToday": 1960,
+     "animals": 90,
+     "buildings": 63,
      "parcels": 6,
-     "discovered": 17,
+     "discovered": 18,
      "research": 4
     },
     {
      "day": 75,
-     "money": 2002,
-     "netWorth": 38620,
-     "earnedToday": 2634,
-     "animals": 150,
-     "buildings": 79,
+     "money": 3324,
+     "netWorth": 32824,
+     "earnedToday": 2588,
+     "animals": 146,
+     "buildings": 87,
      "parcels": 6,
-     "discovered": 28,
+     "discovered": 29,
      "research": 6
     },
     {
      "day": 100,
-     "money": 7545,
-     "netWorth": 59726,
-     "earnedToday": 3294,
+     "money": 2108,
+     "netWorth": 48401,
+     "earnedToday": 2335,
      "animals": 181,
-     "buildings": 110,
-     "parcels": 8,
+     "buildings": 102,
+     "parcels": 7,
      "discovered": 34,
      "research": 7
     },
     {
      "day": 120,
-     "money": 563,
-     "netWorth": 66908,
-     "earnedToday": 4716,
-     "animals": 209,
-     "buildings": 140,
-     "parcels": 10,
-     "discovered": 36,
+     "money": 1498,
+     "netWorth": 68094,
+     "earnedToday": 2888,
+     "animals": 213,
+     "buildings": 118,
+     "parcels": 8,
+     "discovered": 39,
      "research": 7
     }
    ]
@@ -4755,19 +4747,19 @@
    "seed": 64352,
    "final": {
     "day": 120,
-    "money": 6102,
-    "netWorth": 72329,
-    "earnedToday": 3835,
-    "animals": 252,
-    "buildings": 139,
-    "parcels": 9,
-    "discovered": 40,
+    "money": 908,
+    "netWorth": 59116,
+    "earnedToday": 3016,
+    "animals": 242,
+    "buildings": 112,
+    "parcels": 8,
+    "discovered": 41,
     "research": 7
    },
    "firstTier": {
     "yellow": 0,
     "red": 35.1,
-    "blue": 114.3,
+    "blue": 76.1,
     "purple": null
    },
    "milestones": {
@@ -4787,24 +4779,24 @@
     "productivity",
     "biolab"
    ],
-   "breedings": 1237,
-   "mutations": 121,
+   "breedings": 1184,
+   "mutations": 167,
    "aid": 0,
-   "orders": 3,
+   "orders": 8,
    "lines": 0,
    "failures": {},
    "itemsSold": {
-    "egg": 6524,
-    "wool": 3174,
-    "duck_egg": 2124,
-    "down": 588,
-    "goat_milk": 2395,
-    "milk": 1457,
-    "manure": 352,
-    "donkey_milk": 158
+    "egg": 6310,
+    "wool": 3238,
+    "duck_egg": 2054,
+    "down": 562,
+    "goat_milk": 2366,
+    "milk": 1323,
+    "manure": 449,
+    "buffalo_milk": 165
    },
-   "msPerDay": 123.36,
-   "rarest": "canard_mercure",
+   "msPerDay": 110.64,
+   "rarest": "poule_neon",
    "daily": [
     {
      "day": 1,
@@ -4863,10 +4855,10 @@
     },
     {
      "day": 50,
-     "money": 1643,
-     "netWorth": 17176,
-     "earnedToday": 2417,
-     "animals": 89,
+     "money": 2184,
+     "netWorth": 17848,
+     "earnedToday": 2663,
+     "animals": 90,
      "buildings": 72,
      "parcels": 6,
      "discovered": 19,
@@ -4874,35 +4866,35 @@
     },
     {
      "day": 75,
-     "money": 2654,
-     "netWorth": 32901,
-     "earnedToday": 3219,
-     "animals": 145,
-     "buildings": 99,
+     "money": 1434,
+     "netWorth": 32390,
+     "earnedToday": 3125,
+     "animals": 155,
+     "buildings": 96,
      "parcels": 7,
-     "discovered": 27,
+     "discovered": 28,
      "research": 7
     },
     {
      "day": 100,
-     "money": 2832,
-     "netWorth": 51223,
-     "earnedToday": 2688,
-     "animals": 208,
-     "buildings": 122,
-     "parcels": 8,
-     "discovered": 37,
+     "money": 1731,
+     "netWorth": 46844,
+     "earnedToday": 1239,
+     "animals": 207,
+     "buildings": 96,
+     "parcels": 7,
+     "discovered": 36,
      "research": 7
     },
     {
      "day": 120,
-     "money": 6102,
-     "netWorth": 72329,
-     "earnedToday": 3835,
-     "animals": 252,
-     "buildings": 139,
-     "parcels": 9,
-     "discovered": 40,
+     "money": 908,
+     "netWorth": 59116,
+     "earnedToday": 3016,
+     "animals": 242,
+     "buildings": 112,
+     "parcels": 8,
+     "discovered": 41,
      "research": 7
     }
    ]
@@ -4912,19 +4904,19 @@
    "seed": 72271,
    "final": {
     "day": 120,
-    "money": 19838,
-    "netWorth": 83457,
-    "earnedToday": 5212,
-    "animals": 217,
-    "buildings": 168,
-    "parcels": 10,
-    "discovered": 41,
+    "money": 2037,
+    "netWorth": 44099,
+    "earnedToday": 2233,
+    "animals": 213,
+    "buildings": 83,
+    "parcels": 6,
+    "discovered": 37,
     "research": 7
    },
    "firstTier": {
     "yellow": 0,
-    "red": 41.6,
-    "blue": 113.5,
+    "red": 37.1,
+    "blue": null,
     "purple": null
    },
    "milestones": {
@@ -4944,25 +4936,27 @@
     "productivity",
     "biolab"
    ],
-   "breedings": 1136,
-   "mutations": 107,
+   "breedings": 1064,
+   "mutations": 121,
    "aid": 0,
-   "orders": 3,
+   "orders": 1,
    "lines": 0,
    "failures": {},
    "itemsSold": {
-    "egg": 5501,
-    "wool": 2161,
-    "duck_egg": 2427,
-    "down": 672,
-    "milk": 2297,
-    "goat_milk": 2428,
-    "manure": 574,
-    "truffle": 51,
-    "feather": 53
+    "egg": 5795,
+    "wool": 2509,
+    "duck_egg": 1781,
+    "down": 493,
+    "milk": 1599,
+    "goat_milk": 2036,
+    "manure": 1878,
+    "feather": 62,
+    "antler": 10,
+    "donkey_milk": 3,
+    "truffle": 37
    },
-   "msPerDay": 115.53,
-   "rarest": "pigeon_argent",
+   "msPerDay": 93.98,
+   "rarest": "agrino",
    "daily": [
     {
      "day": 1,
@@ -5021,46 +5015,46 @@
     },
     {
      "day": 50,
-     "money": 968,
-     "netWorth": 11419,
-     "earnedToday": 1876,
-     "animals": 57,
-     "buildings": 60,
-     "parcels": 5,
-     "discovered": 14,
+     "money": 1884,
+     "netWorth": 13254,
+     "earnedToday": 1877,
+     "animals": 70,
+     "buildings": 55,
+     "parcels": 4,
+     "discovered": 18,
      "research": 4
     },
     {
      "day": 75,
-     "money": 1755,
-     "netWorth": 30602,
-     "earnedToday": 2392,
-     "animals": 150,
-     "buildings": 78,
+     "money": 3981,
+     "netWorth": 29549,
+     "earnedToday": 3105,
+     "animals": 133,
+     "buildings": 83,
      "parcels": 6,
-     "discovered": 27,
+     "discovered": 28,
      "research": 6
     },
     {
      "day": 100,
-     "money": 2139,
-     "netWorth": 50446,
-     "earnedToday": 4159,
-     "animals": 187,
-     "buildings": 139,
-     "parcels": 9,
-     "discovered": 35,
+     "money": 1786,
+     "netWorth": 39798,
+     "earnedToday": 1698,
+     "animals": 186,
+     "buildings": 83,
+     "parcels": 6,
+     "discovered": 33,
      "research": 7
     },
     {
      "day": 120,
-     "money": 19838,
-     "netWorth": 83457,
-     "earnedToday": 5212,
-     "animals": 217,
-     "buildings": 168,
-     "parcels": 10,
-     "discovered": 41,
+     "money": 2037,
+     "netWorth": 44099,
+     "earnedToday": 2233,
+     "animals": 213,
+     "buildings": 83,
+     "parcels": 6,
+     "discovered": 37,
      "research": 7
     }
    ]
@@ -5070,19 +5064,19 @@
    "seed": 80190,
    "final": {
     "day": 120,
-    "money": 2262,
-    "netWorth": 56576,
-    "earnedToday": 2498,
-    "animals": 215,
+    "money": 1639,
+    "netWorth": 39704,
+    "earnedToday": 1696,
+    "animals": 179,
     "buildings": 95,
     "parcels": 6,
-    "discovered": 34,
+    "discovered": 31,
     "research": 6
    },
    "firstTier": {
     "yellow": 0,
     "red": 34.5,
-    "blue": 80.6,
+    "blue": null,
     "purple": null
    },
    "milestones": {
@@ -5101,26 +5095,24 @@
     "genetics_2",
     "productivity"
    ],
-   "breedings": 880,
-   "mutations": 91,
+   "breedings": 1013,
+   "mutations": 131,
    "aid": 0,
-   "orders": 12,
+   "orders": 15,
    "lines": 0,
    "failures": {},
    "itemsSold": {
-    "egg": 7419,
-    "wool": 1986,
-    "duck_egg": 4109,
-    "down": 1106,
-    "goat_milk": 721,
-    "manure": 283,
-    "feather": 95,
-    "milk": 189,
-    "buffalo_milk": 2,
-    "donkey_milk": 16
+    "egg": 7784,
+    "wool": 1918,
+    "duck_egg": 4131,
+    "down": 1084,
+    "goat_milk": 572,
+    "manure": 157,
+    "milk": 47,
+    "feather": 74
    },
-   "msPerDay": 102.99,
-   "rarest": "canard_mercure",
+   "msPerDay": 84.38,
+   "rarest": "valais_col_noir",
    "daily": [
     {
      "day": 1,
@@ -5179,32 +5171,32 @@
     },
     {
      "day": 50,
-     "money": 717,
-     "netWorth": 15531,
-     "earnedToday": 1670,
-     "animals": 63,
-     "buildings": 73,
+     "money": 665,
+     "netWorth": 15310,
+     "earnedToday": 1261,
+     "animals": 65,
+     "buildings": 72,
      "parcels": 5,
      "discovered": 15,
      "research": 4
     },
     {
      "day": 75,
-     "money": 1715,
-     "netWorth": 30495,
-     "earnedToday": 2313,
-     "animals": 124,
-     "buildings": 76,
-     "parcels": 5,
-     "discovered": 28,
-     "research": 4
+     "money": 3142,
+     "netWorth": 27995,
+     "earnedToday": 2085,
+     "animals": 114,
+     "buildings": 95,
+     "parcels": 6,
+     "discovered": 24,
+     "research": 6
     },
     {
      "day": 100,
-     "money": 2016,
-     "netWorth": 47136,
-     "earnedToday": 2898,
-     "animals": 168,
+     "money": 1851,
+     "netWorth": 34766,
+     "earnedToday": 1778,
+     "animals": 162,
      "buildings": 95,
      "parcels": 6,
      "discovered": 30,
@@ -5212,13 +5204,13 @@
     },
     {
      "day": 120,
-     "money": 2262,
-     "netWorth": 56576,
-     "earnedToday": 2498,
-     "animals": 215,
+     "money": 1639,
+     "netWorth": 39704,
+     "earnedToday": 1696,
+     "animals": 179,
      "buildings": 95,
      "parcels": 6,
-     "discovered": 34,
+     "discovered": 31,
      "research": 6
     }
    ]
@@ -5228,19 +5220,19 @@
    "seed": 88109,
    "final": {
     "day": 120,
-    "money": 3783,
-    "netWorth": 55372,
-    "earnedToday": 4292,
-    "animals": 239,
-    "buildings": 84,
+    "money": 1661,
+    "netWorth": 58830,
+    "earnedToday": 3195,
+    "animals": 235,
+    "buildings": 87,
     "parcels": 7,
-    "discovered": 38,
+    "discovered": 39,
     "research": 7
    },
    "firstTier": {
     "yellow": 0,
     "red": 27.3,
-    "blue": null,
+    "blue": 92.9,
     "purple": null
    },
    "milestones": {
@@ -5260,25 +5252,25 @@
     "productivity",
     "biolab"
    ],
-   "breedings": 1208,
-   "mutations": 129,
+   "breedings": 1211,
+   "mutations": 144,
    "aid": 0,
-   "orders": 5,
+   "orders": 3,
    "lines": 0,
    "failures": {},
    "itemsSold": {
-    "egg": 5301,
-    "duck_egg": 4574,
-    "down": 1289,
-    "wool": 2253,
-    "goat_milk": 1741,
-    "milk": 543,
-    "manure": 1758,
-    "truffle": 10,
-    "donkey_milk": 31
+    "egg": 5431,
+    "duck_egg": 4695,
+    "down": 1312,
+    "wool": 2373,
+    "goat_milk": 1706,
+    "milk": 461,
+    "manure": 1784,
+    "truffle": 7,
+    "donkey_milk": 94
    },
-   "msPerDay": 102.28,
-   "rarest": "faisan_amherst",
+   "msPerDay": 100.31,
+   "rarest": "dindon_vitrail",
    "daily": [
     {
      "day": 1,
@@ -5359,24 +5351,24 @@
     },
     {
      "day": 100,
-     "money": 3140,
-     "netWorth": 42578,
-     "earnedToday": 3017,
-     "animals": 200,
-     "buildings": 68,
-     "parcels": 6,
-     "discovered": 36,
+     "money": 263,
+     "netWorth": 44748,
+     "earnedToday": 2906,
+     "animals": 197,
+     "buildings": 69,
+     "parcels": 7,
+     "discovered": 37,
      "research": 7
     },
     {
      "day": 120,
-     "money": 3783,
-     "netWorth": 55372,
-     "earnedToday": 4292,
-     "animals": 239,
-     "buildings": 84,
+     "money": 1661,
+     "netWorth": 58830,
+     "earnedToday": 3195,
+     "animals": 235,
+     "buildings": 87,
      "parcels": 7,
-     "discovered": 38,
+     "discovered": 39,
      "research": 7
     }
    ]
@@ -5434,7 +5426,7 @@
     "milk": 2765,
     "egg_box": 2446
    },
-   "msPerDay": 272.32,
+   "msPerDay": 267.43,
    "rarest": "leghorn",
    "daily": [
     {
@@ -5591,7 +5583,7 @@
     "manure": 1964,
     "egg_box": 3326
    },
-   "msPerDay": 249.28,
+   "msPerDay": 221.88,
    "rarest": "leghorn",
    "daily": [
     {
@@ -5750,7 +5742,7 @@
     "manure": 5018,
     "egg_box": 8827
    },
-   "msPerDay": 306.01,
+   "msPerDay": 285.02,
    "rarest": "leghorn",
    "daily": [
     {
@@ -5907,7 +5899,7 @@
     "manure": 1804,
     "egg_box": 1509
    },
-   "msPerDay": 224.96,
+   "msPerDay": 198.48,
    "rarest": "leghorn",
    "daily": [
     {
@@ -6064,7 +6056,7 @@
     "milk": 3271,
     "egg_box": 4245
    },
-   "msPerDay": 245.11,
+   "msPerDay": 225.83,
    "rarest": "leghorn",
    "daily": [
     {
@@ -6223,7 +6215,7 @@
     "manure": 4858,
     "egg_box": 2780
    },
-   "msPerDay": 245.03,
+   "msPerDay": 219.85,
    "rarest": "leghorn",
    "daily": [
     {
@@ -6380,7 +6372,7 @@
     "manure": 3354,
     "egg_box": 6020
    },
-   "msPerDay": 248.01,
+   "msPerDay": 234.91,
    "rarest": "leghorn",
    "daily": [
     {
@@ -6537,7 +6529,7 @@
     "milk": 2307,
     "egg_box": 6001
    },
-   "msPerDay": 242.71,
+   "msPerDay": 219.49,
    "rarest": "leghorn",
    "daily": [
     {
@@ -6694,7 +6686,7 @@
     "goat_milk": 3130,
     "egg_box": 6846
    },
-   "msPerDay": 267.01,
+   "msPerDay": 239.61,
    "rarest": "leghorn",
    "daily": [
     {
@@ -6851,7 +6843,7 @@
     "manure": 434,
     "egg_box": 5806
    },
-   "msPerDay": 263.02,
+   "msPerDay": 255.74,
    "rarest": "leghorn",
    "daily": [
     {
@@ -7008,7 +7000,7 @@
     "manure": 2063,
     "egg_box": 2778
    },
-   "msPerDay": 240.19,
+   "msPerDay": 221.06,
    "rarest": "leghorn",
    "daily": [
     {
@@ -7165,7 +7157,7 @@
     "milk": 2379,
     "egg_box": 4514
    },
-   "msPerDay": 226.93,
+   "msPerDay": 208.38,
    "rarest": "leghorn",
    "daily": [
     {

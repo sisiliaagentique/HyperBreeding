@@ -388,9 +388,87 @@ describe("orders in saves (schema 3)", () => {
     delete v2.stats.ordersDone;
     v2.schemaVersion = 2;
     const up = validateState(migrate(v2), cat);
-    expect(up.schemaVersion).toBe(3);
+    expect(up.schemaVersion).toBe(4);
     expect(up.orders).toEqual([]);
     expect(up.stats.ordersDone).toBe(0);
     expect(Number.isInteger(up.orderRng.s)).toBe(true);
+  });
+});
+
+/** 0.10: family trees and pure lines. */
+describe("lineage and family trees (0.10)", () => {
+  const adultsIn = (sim: ReturnType<typeof newSim>, enc: string) => Object.values(sim.state.animals).filter((a) => a.enclosureId === enc && sim.isAdult(a));
+  const breedOnce = (sim: ReturnType<typeof newSim>, aId: string, bId: string) => {
+    const r = sim.startBreeding(aId, bId);
+    expect(r.ok).toBe(true);
+    const before = new Set(Object.keys(sim.state.animals));
+    seconds(sim, (r as { value: number }).value / sim.tps + 1);
+    const baby = Object.values(sim.state.animals).find((a) => !before.has(a.id))!;
+    expect(baby).toBeDefined();
+    return baby;
+  };
+
+  it("a baby of two parents of its own variety continues their line; bought animals start at 1", () => {
+    const sim = rich(newSim(4));
+    const coop = enclosureOf(sim);
+    const [a, b] = adultsIn(sim, coop.id);
+    expect(a.lineage).toBe(1);
+    const baby = breedOnce(sim, a.id, b.id);
+    expect(baby.lineage).toBe(baby.varietyId === a.varietyId && a.varietyId === b.varietyId ? 2 : 1);
+    // force a 3rd generation: grow the baby, breed it with a same-variety line-2 partner
+    sim.state.animals[a.id].lineage = 2;
+    sim.state.animals[baby.id].adultAtTick = sim.state.tick;
+    sim.state.animals[baby.id].varietyId = a.varietyId;
+    sim.state.animals[baby.id].lineage = 2;
+    sim.state.animals[a.id].breedCooldownUntil = 0;
+    const g3 = breedOnce(sim, a.id, baby.id);
+    expect(g3.lineage).toBe(g3.varietyId === a.varietyId ? 3 : 1);
+  });
+
+  it("sold parents are remembered while a descendant lives, then forgotten", () => {
+    const sim = rich(newSim(4));
+    const coop = enclosureOf(sim);
+    const [a, b] = adultsIn(sim, coop.id);
+    const baby = breedOnce(sim, a.id, b.id);
+    for (const id of [a.id, b.id]) expect(sim.sellAnimal(id).ok).toBe(true);
+    const mum = sim.ancestor(a.id)!;
+    expect(mum.alive).toBe(false);
+    expect(mum.name).toBe(a.name);
+    sim.tick(sim.ticksPerDay); // daily prune keeps them: the baby descends from them
+    expect(sim.state.pedigree[a.id]).toBeDefined();
+    expect(sim.sellAnimal(baby.id).ok).toBe(true);
+    sim.tick(sim.ticksPerDay);
+    expect(sim.state.pedigree[a.id]).toBeUndefined();
+    expect(sim.state.pedigree[baby.id]).toBeUndefined();
+  });
+
+  it("pure lines raise mutation odds: +5 % per generation, capped at +25 %", () => {
+    const sim = rich(newSim(4));
+    const [a, b] = adultsIn(sim, enclosureOf(sim).id);
+    const base = sim.breedingOdds(a.id, b.id);
+    expect(sim.lineageBonus(a.id, b.id)).toBe(1);
+    a.lineage = 3;
+    b.lineage = 4;
+    expect(sim.lineageBonus(a.id, b.id)).toBeCloseTo(1.1);
+    a.lineage = b.lineage = 40;
+    expect(sim.lineageBonus(a.id, b.id)).toBeCloseTo(1.25);
+    const boosted = sim.breedingOdds(a.id, b.id);
+    for (let i = 0; i < base.length; i++) expect(boosted[i].chance).toBeCloseTo(Math.min(1, base[i].chance * 1.25), 6);
+  });
+
+  it("a schema-3 save gets lineages rebuilt from living parents and an empty pedigree", async () => {
+    const { migrate, validateState } = await import("../src/persistence/save");
+    const sim = rich(newSim(4));
+    const [a, b] = adultsIn(sim, enclosureOf(sim).id);
+    const baby = breedOnce(sim, a.id, b.id);
+    const v3 = JSON.parse(JSON.stringify(sim.state));
+    for (const x of Object.values<any>(v3.animals)) delete x.lineage;
+    delete v3.pedigree;
+    v3.schemaVersion = 3;
+    const up = validateState(migrate(v3), cat);
+    expect(up.schemaVersion).toBe(4);
+    expect(up.pedigree).toEqual({});
+    expect(up.animals[a.id].lineage).toBe(1);
+    expect(up.animals[baby.id].lineage).toBe(baby.lineage);
   });
 });
