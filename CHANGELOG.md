@@ -1,5 +1,48 @@
 # Changelog
 
+## 0.11.0 — 2026-12-18
+
+### Added
+- 20 new species (68 in all, 270 varieties): swan, partridge, dove,
+  chinchilla, mealworm and blue morpho butterfly (coop); fallow deer, Bactrian
+  camel, gayal, collared peccary (livestock pen); eland, guanaco, cassowary,
+  green iguana and paca (exotic enclosure); and five fictional lab species
+  (Prismouche, Cristalisse, Orageon, Pyrolapin, Lunacerf). Each has a chained
+  line of 3 to 5 varieties ending in a blue (or secret purple) one.
+- 14 new products. Their icons reuse the pixel rows of existing hand-drawn
+  icons with new palettes (eggs, fibres, milk, jars, antlers, feathers).
+- Species catalogue in the co-op: the starting breed of every unlocked
+  species is always for sale (×1.6 of its value, dearer than the merchant),
+  with filters by building. A species you just researched can now be bought
+  right away.
+- Moving animals: drag an animal on the map onto another enclosure; or press
+  "Déplacer" on its sheet (or ↔ on its tile) to see every enclosure that fits
+  it, with free slots, as buttons and highlighted on the map (green: room,
+  red: full). Esc cancels.
+- Encyclopedia "By species" view (now the default): one shelf per species,
+  common to rare, with its own progress bar and a "complete" mark.
+
+### Changed
+- Animal selection on the map: the animal is picked under the pointer when the
+  button goes down (a walking animal is no longer missed), by its sprite
+  outline, topmost first; clicking again on a pile cycles through it; the
+  selected animal stops walking and gets a pointer above it; hovering shows a
+  ring and a hand cursor.
+- Animal sheet: actions (Move, Tree, Sell, Process) sit at the top as big
+  buttons; closing the sheet goes back to its enclosure.
+- Enclosure sheet: slots, output and stock as compact counters with Collect
+  under them; animals as a grid of tiles (♡ to pair, ↔ to move); the breeding
+  guide is one line; the description is cut to two lines.
+- Panels and sheets open scrolled to the top when the selection changes.
+- Only blue and purple animals wear a rarity marker on the map (red ones were
+  common enough to clutter it).
+
+### Fixed
+- After the window was resized (phone rotation, devtools…), part of the map
+  could stay black: the canvas now follows its container.
+- Chinchilla and Bactrian camel were slowed so they do not out-earn every
+  older species of their building.
+
 ## 0.10.0 — 2026-12-18
 
 ### Added

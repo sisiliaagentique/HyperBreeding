@@ -196,3 +196,17 @@ Commands run and observed results:
 - `npx tsc --noEmit` clean; `npm test` 84 passed (4 new: lineage rule, pedigree memory + daily prune, +5 %/gen bonus capped at +25 %, schema 3 → 4 migration); `npm run build` OK; `npm run screenshots` OK, no console errors.
 - Browser pane (showcase farm, never saved): bred 4 generations of Leghorn by script with real game rules (lines 2 → 3 → 4, then a Rhode Island Red mutation at line 1); opened "Arbre généalogique" by a real click: 15 nodes over 4 columns, sold ancestors marked "parti", the mutation link purple; clicking Écrou-64 (sold) opened its own tree: "4ᵉ génération de Leghorn d'affilée … +15 %".
 - `npm run balance -- --days 120 --seeds 12`: net worth day 120 idle 10,608 / casual 365,176 / industrial 79,066 (unchanged: these bots do not breed); breeder 55,667 (0.7: 61,307), blue on 8/12 seeds (0.7: 9/12). The bonus changes which rolls mutate, so the breeder moves within seed noise; no tuning.
+
+## 0.11 — 20 more species, co-op catalogue, easier selection and moves (2026-12-18)
+
+- `python3 tools/gen-varieties.py` → 270 varieties, ranks 1–20 all present; `npm run sprites` → 270 varieties, 68 icons (22 Codex, 32 hand-authored, 14 recoloured from hand-authored, 0 fallback).
+- `npx tsc --noEmit` clean; `npm test` 88 passed (4 new: 0.11 catalogue/sprites/chains, every new species produces in its building, no new species out-earns the best older one of its building per slot, co-op catalogue); `npm run build` OK; `npm run screenshots` OK, smoke test passed, no console errors.
+- Profit check per slot and per day before the tests: chinchilla (69 vs best coop 48) and Bactrian camel (71 vs 69) were too strong → slowed to 135 s and 125 s.
+- Browser pane, showcase farm (never saved), 1280×800:
+  - Map: selected a hen by a real click; "Déplacer" → destination list + green enclosure on the map → clicked the second coop: the hen moved, toast "Margot-7 s'installe dans : Poulailler".
+  - Drag-and-drop: dragged a sheep onto the goat pen: it moved (5/6). First try grabbed the sheep on top of the pile instead of the selected one → the selected animal now wins a drag. Dragged a sheep onto the coop: refused ("Cet enclos ne convient pas à cette espèce."), the sheep went back.
+  - Co-op catalogue: 38 species listed, filters by building; bought a mute swan by a real click (12 480 → 12 320), it went into the coop.
+  - Encyclopedia "Par espèce": shelves checked for the new species (swan, partridge, fallow deer, Bactrian camel, Prismouche, Cristalisse).
+  - 420 px wide: enclosure sheet readable once the stock moved to its own row (it was a tall column).
+  - Found: after shrinking the window to 420 px and back to 1280 px, the canvas stayed 420 px wide (right of the map black). Fixed with a ResizeObserver on the game container; checked: canvas back to 1280×800.
+- `npm run balance -- --days 120 --seeds 12`: net worth day 120 idle 10,616 / casual 324,503 / breeder 61,267 / industrial 99,052 (0.10: 10,608 / 365,176 / 55,667 / 79,066). Breeder reaches blue on 7/12 seeds (0.10: 8/12), first red around day 40 as before. The bots still buy only the six base co-op breeds (not the new catalogue); the changes come from the larger species pool (merchant offers and research). Not tuned further.

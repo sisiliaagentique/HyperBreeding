@@ -28,6 +28,7 @@ export interface StoreEvents extends Record<string, unknown> {
   settings: Settings;
   toast: { text: string; kind: string; rank?: number };
   focus: { x: number; y: number };
+  moveMode: string | null;
 }
 
 class Store {
@@ -38,6 +39,10 @@ class Store {
   /** animals ticked for breeding in the enclosure inspector */
   breedPick: string[] = [];
   hover: { x: number; y: number } | null = null;
+  /** animal waiting for a destination enclosure to be clicked on the map */
+  moveAnimal: string | null = null;
+  /** animal under the cursor on the map */
+  hoverAnimal: string | null = null;
   settings: Settings = loadSettings();
   readonly events = new Emitter<StoreEvents>();
 
@@ -45,6 +50,11 @@ class Store {
     this.tool = tool;
     this.buildType = buildType;
     this.events.emit("tool", tool);
+  }
+
+  setMoveAnimal(id: string | null) {
+    this.moveAnimal = id;
+    this.events.emit("moveMode", id);
   }
 
   select(sel: Selection | null) {

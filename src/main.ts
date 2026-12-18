@@ -68,6 +68,17 @@ const game = new Phaser.Game({
 scene = new FarmScene();
 game.scene.add("farm", scene, true, { sim });
 
+// keep the canvas the size of its container: some resizes (phone rotation, devtools, embedded
+// views) do not reach Phaser's own window listener and left part of the map unpainted
+const host = document.getElementById("game");
+if (host && "ResizeObserver" in window) {
+  new ResizeObserver(() => {
+    const w = host.clientWidth || window.innerWidth;
+    const h = host.clientHeight || window.innerHeight;
+    if (w > 0 && h > 0 && (w !== game.scale.width || h !== game.scale.height)) game.scale.resize(w, h);
+  }).observe(host);
+}
+
 // fixed-timestep simulation driven by the render loop; catch-up is capped so a
 // backgrounded tab or a hitch never causes a runaway simulation burst
 let acc = 0;

@@ -5142,6 +5142,1940 @@
     }
    ],
    "description": "Variété fictive légendaire couronnée d'un chapeau rouge à pois d'or."
+  },
+  {
+   "id": "cygne_tubercule",
+   "speciesId": "swan",
+   "displayName": "Cygne tuberculé",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 2,
+   "baseValue": 100,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f4f4f0",
+    "shade": "#c8c8c0",
+    "light": "#ffffff",
+    "accent": "#e8782a",
+    "pattern": "none"
+   },
+   "mutationSources": [],
+   "description": "Le grand cygne blanc des parcs européens, au bec orange surmonté d'un tubercule noir."
+  },
+  {
+   "id": "cygne_chanteur",
+   "speciesId": "swan",
+   "displayName": "Cygne chanteur",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 4,
+   "baseValue": 230,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f0f2f4",
+    "shade": "#c4c8cc",
+    "light": "#ffffff",
+    "accent": "#e8c82a",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "cygne_tubercule",
+     "b": "cygne_tubercule",
+     "chance": 0.05
+    }
+   ],
+   "description": "Cygne nordique au bec jaune et noir, connu pour son cri de trompette."
+  },
+  {
+   "id": "cygne_noir",
+   "speciesId": "swan",
+   "displayName": "Cygne noir",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 2,
+   "baseValue": 800,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#1e1c22",
+    "shade": "#0e0c10",
+    "light": "#3a3842",
+    "accent": "#d8282a",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "cygne_chanteur",
+     "b": "cygne_chanteur",
+     "chance": 0.039
+    }
+   ],
+   "description": "Cygne d'Australie au plumage noir et au bec rouge vif."
+  },
+  {
+   "id": "cygne_cou_noir",
+   "speciesId": "swan",
+   "displayName": "Cygne à cou noir",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 4,
+   "baseValue": 1850,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f4f4f0",
+    "shade": "#c8c8c0",
+    "light": "#ffffff",
+    "accent": "#1e1c22",
+    "pattern": "points",
+    "extra": "#1e1c22"
+   },
+   "mutationSources": [
+    {
+     "a": "cygne_noir",
+     "b": "cygne_noir",
+     "chance": 0.039
+    }
+   ],
+   "description": "Cygne d'Amérique du Sud au corps blanc, au cou noir et à la caroncule rouge."
+  },
+  {
+   "id": "cygne_opale",
+   "speciesId": "swan",
+   "displayName": "Cygne Opale",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 2,
+   "baseValue": 6505,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#e8f0ff",
+    "shade": "#a8b8d8",
+    "light": "#ffffff",
+    "accent": "#ff9ad8",
+    "pattern": "prism",
+    "glow": "#e0f0ff"
+   },
+   "mutationSources": [
+    {
+     "a": "cygne_cou_noir",
+     "b": "cygne_cou_noir",
+     "chance": 0.006
+    }
+   ],
+   "description": "Variété fictive dont les plumes ont les reflets laiteux d'une opale."
+  },
+  {
+   "id": "perdrix_rouge",
+   "speciesId": "partridge",
+   "displayName": "Perdrix rouge",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 1,
+   "baseValue": 55,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#a8886a",
+    "shade": "#74583e",
+    "light": "#c8aa88",
+    "accent": "#d8382a",
+    "pattern": "points",
+    "extra": "#f4ece0"
+   },
+   "mutationSources": [],
+   "description": "Perdrix du sud-ouest de l'Europe, élevée pour la table et le repeuplement."
+  },
+  {
+   "id": "perdrix_grise",
+   "speciesId": "partridge",
+   "displayName": "Perdrix grise",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 3,
+   "baseValue": 125,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#8a8478",
+    "shade": "#5e584e",
+    "light": "#aaa498",
+    "accent": "#a8582a",
+    "pattern": "speckle",
+    "extra": "#5a3a24"
+   },
+   "mutationSources": [
+    {
+     "a": "perdrix_rouge",
+     "b": "perdrix_rouge",
+     "chance": 0.0625
+    }
+   ],
+   "description": "Perdrix des plaines cultivées, au ventre marqué d'un fer à cheval brun."
+  },
+  {
+   "id": "perdrix_choukar",
+   "speciesId": "partridge",
+   "displayName": "Perdrix choukar",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 1,
+   "baseValue": 445,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#b8a88a",
+    "shade": "#86765a",
+    "light": "#d8c8a8",
+    "accent": "#d8382a",
+    "pattern": "woolpatch",
+    "extra": "#2a2420"
+   },
+   "mutationSources": [
+    {
+     "a": "perdrix_grise",
+     "b": "perdrix_grise",
+     "chance": 0.039
+    }
+   ],
+   "description": "Perdrix des montagnes d'Asie, aux flancs barrés de noir et de roux."
+  },
+  {
+   "id": "perdrix_aurore",
+   "speciesId": "partridge",
+   "displayName": "Perdrix Aurore",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 1,
+   "baseValue": 3620,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#f8c8b8",
+    "shade": "#d0907a",
+    "light": "#fff0e8",
+    "accent": "#ffd23a",
+    "pattern": "glow",
+    "glow": "#ffe0c0"
+   },
+   "mutationSources": [
+    {
+     "a": "perdrix_choukar",
+     "b": "perdrix_choukar",
+     "chance": 0.0075
+    }
+   ],
+   "description": "Variété fictive au plumage rose et or comme un lever de soleil."
+  },
+  {
+   "id": "tourterelle_rieuse",
+   "speciesId": "dove",
+   "displayName": "Tourterelle rieuse",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 1,
+   "baseValue": 50,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#e8d8c0",
+    "shade": "#bca88a",
+    "light": "#f8eedc",
+    "accent": "#2a2420",
+    "pattern": "points",
+    "extra": "#2a2420"
+   },
+   "mutationSources": [],
+   "description": "Tourterelle domestique crème, au demi-collier noir, élevée depuis l'Antiquité."
+  },
+  {
+   "id": "tourterelle_blanche",
+   "speciesId": "dove",
+   "displayName": "Tourterelle blanche",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 3,
+   "baseValue": 120,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f8f6f2",
+    "shade": "#cfcbc4",
+    "light": "#ffffff",
+    "accent": "#e88a8a",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "tourterelle_rieuse",
+     "b": "tourterelle_rieuse",
+     "chance": 0.0625
+    }
+   ],
+   "description": "Forme entièrement blanche de la tourterelle rieuse, lâchée lors des mariages."
+  },
+  {
+   "id": "tourterelle_diamant",
+   "speciesId": "dove",
+   "displayName": "Colombe diamant",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 1,
+   "baseValue": 425,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#a8aab8",
+    "shade": "#7a7c8a",
+    "light": "#c8cad8",
+    "accent": "#d8482a",
+    "pattern": "stars"
+   },
+   "mutationSources": [
+    {
+     "a": "tourterelle_blanche",
+     "b": "tourterelle_blanche",
+     "chance": 0.039
+    }
+   ],
+   "description": "Petite colombe australienne grise, aux ailes semées de points blancs."
+  },
+  {
+   "id": "tourterelle_saphir",
+   "speciesId": "dove",
+   "displayName": "Tourterelle Saphir",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 3,
+   "baseValue": 7985,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#3a5aa8",
+    "shade": "#22387a",
+    "light": "#6a8ad8",
+    "accent": "#ffffff",
+    "pattern": "glow",
+    "glow": "#a8c8ff"
+   },
+   "mutationSources": [
+    {
+     "a": "tourterelle_diamant",
+     "b": "tourterelle_diamant",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive d'un bleu profond, au chant cristallin."
+  },
+  {
+   "id": "chinchilla_gris",
+   "speciesId": "chinchilla",
+   "displayName": "Chinchilla gris standard",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 2,
+   "baseValue": 95,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#9aa0ac",
+    "shade": "#6a707c",
+    "light": "#c4c8d2",
+    "accent": "#f4f4f4",
+    "pattern": "none"
+   },
+   "mutationSources": [],
+   "description": "Le chinchilla d'élevage d'origine, à la fourrure gris-bleu très dense."
+  },
+  {
+   "id": "chinchilla_beige",
+   "speciesId": "chinchilla",
+   "displayName": "Chinchilla beige",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 4,
+   "baseValue": 220,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#e0c8b0",
+    "shade": "#b49a80",
+    "light": "#f4e4d2",
+    "accent": "#f0a0b0",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "chinchilla_gris",
+     "b": "chinchilla_gris",
+     "chance": 0.05
+    }
+   ],
+   "description": "Mutation à fourrure beige rosé et aux oreilles roses."
+  },
+  {
+   "id": "chinchilla_velours",
+   "speciesId": "chinchilla",
+   "displayName": "Chinchilla velours noir",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 2,
+   "baseValue": 770,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#3a3a42",
+    "shade": "#1e1e24",
+    "light": "#5a5a64",
+    "accent": "#f4f4f4",
+    "pattern": "patch",
+    "extra": "#f4f4f4"
+   },
+   "mutationSources": [
+    {
+     "a": "chinchilla_beige",
+     "b": "chinchilla_beige",
+     "chance": 0.039
+    }
+   ],
+   "description": "Mutation au dos noir velouté et au ventre blanc."
+  },
+  {
+   "id": "chinchilla_violet",
+   "speciesId": "chinchilla",
+   "displayName": "Chinchilla violet",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 5,
+   "baseValue": 2705,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#a898b8",
+    "shade": "#7a6a8a",
+    "light": "#c8bcd8",
+    "accent": "#f4f4f4",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "chinchilla_velours",
+     "b": "chinchilla_velours",
+     "chance": 0.039
+    }
+   ],
+   "description": "Mutation rare à la fourrure gris lilas, apparue en Afrique du Sud."
+  },
+  {
+   "id": "chinchilla_givre",
+   "speciesId": "chinchilla",
+   "displayName": "Chinchilla Givre",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 3,
+   "baseValue": 9505,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#e8f4ff",
+    "shade": "#a8c4e0",
+    "light": "#ffffff",
+    "accent": "#59c8ff",
+    "pattern": "glow",
+    "glow": "#d8f0ff"
+   },
+   "mutationSources": [
+    {
+     "a": "chinchilla_violet",
+     "b": "chinchilla_violet",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive dont la fourrure scintille comme du givre."
+  },
+  {
+   "id": "ver_farine",
+   "speciesId": "mealworm",
+   "displayName": "Ver de farine",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 1,
+   "baseValue": 50,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#d8a860",
+    "shade": "#a47838",
+    "light": "#f0c888",
+    "accent": "#6a4a24",
+    "pattern": "speckle",
+    "extra": "#8a6030"
+   },
+   "mutationSources": [],
+   "description": "Larve du ténébrion meunier, élevée en bacs pour nourrir volailles et poissons."
+  },
+  {
+   "id": "ver_farine_geant",
+   "speciesId": "mealworm",
+   "displayName": "Ver de farine géant",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 3,
+   "baseValue": 115,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#c89a5a",
+    "shade": "#946a34",
+    "light": "#e8ba7a",
+    "accent": "#3a2a1a",
+    "pattern": "speckle",
+    "extra": "#5a3a1e"
+   },
+   "mutationSources": [
+    {
+     "a": "ver_farine",
+     "b": "ver_farine",
+     "chance": 0.0625
+    }
+   ],
+   "description": "Larve de Zophobas morio, trois fois plus longue que le ver de farine."
+  },
+  {
+   "id": "ver_farine_ambre",
+   "speciesId": "mealworm",
+   "displayName": "Ver Ambré",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 1,
+   "baseValue": 3290,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#f0b040",
+    "shade": "#c07a18",
+    "light": "#ffd880",
+    "accent": "#fff0a0",
+    "pattern": "glow",
+    "glow": "#ffd070"
+   },
+   "mutationSources": [
+    {
+     "a": "ver_farine_geant",
+     "b": "ver_farine_geant",
+     "chance": 0.0075
+    }
+   ],
+   "description": "Variété fictive translucide comme de l'ambre, où l'on devine une lueur."
+  },
+  {
+   "id": "morpho_bleu",
+   "speciesId": "butterfly",
+   "displayName": "Morpho bleu",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 3,
+   "baseValue": 150,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#2a7ae8",
+    "shade": "#1a4aa8",
+    "light": "#6ab0ff",
+    "accent": "#1e1c22",
+    "pattern": "none"
+   },
+   "mutationSources": [],
+   "description": "Grand papillon d'Amérique tropicale aux ailes bleu métallique ; élevé en fermes à papillons."
+  },
+  {
+   "id": "monarque",
+   "speciesId": "butterfly",
+   "displayName": "Monarque",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 5,
+   "baseValue": 345,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#e87a1a",
+    "shade": "#a84a10",
+    "light": "#ffa848",
+    "accent": "#1e1c22",
+    "pattern": "points",
+    "extra": "#1e1c22"
+   },
+   "mutationSources": [
+    {
+     "a": "morpho_bleu",
+     "b": "morpho_bleu",
+     "chance": 0.05
+    }
+   ],
+   "description": "Papillon orange veiné de noir, célèbre pour sa migration de 4000 km."
+  },
+  {
+   "id": "ornithoptere",
+   "speciesId": "butterfly",
+   "displayName": "Ornithoptère",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 3,
+   "baseValue": 1215,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#2ab06a",
+    "shade": "#1a7a48",
+    "light": "#6ae0a0",
+    "accent": "#1e1c22",
+    "pattern": "points",
+    "extra": "#ffe84a"
+   },
+   "mutationSources": [
+    {
+     "a": "monarque",
+     "b": "monarque",
+     "chance": 0.0234
+    }
+   ],
+   "description": "Papillon géant d'Asie, élevé en fermes à Papouasie, aux ailes vert émeraude."
+  },
+  {
+   "id": "papillon_nebula",
+   "speciesId": "butterfly",
+   "displayName": "Papillon Nébuleuse",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 4,
+   "baseValue": 15030,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#3a2a6a",
+    "shade": "#22183e",
+    "light": "#6a4aa8",
+    "accent": "#ff9ad8",
+    "pattern": "stars",
+    "glow": "#c8a0ff"
+   },
+   "mutationSources": [
+    {
+     "a": "ornithoptere",
+     "b": "ornithoptere",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive dont les ailes montrent une nébuleuse en mouvement."
+  },
+  {
+   "id": "daim_commun",
+   "speciesId": "fallowdeer",
+   "displayName": "Daim commun",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 2,
+   "baseValue": 100,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#b8783a",
+    "shade": "#865222",
+    "light": "#d8985a",
+    "accent": "#f4ece0",
+    "pattern": "spots",
+    "extra": "#f4ece0"
+   },
+   "mutationSources": [],
+   "description": "Cervidé élevé en parc pour sa viande, au pelage fauve tacheté de blanc en été."
+  },
+  {
+   "id": "daim_menil",
+   "speciesId": "fallowdeer",
+   "displayName": "Daim ménil",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 4,
+   "baseValue": 235,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#d0884a",
+    "shade": "#a0602a",
+    "light": "#f0a86a",
+    "accent": "#ffffff",
+    "pattern": "spots",
+    "extra": "#ffffff"
+   },
+   "mutationSources": [
+    {
+     "a": "daim_commun",
+     "b": "daim_commun",
+     "chance": 0.05
+    }
+   ],
+   "description": "Forme claire au pelage roux vif, très tachetée toute l'année."
+  },
+  {
+   "id": "daim_noir",
+   "speciesId": "fallowdeer",
+   "displayName": "Daim noir",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 2,
+   "baseValue": 830,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#3a2e26",
+    "shade": "#221a14",
+    "light": "#5a4a3e",
+    "accent": "#c8a878",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "daim_menil",
+     "b": "daim_menil",
+     "chance": 0.039
+    }
+   ],
+   "description": "Forme sombre presque noire, sans taches visibles."
+  },
+  {
+   "id": "daim_blanc",
+   "speciesId": "fallowdeer",
+   "displayName": "Daim blanc",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 4,
+   "baseValue": 1925,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f4f0e8",
+    "shade": "#c8c0b0",
+    "light": "#ffffff",
+    "accent": "#c8a878",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "daim_noir",
+     "b": "daim_noir",
+     "chance": 0.039
+    }
+   ],
+   "description": "Forme blanche (non albinos), rare et recherchée dans les parcs."
+  },
+  {
+   "id": "daim_spectral",
+   "speciesId": "fallowdeer",
+   "displayName": "Daim Spectral",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 3,
+   "baseValue": 10265,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#d8e4f0",
+    "shade": "#9aaabc",
+    "light": "#f4f8ff",
+    "accent": "#8affc8",
+    "pattern": "spectral",
+    "glow": "#d8fff0"
+   },
+   "mutationSources": [
+    {
+     "a": "daim_blanc",
+     "b": "daim_blanc",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive translucide, comme un daim fait de brume."
+  },
+  {
+   "id": "bactriane",
+   "speciesId": "bactrian",
+   "displayName": "Chameau de Bactriane",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 4,
+   "baseValue": 245,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#a8784a",
+    "shade": "#7a5430",
+    "light": "#c8986a",
+    "accent": "#4a3424",
+    "pattern": "shaggy"
+   },
+   "mutationSources": [],
+   "description": "Chameau à deux bosses des steppes d'Asie centrale, à l'épais duvet d'hiver."
+  },
+  {
+   "id": "bactriane_blanc",
+   "speciesId": "bactrian",
+   "displayName": "Bactriane blanc",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 2,
+   "baseValue": 860,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#e8dcc4",
+    "shade": "#bcae94",
+    "light": "#f8f0e0",
+    "accent": "#8a7058",
+    "pattern": "shaggy"
+   },
+   "mutationSources": [
+    {
+     "a": "bactriane",
+     "b": "bactriane",
+     "chance": 0.039
+    }
+   ],
+   "description": "Forme claire très prisée en Mongolie, au duvet crème."
+  },
+  {
+   "id": "bactriane_sauvage",
+   "speciesId": "bactrian",
+   "displayName": "Chameau sauvage",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 4,
+   "baseValue": 1995,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#c89a68",
+    "shade": "#9a7048",
+    "light": "#e0b888",
+    "accent": "#4a3424",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "bactriane_blanc",
+     "b": "bactriane_blanc",
+     "chance": 0.039
+    }
+   ],
+   "description": "Camelus ferus, cousin sauvage du désert de Gobi, en danger critique."
+  },
+  {
+   "id": "bactriane_dune",
+   "speciesId": "bactrian",
+   "displayName": "Chameau des Dunes d'Or",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 2,
+   "baseValue": 7005,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#f0c04a",
+    "shade": "#c8901a",
+    "light": "#ffe08a",
+    "accent": "#fff4c0",
+    "pattern": "glow",
+    "glow": "#ffe8a0"
+   },
+   "mutationSources": [
+    {
+     "a": "bactriane_sauvage",
+     "b": "bactriane_sauvage",
+     "chance": 0.006
+    }
+   ],
+   "description": "Variété fictive dont le duvet brille comme le sable au soleil."
+  },
+  {
+   "id": "gayal",
+   "speciesId": "mithun",
+   "displayName": "Gayal",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 3,
+   "baseValue": 155,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#2a2420",
+    "shade": "#16120e",
+    "light": "#4a3e36",
+    "accent": "#f4f0e8",
+    "pattern": "points",
+    "extra": "#f4f0e8"
+   },
+   "mutationSources": [],
+   "description": "Bovin domestique des collines du nord-est de l'Inde, noir aux bas de pattes blancs."
+  },
+  {
+   "id": "gayal_pie",
+   "speciesId": "mithun",
+   "displayName": "Gayal pie",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 5,
+   "baseValue": 360,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f0ece4",
+    "shade": "#c4bcae",
+    "light": "#ffffff",
+    "accent": "#2a2420",
+    "pattern": "patch",
+    "extra": "#2a2420"
+   },
+   "mutationSources": [
+    {
+     "a": "gayal",
+     "b": "gayal",
+     "chance": 0.05
+    }
+   ],
+   "description": "Gayal à robe pie noir et blanc, croisé avec le zébu."
+  },
+  {
+   "id": "gaur",
+   "speciesId": "mithun",
+   "displayName": "Gaur",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 3,
+   "baseValue": 1260,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#3a2a22",
+    "shade": "#22160e",
+    "light": "#5a4434",
+    "accent": "#e8d8a0",
+    "pattern": "points",
+    "extra": "#e8d8a0"
+   },
+   "mutationSources": [
+    {
+     "a": "gayal_pie",
+     "b": "gayal_pie",
+     "chance": 0.0234
+    }
+   ],
+   "description": "Bos gaurus, le plus grand bovin sauvage, ancêtre du gayal."
+  },
+  {
+   "id": "gayal_obsidienne",
+   "speciesId": "mithun",
+   "displayName": "Gayal Obsidienne",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 3,
+   "baseValue": 10265,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#1a1a2a",
+    "shade": "#0a0a14",
+    "light": "#3a3a5a",
+    "accent": "#59c8ff",
+    "pattern": "glow",
+    "glow": "#80b0ff"
+   },
+   "mutationSources": [
+    {
+     "a": "gaur",
+     "b": "gaur",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive au pelage noir vitreux qui reflète le ciel."
+  },
+  {
+   "id": "pecari_collier",
+   "speciesId": "peccary",
+   "displayName": "Pécari à collier",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 2,
+   "baseValue": 90,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#5a5248",
+    "shade": "#3a342c",
+    "light": "#7a7266",
+    "accent": "#d8d0c0",
+    "pattern": "points",
+    "extra": "#d8d0c0"
+   },
+   "mutationSources": [],
+   "description": "Petit cochon sauvage d'Amérique, gris poivre et sel avec un collier clair."
+  },
+  {
+   "id": "pecari_levres",
+   "speciesId": "peccary",
+   "displayName": "Pécari à lèvres blanches",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 4,
+   "baseValue": 210,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#3a342e",
+    "shade": "#221e1a",
+    "light": "#5a5248",
+    "accent": "#f4f0e8",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "pecari_collier",
+     "b": "pecari_collier",
+     "chance": 0.05
+    }
+   ],
+   "description": "Pécari des forêts tropicales, vivant en grands troupeaux, aux joues blanches."
+  },
+  {
+   "id": "pecari_chaco",
+   "speciesId": "peccary",
+   "displayName": "Pécari du Chaco",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 3,
+   "baseValue": 1120,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#6a5e50",
+    "shade": "#463c32",
+    "light": "#8a7e6e",
+    "accent": "#e8dcc8",
+    "pattern": "shaggy"
+   },
+   "mutationSources": [
+    {
+     "a": "pecari_levres",
+     "b": "pecari_levres",
+     "chance": 0.0234
+    }
+   ],
+   "description": "Le plus grand pécari, redécouvert vivant en 1975 alors qu'on le croyait éteint."
+  },
+  {
+   "id": "pecari_truffier",
+   "speciesId": "peccary",
+   "displayName": "Pécari Truffier d'Or",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 1,
+   "baseValue": 3950,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#c89a4a",
+    "shade": "#94702a",
+    "light": "#e8c070",
+    "accent": "#ffe68a",
+    "pattern": "glow",
+    "glow": "#ffe090"
+   },
+   "mutationSources": [
+    {
+     "a": "pecari_chaco",
+     "b": "pecari_chaco",
+     "chance": 0.0075
+    }
+   ],
+   "description": "Variété fictive au groin doré qui flaire les truffes à cent mètres."
+  },
+  {
+   "id": "eland_cap",
+   "speciesId": "eland",
+   "displayName": "Éland du Cap",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 1,
+   "baseValue": 585,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#c8a070",
+    "shade": "#9a7448",
+    "light": "#e4c090",
+    "accent": "#f4ece0",
+    "pattern": "spots",
+    "extra": "#f4ece0"
+   },
+   "mutationSources": [],
+   "description": "La plus grande antilope, élevée en Russie et en Afrique pour son lait très riche."
+  },
+  {
+   "id": "eland_geant",
+   "speciesId": "eland",
+   "displayName": "Éland de Derby",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 4,
+   "baseValue": 2065,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#b07a48",
+    "shade": "#824e26",
+    "light": "#d09a68",
+    "accent": "#1e1a16",
+    "pattern": "points",
+    "extra": "#1e1a16"
+   },
+   "mutationSources": [
+    {
+     "a": "eland_cap",
+     "b": "eland_cap",
+     "chance": 0.039
+    }
+   ],
+   "description": "Éland géant d'Afrique centrale au cou noir et aux longues cornes spiralées."
+  },
+  {
+   "id": "eland_ivoire",
+   "speciesId": "eland",
+   "displayName": "Éland d'Ivoire",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 3,
+   "baseValue": 11025,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#f4f0e4",
+    "shade": "#c8c0ac",
+    "light": "#ffffff",
+    "accent": "#ffd23a",
+    "pattern": "glow",
+    "glow": "#fff0c0"
+   },
+   "mutationSources": [
+    {
+     "a": "eland_geant",
+     "b": "eland_geant",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive blanche aux cornes d'ivoire luisant."
+  },
+  {
+   "id": "guanaco_commun",
+   "speciesId": "guanaco",
+   "displayName": "Guanaco",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 1,
+   "baseValue": 575,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#c8804a",
+    "shade": "#94582a",
+    "light": "#e8a06a",
+    "accent": "#f4ece0",
+    "pattern": "points",
+    "extra": "#f4ece0"
+   },
+   "mutationSources": [],
+   "description": "Lama sauvage de Patagonie, ancêtre du lama, à la fibre fine et chaude."
+  },
+  {
+   "id": "guanaco_andin",
+   "speciesId": "guanaco",
+   "displayName": "Guanaco des Andes",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 3,
+   "baseValue": 1330,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#9a5a30",
+    "shade": "#6a3a1a",
+    "light": "#ba7a4a",
+    "accent": "#f0e4d0",
+    "pattern": "points",
+    "extra": "#f0e4d0"
+   },
+   "mutationSources": [
+    {
+     "a": "guanaco_commun",
+     "b": "guanaco_commun",
+     "chance": 0.039
+    }
+   ],
+   "description": "Population des hauts plateaux, plus petite et plus foncée."
+  },
+  {
+   "id": "guanaco_lunaire",
+   "speciesId": "guanaco",
+   "displayName": "Guanaco Lunaire",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 2,
+   "baseValue": 7105,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#d8dce8",
+    "shade": "#9aa0b4",
+    "light": "#f4f6ff",
+    "accent": "#a8b8ff",
+    "pattern": "glow",
+    "glow": "#e0e8ff"
+   },
+   "mutationSources": [
+    {
+     "a": "guanaco_andin",
+     "b": "guanaco_andin",
+     "chance": 0.006
+    }
+   ],
+   "description": "Variété fictive argentée qui semble briller au clair de lune."
+  },
+  {
+   "id": "casoar_sud",
+   "speciesId": "cassowary",
+   "displayName": "Casoar à casque",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 2,
+   "baseValue": 890,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#1e1c22",
+    "shade": "#0e0c10",
+    "light": "#3a3842",
+    "accent": "#3a8ae8",
+    "pattern": "points",
+    "extra": "#d8282a"
+   },
+   "mutationSources": [],
+   "description": "Grand oiseau coureur d'Australie et de Nouvelle-Guinée, au casque corné et au cou bleu."
+  },
+  {
+   "id": "casoar_unicaronculé",
+   "speciesId": "cassowary",
+   "displayName": "Casoar unicaronculé",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 5,
+   "baseValue": 3140,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#22201e",
+    "shade": "#121010",
+    "light": "#423e3a",
+    "accent": "#e8c82a",
+    "pattern": "points",
+    "extra": "#3a8ae8"
+   },
+   "mutationSources": [
+    {
+     "a": "casoar_sud",
+     "b": "casoar_sud",
+     "chance": 0.039
+    }
+   ],
+   "description": "Casoar de Nouvelle-Guinée à une seule caroncule dorée."
+  },
+  {
+   "id": "casoar_emeraude",
+   "speciesId": "cassowary",
+   "displayName": "Casoar Émeraude",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 4,
+   "baseValue": 16760,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#1a6a4a",
+    "shade": "#0e4430",
+    "light": "#3a9a6a",
+    "accent": "#a8fff0",
+    "pattern": "glow",
+    "glow": "#8affd0"
+   },
+   "mutationSources": [
+    {
+     "a": "casoar_unicaronculé",
+     "b": "casoar_unicaronculé",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive au plumage vert émeraude et au casque de cristal."
+  },
+  {
+   "id": "iguane_vert",
+   "speciesId": "iguana",
+   "displayName": "Iguane vert",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 5,
+   "baseValue": 345,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#5aa84a",
+    "shade": "#3a7a30",
+    "light": "#8ad070",
+    "accent": "#e8c860",
+    "pattern": "spots",
+    "extra": "#2a5a24"
+   },
+   "mutationSources": [],
+   "description": "Grand lézard d'Amérique tropicale élevé en ferme au Costa Rica et au Panama."
+  },
+  {
+   "id": "iguane_rouge",
+   "speciesId": "iguana",
+   "displayName": "Iguane rouge",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 2,
+   "baseValue": 800,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#d8683a",
+    "shade": "#a8441e",
+    "light": "#f08a5a",
+    "accent": "#ffd23a",
+    "pattern": "spots",
+    "extra": "#8a2a14"
+   },
+   "mutationSources": [
+    {
+     "a": "iguane_vert",
+     "b": "iguane_vert",
+     "chance": 0.039
+    }
+   ],
+   "description": "Forme orangée à rouge, sélectionnée en captivité."
+  },
+  {
+   "id": "iguane_bleu",
+   "speciesId": "iguana",
+   "displayName": "Iguane bleu",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 5,
+   "baseValue": 2815,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#5a8ac8",
+    "shade": "#3a5e94",
+    "light": "#8ab0e8",
+    "accent": "#e8e0d0",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "iguane_rouge",
+     "b": "iguane_rouge",
+     "chance": 0.039
+    }
+   ],
+   "description": "Cyclura lewisi des îles Caïmans, sauvé de l'extinction par l'élevage."
+  },
+  {
+   "id": "iguane_dragon",
+   "speciesId": "iguana",
+   "displayName": "Iguane Dragon",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 4,
+   "baseValue": 15030,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#a8782a",
+    "shade": "#74501a",
+    "light": "#d0a04a",
+    "accent": "#ff6a2a",
+    "pattern": "glow",
+    "glow": "#ffb060"
+   },
+   "mutationSources": [
+    {
+     "a": "iguane_bleu",
+     "b": "iguane_bleu",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive aux écailles de bronze, à la crête qui rougeoie."
+  },
+  {
+   "id": "paca_plaine",
+   "speciesId": "paca",
+   "displayName": "Paca de plaine",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 3,
+   "baseValue": 145,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#8a5a32",
+    "shade": "#5e3a1e",
+    "light": "#aa7a50",
+    "accent": "#f4ece0",
+    "pattern": "spots",
+    "extra": "#f4ece0"
+   },
+   "mutationSources": [],
+   "description": "Gros rongeur d'Amérique tropicale, brun à rangées de taches blanches, élevé pour sa viande."
+  },
+  {
+   "id": "paca_montagne",
+   "speciesId": "paca",
+   "displayName": "Paca des montagnes",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 2,
+   "baseValue": 770,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#5a3e28",
+    "shade": "#3a2616",
+    "light": "#7a5a40",
+    "accent": "#e8dcc8",
+    "pattern": "spots",
+    "extra": "#e8dcc8"
+   },
+   "mutationSources": [
+    {
+     "a": "paca_plaine",
+     "b": "paca_plaine",
+     "chance": 0.039
+    }
+   ],
+   "description": "Paca des Andes au pelage plus dense et plus sombre."
+  },
+  {
+   "id": "paca_constellation",
+   "speciesId": "paca",
+   "displayName": "Paca Constellation",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 2,
+   "baseValue": 6255,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#2a2a4a",
+    "shade": "#16162e",
+    "light": "#4a4a7a",
+    "accent": "#fff0a0",
+    "pattern": "stars",
+    "glow": "#e0e0ff"
+   },
+   "mutationSources": [
+    {
+     "a": "paca_montagne",
+     "b": "paca_montagne",
+     "chance": 0.006
+    }
+   ],
+   "description": "Variété fictive dont les taches brillent comme des étoiles."
+  },
+  {
+   "id": "prismouche_vitrail",
+   "speciesId": "prismouche",
+   "displayName": "Prismouche Vitrail",
+   "isFictional": true,
+   "tier": "red",
+   "stars": 2,
+   "baseValue": 910,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#3a8a8a",
+    "shade": "#225a5a",
+    "light": "#6ab8b8",
+    "accent": "#ff9ad8",
+    "pattern": "prism",
+    "glow": "#f0e0ff"
+   },
+   "mutationSources": [],
+   "description": "Espèce fictive de biolab : grosse mouche aux ailes de vitrail qui butine des cristaux."
+  },
+  {
+   "id": "prismouche_rubis",
+   "speciesId": "prismouche",
+   "displayName": "Prismouche Rubis",
+   "isFictional": true,
+   "tier": "red",
+   "stars": 5,
+   "baseValue": 3205,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#c8283a",
+    "shade": "#8a1424",
+    "light": "#e85a6a",
+    "accent": "#ffd0e0",
+    "pattern": "glow",
+    "glow": "#ffa0b0"
+   },
+   "mutationSources": [
+    {
+     "a": "prismouche_vitrail",
+     "b": "prismouche_vitrail",
+     "chance": 0.039
+    }
+   ],
+   "description": "Variété fictive au corps rouge rubis et au nectar sucré comme un bonbon."
+  },
+  {
+   "id": "prismouche_arcenciel",
+   "speciesId": "prismouche",
+   "displayName": "Prismouche Arc-en-ciel",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 4,
+   "baseValue": 17110,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#f0e0ff",
+    "shade": "#b090d8",
+    "light": "#ffffff",
+    "accent": "#7affc8",
+    "pattern": "prism",
+    "glow": "#ffe0ff"
+   },
+   "mutationSources": [
+    {
+     "a": "prismouche_rubis",
+     "b": "prismouche_rubis",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive qui laisse une traînée colorée en volant."
+  },
+  {
+   "id": "prismouche_reine",
+   "speciesId": "prismouche",
+   "displayName": "Prismouche Reine",
+   "isFictional": true,
+   "tier": "purple",
+   "stars": 2,
+   "baseValue": 60080,
+   "secret": true,
+   "merchant": false,
+   "auction": false,
+   "look": {
+    "body": "#ffd84a",
+    "shade": "#c89a1a",
+    "light": "#fff4b0",
+    "accent": "#ff5ad1",
+    "pattern": "prism",
+    "glow": "#fff0a0"
+   },
+   "mutationSources": [
+    {
+     "a": "prismouche_arcenciel",
+     "b": "prismouche_arcenciel",
+     "chance": 0.0005
+    }
+   ],
+   "description": "Variété fictive légendaire : une seule reine suffit à illuminer le labo."
+  },
+  {
+   "id": "cristalisse_quartz",
+   "speciesId": "cristalisse",
+   "displayName": "Cristalisse Quartz",
+   "isFictional": true,
+   "tier": "red",
+   "stars": 3,
+   "baseValue": 1385,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#e8e4f0",
+    "shade": "#b0a8c4",
+    "light": "#ffffff",
+    "accent": "#a8c8ff",
+    "pattern": "glow",
+    "glow": "#e8f0ff"
+   },
+   "mutationSources": [],
+   "description": "Espèce fictive de biolab : escargot dont la coquille pousse en cristal de quartz."
+  },
+  {
+   "id": "cristalisse_amethyste",
+   "speciesId": "cristalisse",
+   "displayName": "Cristalisse Améthyste",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 1,
+   "baseValue": 4870,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#a868d8",
+    "shade": "#7040a8",
+    "light": "#d0a0ff",
+    "accent": "#f0e0ff",
+    "pattern": "glow",
+    "glow": "#e0c0ff"
+   },
+   "mutationSources": [
+    {
+     "a": "cristalisse_quartz",
+     "b": "cristalisse_quartz",
+     "chance": 0.0075
+    }
+   ],
+   "description": "Variété fictive à la coquille violette, qui chante quand on la frotte."
+  },
+  {
+   "id": "cristalisse_diamant",
+   "speciesId": "cristalisse",
+   "displayName": "Cristalisse Diamant",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 5,
+   "baseValue": 26005,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#f4fcff",
+    "shade": "#c0e0f0",
+    "light": "#ffffff",
+    "accent": "#59c8ff",
+    "pattern": "prism",
+    "glow": "#ffffff"
+   },
+   "mutationSources": [
+    {
+     "a": "cristalisse_amethyste",
+     "b": "cristalisse_amethyste",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive à la coquille parfaitement transparente."
+  },
+  {
+   "id": "orageon_gris",
+   "speciesId": "orageon",
+   "displayName": "Orageon Gris",
+   "isFictional": true,
+   "tier": "red",
+   "stars": 3,
+   "baseValue": 1385,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#6a7488",
+    "shade": "#46506a",
+    "light": "#8a94aa",
+    "accent": "#ffe84a",
+    "pattern": "speckle",
+    "extra": "#ffe84a"
+   },
+   "mutationSources": [],
+   "description": "Espèce fictive de biolab : pigeon qui se charge d'électricité statique avant l'orage."
+  },
+  {
+   "id": "orageon_foudre",
+   "speciesId": "orageon",
+   "displayName": "Orageon Foudre",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 2,
+   "baseValue": 7405,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#2a3458",
+    "shade": "#161e38",
+    "light": "#4a5888",
+    "accent": "#ffe84a",
+    "pattern": "glow",
+    "glow": "#fff8a0"
+   },
+   "mutationSources": [
+    {
+     "a": "orageon_gris",
+     "b": "orageon_gris",
+     "chance": 0.006
+    }
+   ],
+   "description": "Variété fictive dont les plumes crépitent d'étincelles."
+  },
+  {
+   "id": "orageon_tempete",
+   "speciesId": "orageon",
+   "displayName": "Orageon Tempête",
+   "isFictional": true,
+   "tier": "purple",
+   "stars": 3,
+   "baseValue": 91325,
+   "secret": true,
+   "merchant": false,
+   "auction": false,
+   "look": {
+    "body": "#3a3a5a",
+    "shade": "#1e1e34",
+    "light": "#5a5a8a",
+    "accent": "#a8f0ff",
+    "pattern": "aurora",
+    "glow": "#c0f0ff"
+   },
+   "mutationSources": [
+    {
+     "a": "orageon_foudre",
+     "b": "orageon_foudre",
+     "chance": 0.0005
+    }
+   ],
+   "description": "Variété fictive légendaire : un petit nuage d'orage le suit partout."
+  },
+  {
+   "id": "pyrolapin_tison",
+   "speciesId": "pyrolapin",
+   "displayName": "Pyrolapin Tison",
+   "isFictional": true,
+   "tier": "red",
+   "stars": 4,
+   "baseValue": 2125,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#c8582a",
+    "shade": "#8a3414",
+    "light": "#f08a4a",
+    "accent": "#ffd23a",
+    "pattern": "glow",
+    "glow": "#ffb060"
+   },
+   "mutationSources": [],
+   "description": "Espèce fictive de biolab : lapin au duvet chaud comme une couverture de braises."
+  },
+  {
+   "id": "pyrolapin_flamme",
+   "speciesId": "pyrolapin",
+   "displayName": "Pyrolapin Flamme",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 3,
+   "baseValue": 11330,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#ff7a2a",
+    "shade": "#c84a10",
+    "light": "#ffb060",
+    "accent": "#fff0a0",
+    "pattern": "aurora",
+    "glow": "#ffd080"
+   },
+   "mutationSources": [
+    {
+     "a": "pyrolapin_tison",
+     "b": "pyrolapin_tison",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive aux oreilles qui ondulent comme des flammes."
+  },
+  {
+   "id": "pyrolapin_phenix",
+   "speciesId": "pyrolapin",
+   "displayName": "Pyrolapin Phénix",
+   "isFictional": true,
+   "tier": "purple",
+   "stars": 4,
+   "baseValue": 139745,
+   "secret": true,
+   "merchant": false,
+   "auction": false,
+   "look": {
+    "body": "#ffd84a",
+    "shade": "#e08a1a",
+    "light": "#fff4b0",
+    "accent": "#ff3a2a",
+    "pattern": "glow",
+    "glow": "#fff0a0"
+   },
+   "mutationSources": [
+    {
+     "a": "pyrolapin_flamme",
+     "b": "pyrolapin_flamme",
+     "chance": 0.0005
+    }
+   ],
+   "description": "Variété fictive légendaire qui renaît de ses cendres à chaque mue."
+  },
+  {
+   "id": "lunacerf_croissant",
+   "speciesId": "lunacerf",
+   "displayName": "Lunacerf Croissant",
+   "isFictional": true,
+   "tier": "red",
+   "stars": 5,
+   "baseValue": 3225,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#c8cce0",
+    "shade": "#9094b0",
+    "light": "#eceeff",
+    "accent": "#e8ecff",
+    "pattern": "crescent"
+   },
+   "mutationSources": [],
+   "description": "Espèce fictive de biolab : cerf aux bois argentés qui suivent les phases de la lune."
+  },
+  {
+   "id": "lunacerf_eclipse",
+   "speciesId": "lunacerf",
+   "displayName": "Lunacerf Éclipse",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 4,
+   "baseValue": 17225,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#1e1e2e",
+    "shade": "#0e0e18",
+    "light": "#3a3a54",
+    "accent": "#ffd23a",
+    "pattern": "glow",
+    "glow": "#ffe8a0"
+   },
+   "mutationSources": [
+    {
+     "a": "lunacerf_croissant",
+     "b": "lunacerf_croissant",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive sombre, à l'auréole lumineuse autour des bois."
+  },
+  {
+   "id": "lunacerf_pleine_lune",
+   "speciesId": "lunacerf",
+   "displayName": "Lunacerf Pleine Lune",
+   "isFictional": true,
+   "tier": "purple",
+   "stars": 5,
+   "baseValue": 212415,
+   "secret": true,
+   "merchant": false,
+   "auction": false,
+   "look": {
+    "body": "#f4f4ff",
+    "shade": "#c8c8e8",
+    "light": "#ffffff",
+    "accent": "#a8b8ff",
+    "pattern": "glow",
+    "glow": "#ffffff"
+   },
+   "mutationSources": [
+    {
+     "a": "lunacerf_eclipse",
+     "b": "lunacerf_eclipse",
+     "chance": 0.0005
+    }
+   ],
+   "description": "Variété fictive ultime : sa robe éclaire la nuit comme une pleine lune."
   }
  ]
 }

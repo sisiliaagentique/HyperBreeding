@@ -63,7 +63,8 @@ async function main() {
   const codexCount = Object.keys(icons).length;
   const handIcons = (await import(join(ROOT, "tools", "art", "items3.ts"))).ITEM_ICONS_3;
   const handIcons4 = (await import(join(ROOT, "tools", "art", "items4.ts"))).ITEM_ICONS_4;
-  icons = { ...icons, ...handIcons, ...handIcons4 };
+  const handIcons5 = (await import(join(ROOT, "tools", "art", "items5.ts"))).ITEM_ICONS_5;
+  icons = { ...icons, ...handIcons, ...handIcons4, ...handIcons5 };
   const itemList = items.items.map((i) => i.id);
   const sheet = new PixelCanvas(T * itemList.length, T);
   const iconIndex: Record<string, number> = {};
@@ -115,7 +116,7 @@ async function main() {
   const neon = V.findIndex((v) => v.id === "poule_neon");
   fav.blit(renderAnimalFrame(fam[V[neon].speciesId], V[neon].look, 0, neon + 1), 0, 0);
   fav.scaled(2).save(join(ROOT, "public", "favicon.png"));
-  console.log(`sprites: ${V.length} varieties, ${Object.keys(bmeta).length} buildings, ${itemList.length} icons (${codexCount} from Codex batch, ${Object.keys(handIcons).length + Object.keys(handIcons4).length} hand-authored, ${itemList.length - Object.keys(icons).length} fallback)`);
+  console.log(`sprites: ${V.length} varieties, ${Object.keys(bmeta).length} buildings, ${itemList.length} icons (${codexCount} from Codex batch, ${Object.keys(handIcons).length + Object.keys(handIcons4).length} hand-authored, ${Object.keys(handIcons5).length} recoloured from hand-authored, ${itemList.length - Object.keys(icons).length} fallback)`);
 }
 
 function fallbackIcon(c: PixelCanvas, i: number) {

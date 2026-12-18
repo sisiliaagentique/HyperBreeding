@@ -59,7 +59,8 @@ export class UI {
   private marketTab: "sell" | "orders" = "sell";
   /** animal whose family tree is shown */
   private familyOf: string | null = null;
-  private encFilter = { species: "", tier: "", found: false, sort: "rankDesc", q: "" };
+  private coopHabitat: "" | "coop" | "pen" | "exotic" | "lab" = "";
+  private encFilter = { species: "", tier: "", found: false, sort: "species", q: "" };
   private encDetail: string | null = null;
   private buildCat: "enclosure" | "industry" | "logistics" = "enclosure";
   private lastLog = 0;
@@ -96,6 +97,10 @@ export class UI {
     sim.events.on("log", (e) => this.onLog(e.text, e.kind, e.rank));
     sim.events.on("tutorial", () => (this.dirty = true));
     store.events.on("select", () => this.renderInspector(true));
+    store.events.on("moveMode", () => {
+      this.renderInspector(true);
+      this.renderModeBar();
+    });
     store.events.on("tool", () => this.renderToolbar());
     store.events.on("toast", (x) => this.toast(x.text, x.kind, x.rank));
     this.bind();
@@ -178,7 +183,8 @@ export class UI {
         return;
       }
       if (ev.key === "Escape") {
-        if (!this.el("dialog").classList.contains("hidden")) this.closeDialog();
+        if (store.moveAnimal) store.setMoveAnimal(null);
+        else if (!this.el("dialog").classList.contains("hidden")) this.closeDialog();
         else if (this.panel) this.openPanel(null);
         else if (store.tool !== "select") store.setTool("select");
         else store.select(null);
@@ -318,9 +324,20 @@ export class UI {
         }, true);
         break;
       }
-      case "move": {
-        const sel = el.closest(".move")?.querySelector("select") as HTMLSelectElement | null;
-        if (sel?.value) this.result(sim.moveAnimal(d.id!, sel.value));
+      case "coopHab":
+        this.coopHabitat = (d.id ?? "") as typeof this.coopHabitat;
+        this.renderPanel(true);
+        break;
+      case "moveMode":
+        store.setMoveAnimal(store.moveAnimal === d.id ? null : d.id!);
+        sfx("click");
+        break;
+      case "moveTo": {
+        const ok = this.result(sim.moveAnimal(d.id!, d.to!), "land");
+        if (ok) {
+          store.setMoveAnimal(null);
+          this.toast(t("move.done", { name: sim.state.animals[d.id!]?.name ?? "", place: sim.def(sim.state.buildings[d.to!]).name }), "info");
+        }
         break;
       }
       case "rename": {
@@ -696,6 +713,27 @@ export class UI {
     else if (sel?.kind === "animal" && sim.state.animals[sel.id]) html = this.animalInspector(sim.state.animals[sel.id]);
     el.classList.toggle("hidden", !html);
     if (html) morph(el, html);
+    const key = sel ? `${sel.kind}:${sel.id}` : "";
+    if (el.dataset.sel !== key) {
+      el.dataset.sel = key;
+      el.scrollTop = 0;
+    }
+  }
+
+  /** banner shown while choosing where to move an animal */
+  private renderModeBar() {
+    let bar = document.getElementById("modebar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "modebar";
+      document.body.appendChild(bar);
+      bar.addEventListener("click", (e) => {
+        if ((e.target as HTMLElement).closest("[data-cancel]")) store.setMoveAnimal(null);
+      });
+    }
+    const a = store.moveAnimal ? this.sim.state.animals[store.moveAnimal] : null;
+    bar.classList.toggle("hidden", !a);
+    if (a) bar.innerHTML = `${spriteHTML(a.varietyId, 2)}<span>${t("move.banner", { name: esc(a.name) })}</span><button data-cancel>${t("move.cancel")}</button>`;
   }
 
   private bufferList(buf: Record<string, number>): string {
@@ -755,7 +793,7 @@ export class UI {
       body = `<div class="muted">${esc(def.description)}</div>`;
     }
     return `<div class="head"><h3>${esc(def.name)}</h3><button class="x" data-act="deselect" title="${t("close")}">✕</button></div>
-      <div class="desc">${esc(def.description)}</div>${body}
+      <div class="desc clamp" title="${esc(def.description)}">${esc(def.description)}</div>${body}
       <div class="row end"><button class="danger small" data-act="demolish" data-id="${b.id}">${t("insp.demolish", { refund: Math.floor(def.cost / 2) })}</button></div>`;
   }
 
@@ -778,10 +816,13 @@ export class UI {
             : resting
               ? `<span class="atag rest">${t("insp.tagRest", { secs: secs(a.breedCooldownUntil - sim.state.tick, sim.tps) })}</span>`
               : "";
-        return `<li class="${picked ? "picked" : ""}${adult ? "" : " young"}">
-          ${adult && !busy && !resting ? `<button class="pick" data-act="pick" data-id="${a.id}" title="${t("insp.breed")}">${picked ? "♥" : "♡"}</button>` : `<span class="pick muted">${busy ? "♥" : "·"}</span>`}
-          <a data-act="selectAnimal" data-id="${a.id}">${spriteHTML(a.varietyId, adult ? 2 : 1.5)}<span><b>${esc(a.name)}</b><br><small>${esc(v.displayName)}</small>${tag}</span></a>
-          ${rarityBadge(v)}</li>`;
+        return `<li class="atile tier-${v.tier}${picked ? " picked" : ""}${adult ? "" : " young"}">
+          <a class="at-main" data-act="selectAnimal" data-id="${a.id}" title="${esc(v.displayName)}">
+            <span class="at-art">${spriteHTML(a.varietyId, adult ? 3 : 2)}</span>
+            <b class="at-name">${esc(a.name)}</b><small class="at-var">${esc(v.displayName)}</small>
+            <span class="at-rb">${rarityBadge(v)}</span>${tag}</a>
+          ${adult && !busy && !resting ? `<button class="pick" data-act="pick" data-id="${a.id}" title="${t("insp.breed")}" aria-pressed="${picked}">${picked ? "♥" : "♡"}</button>` : busy ? `<span class="pick busy">♥</span>` : ""}
+          ${!busy ? `<button class="at-move" data-act="moveMode" data-id="${a.id}" title="${t("insp.moveShort")}">↔</button>` : ""}</li>`;
       })
       .join("");
     let breedBox = "";
@@ -819,10 +860,7 @@ export class UI {
         ${can.ok ? `<button class="primary" data-act="breed">♥ ${t("insp.breedStart", { fee: can.value, secs: Math.round((sp?.breedSeconds ?? 0) * sim.effects.breedTimeMult) })}</button>` : `<div class="err">${t(can.error, can.params)}</div>`}
       </div>`;
     } else if (animals.filter((a) => sim.isAdult(a) && a.breedCooldownUntil <= sim.state.tick && !breedings.some((x) => x.parentA === a.id || x.parentB === a.id)).length >= 2) {
-      breedBox = `<div class="breed hint">
-        <div class="steps"><span><b>1</b> ${t("insp.step1")}</span><span><b>2</b> ${t("insp.step2")}</span><span><b>3</b> ${t("insp.step3")}</span></div>
-        ${store.breedPick.length === 1 ? `<div class="small">${t("insp.pickOneMore")}</div>` : ""}
-      </div>`;
+      breedBox = `<div class="breed hint compact"><span class="bigheart sm">♥</span><span>${store.breedPick.length === 1 ? t("insp.pickOneMore") : t("insp.breedHint")}</span></div>`;
     }
     const bl = breedings
       .map((br) => {
@@ -835,13 +873,18 @@ export class UI {
           <b class="bsecs">${t("insp.babyIn", { secs: secs(br.endTick - sim.state.tick, sim.tps) })}</b></div>`;
       })
       .join("");
-    return `<div>${t("insp.capacity", { used: sim.usedSlots(b.id), cap: sim.capacityOf(b) })} · ${t("insp.rate", { n: sim.ratePerMinute(b) })}</div>
-      <div class="kv"><span>${t("insp.buffer")} (${Object.values(b.buffer).reduce((a, c) => a + c, 0)}/${sim.def(b).buffer})</span><span>${this.bufferList(b.buffer)}</span></div>
-      <div class="row"><button class="primary" data-act="collect" data-id="${b.id}">${t("insp.collect")}</button></div>
+    const used = sim.usedSlots(b.id), cap = sim.capacityOf(b);
+    const stock = Object.values(b.buffer).reduce((x, c) => x + c, 0);
+    return `<div class="encstats">
+        <span class="es"><b class="num">${used}<small>/${cap}</small></b><small>${t("insp.places")}</small></span>
+        <span class="es"><b class="num">${sim.ratePerMinute(b)}</b><small>${t("insp.perMin")}</small></span>
+        <span class="es stock"><span class="es-items">${this.bufferList(b.buffer)}</span><small>${t("insp.buffer")} ${stock}/${sim.def(b).buffer}</small></span>
+        <button class="primary es-collect" data-act="collect" data-id="${b.id}" ${stock ? "" : "disabled"}>${uiIcon("collect", 1)} ${t("insp.collect")}</button>
+      </div>
       ${bl ? `<div class="sub">${t("insp.inProgress")}</div>${bl}` : ""}
       ${breedBox}
-      <div class="sub">${t("insp.animals")}</div>
-      <ul class="animals">${list || `<li class="muted">${t("insp.empty")}</li>`}</ul>`;
+      <div class="sub">${t("insp.animals")}</div><p class="muted small sub-hint">${t("insp.animalsHint")}</p>
+      <ul class="animals agrid">${list || `<li class="muted">${t("insp.empty")}</li>`}</ul>`;
   }
 
   private animalInspector(a: AnimalInstance): string {
@@ -851,17 +894,30 @@ export class UI {
     const adult = sim.isAdult(a);
     const st = TIER_STYLES[v.tier];
     const prod = sp.products
-      .map((p) => `${itemIcon(p.itemId, 1)} ${esc(sim.cat.item(p.itemId).name)} : ${fmtNum((60 / p.seconds) * p.qty * sim.effects.productionMult * (a.condition >= 1 ? 1 : 0.5), 1)}/min`)
-      .join("<br>");
+      .map((p) => `<span class="chip">${itemIcon(p.itemId, 1)} ${esc(sim.cat.item(p.itemId).name)} · ${fmtNum((60 / p.seconds) * p.qty * sim.effects.productionMult * (a.condition >= 1 ? 1 : 0.5), 1)}/min</span>`)
+      .join(" ");
     const parents = a.parentIds?.map((id) => sim.ancestor(id)?.name ?? "?").map(esc).join(" × ");
     const lin = sim.cat.balance.lineage;
     const pure = a.lineage >= lin.pureFrom;
     const ownBonus = Math.round(Math.min(lin.maxBonus, lin.bonusPerGen * (a.lineage - 1)) * 100);
+    const busy = sim.state.breedings.some((b) => b.parentA === a.id || b.parentB === a.id);
     const homes = Object.values(sim.state.buildings).filter((b) => b.id !== a.enclosureId && sim.def(b).kind === "enclosure" && sim.def(b).habitat === sp.habitat);
-    const moveOpts = homes.map((b) => `<option value="${b.id}">${esc(sim.def(b).name)} (${sim.usedSlots(b.id)}/${sim.capacityOf(b)})</option>`).join("");
     const hasPlant = Object.values(sim.state.buildings).some((b) => sim.def(b).kind === "slaughter");
     const cd = a.breedCooldownUntil > sim.state.tick ? ` · ${t("insp.cooldown", { secs: secs(a.breedCooldownUntil - sim.state.tick, sim.tps) })}` : "";
-    return `<div class="head"><h3>${esc(a.name)}</h3><button class="x" data-act="${a.enclosureId ? "selectBuilding" : "deselect"}" data-id="${a.enclosureId ?? ""}" title="${t("close")}">✕</button></div>
+    const here = a.enclosureId ? sim.def(sim.state.buildings[a.enclosureId]).name : t("insp.dock");
+    const moving = store.moveAnimal === a.id;
+    // destinations as big buttons: free room first, full ones greyed
+    const dests = homes
+      .map((b) => ({ b, used: sim.usedSlots(b.id), cap: sim.capacityOf(b) }))
+      .sort((x, y) => (y.cap - y.used) - (x.cap - x.used))
+      .map(({ b, used, cap }) => `<button class="dest${used >= cap ? " full" : ""}" data-act="moveTo" data-id="${a.id}" data-to="${b.id}" ${used >= cap ? "disabled" : ""}>
+          <img class="bimg" alt="" src="assets/sprites/buildings/${b.type}.png"><span><b>${esc(sim.def(b).name)}</b><small>${used >= cap ? t("move.full") : t("move.free", { n: cap - used })} · ${used}/${cap}</small></span></button>`)
+      .join("");
+    const moveBox = moving
+      ? `<div class="movebox"><div class="mb-title">↔ ${t("move.where")}</div>${dests || `<p class="muted small">${t("move.none", { habitat: t(`habitat.${sp.habitat}`) })}</p>`}
+          <p class="muted small">${t("move.tip")}</p><button class="small" data-act="moveMode" data-id="${a.id}">${t("move.cancel")}</button></div>`
+      : "";
+    return `<div class="head"><h3>${esc(a.name)}</h3><button class="x" data-act="${a.enclosureId ? "selectBuilding" : "deselect"}" data-id="${a.enclosureId ?? ""}" title="${t("insp.backTo", { place: esc(here) })}">✕</button></div>
       <div class="animalCard tier-${v.tier}">
         ${spriteHTML(a.varietyId, 5)}
         <div>
@@ -871,6 +927,14 @@ export class UI {
           <div class="small ${v.isFictional ? "fict" : "real"}">${v.isFictional ? `⚗ ${t("insp.fictional")}` : `✓ ${t("insp.real")}`}</div>
         </div>
       </div>
+      <div class="where">${uiIcon(a.enclosureId ? "parcel" : "dock", 1)} ${esc(here)}${busy ? ` · <span class="atag love">♥ ${t("insp.tagBreeding")}</span>` : ""}</div>
+      <div class="actbar">
+        <button class="${moving ? "on" : ""}" data-act="moveMode" data-id="${a.id}" ${busy ? `disabled title="${t("err.animalBusy")}"` : ""}><span class="ai">↔</span>${t("insp.moveShort")}</button>
+        <button data-act="family" data-id="${a.id}"><span class="ai">🌳</span>${t("insp.familyShort")}</button>
+        <button class="sell" data-act="sellAnimal" data-id="${a.id}" ${busy ? "disabled" : ""}><span class="ai">${uiIcon("coin", 1)}</span>${fmtNum(sim.animalSellPrice(a))}</button>
+        ${hasPlant ? `<button class="danger" data-act="process" data-id="${a.id}" title="${t("insp.process", { qty: adult ? sp.meatYield : Math.max(1, Math.floor(sp.meatYield / 2)) })}"><span class="ai">🔪</span>${t("insp.processShort")}</button>` : ""}
+      </div>
+      ${moveBox}
       <div class="desc">${esc(v.description)}</div>
       <div class="kv"><span>${t("insp.rarity")}</span><span style="color:${st.color}">${st.symbol} ${t(st.labelKey)} ${starsHTML(v.tier, v.stars)} · ${t("insp.rank", { rank: v.rank })}</span></div>
       <div class="kv"><span>${t("insp.production")}</span><span>${adult ? prod : "—"}</span></div>
@@ -878,13 +942,7 @@ export class UI {
       <div class="kv"><span>${t("insp.origin")}</span><span>${t(`origin.${a.origin}`)}${parents ? ` · ${t("insp.parents")} : ${parents}` : ""}</span></div>
       <div class="kv"><span>${t("insp.lineage")}</span><span>${t("insp.lineageGen", { n: a.lineage })}${pure ? ` <b class="pure-badge">✦ ${t("insp.pureLine")}</b>` : ""}${ownBonus ? `<br><small class="muted">${t("insp.lineageBonus", { pct: ownBonus })}</small>` : ""}</span></div>
       <div class="kv"><span>${t("insp.value")}</span><span>${fmtMoney(v.baseValue)}</span></div>
-      <button class="family-btn" data-act="family" data-id="${a.id}">🌳 ${t("insp.familyBtn")}</button>
-      <div class="row rename"><input value="${esc(a.name)}" maxlength="24"><button data-act="rename" data-id="${a.id}">${t("insp.rename")}</button></div>
-      ${homes.length ? `<div class="row move"><select>${moveOpts}</select><button data-act="move" data-id="${a.id}">${t("insp.move")}</button></div>` : ""}
-      <div class="row">
-        <button data-act="sellAnimal" data-id="${a.id}">${t("insp.sell", { price: fmtNum(sim.animalSellPrice(a)) })}</button>
-        ${hasPlant ? `<button class="danger" data-act="process" data-id="${a.id}">${t("insp.process", { qty: adult ? sp.meatYield : Math.max(1, Math.floor(sp.meatYield / 2)) })}</button>` : ""}
-      </div>`;
+      <div class="row rename"><input value="${esc(a.name)}" maxlength="24" aria-label="${t("insp.rename")}"><button data-act="rename" data-id="${a.id}">${t("insp.rename")}</button></div>`;
   }
 
   // ───────────────────────────── panels ─────────────────────────────
@@ -1048,11 +1106,24 @@ export class UI {
       .join("");
     let body = "";
     if (this.shopTab === "coop") {
-      body = `<p class="muted small">${t("shop.coopInfo")}</p><div class="tgrid">` +
-        sim.cat.balance.coop.stock.map((id) => {
-          const price = sim.coopPrice(id);
-          return this.animalCardHTML(id, price, `<button class="primary price ${sim.state.money < price ? "poor" : ""}" data-act="buyCoop" data-id="${id}">${uiIcon("coin", 1)} ${fmtNum(price)}</button>`);
-        }).join("") + `</div>`;
+      const card = (id: string) => {
+        const price = sim.coopPrice(id);
+        return this.animalCardHTML(id, price, `<button class="primary price ${sim.state.money < price ? "poor" : ""}" data-act="buyCoop" data-id="${id}">${uiIcon("coin", 1)} ${fmtNum(price)}</button>`);
+      };
+      const hab = this.coopHabitat;
+      const catalog = sim.coopCatalog().filter((id) => !hab || sim.cat.speciesOf(id).habitat === hab);
+      const habs = ["", "coop", "pen", "exotic", "lab"] as const;
+      const chips = habs
+        .map((h) => {
+          const n = sim.coopCatalog().filter((id) => !h || sim.cat.speciesOf(id).habitat === h).length;
+          return n || !h ? `<button class="chipbtn ${hab === h ? "on" : ""}" data-act="coopHab" data-id="${h}">${h ? t(`habitat.${h}`) : t("shop.all")} <small>${n}</small></button>` : "";
+        })
+        .join("");
+      body = `<p class="muted small">${t("shop.coopInfo")}</p>
+        <div class="tgrid">${sim.cat.balance.coop.stock.map(card).join("")}</div>
+        <h4 class="shop-sec">${t("shop.catalog")} <small class="muted">${t("shop.catalogInfo")}</small></h4>
+        <div class="chiprow">${chips}</div>
+        ${catalog.length ? `<div class="tgrid">${catalog.map(card).join("")}</div>` : `<p class="muted">${t("shop.catalogEmpty")}</p>`}`;
     } else if (this.shopTab === "merchant") {
       const odds = sim.merchantTierOdds();
       const oddsTxt = RARITY_TIERS.filter((tr) => odds[tr] > 0).map((tr) => `<span class="tier-${tr}-text">${TIER_STYLES[tr].symbol} ${fmtPct(odds[tr])}</span>`).join(" · ");
@@ -1284,8 +1355,7 @@ export class UI {
       const p = prog.byTier[tr];
       return `<span class="tierprog tier-${tr}-text">${TIER_STYLES[tr].symbol} ${t(`tier.${tr}`)} ${p.found}/${p.total} ${bar(p.found / p.total, `t-${tr}`)}</span>`;
     }).join("");
-    const cards = list
-      .map((v) => {
+    const card = (v: (typeof list)[number]) => {
         const e = enc[v.id];
         const found = !!e?.discovered;
         const hidden = !found && v.secret;
@@ -1297,8 +1367,34 @@ export class UI {
           ${rarityBadge(v)}
           ${found ? `<small class="muted">×${owned}${e.mutationDiscovered ? " · 🧬" : ""}</small>` : ""}
         </button>`;
-      })
-      .join("");
+    };
+    let grid: string;
+    if (f.sort === "species") {
+      // album pages: one shelf per species, its varieties from common to rare
+      const groups = new Map<string, typeof list>();
+      for (const v of list.sort(byRarityAsc((v) => v))) {
+        if (!groups.has(v.speciesId)) groups.set(v.speciesId, []);
+        groups.get(v.speciesId)!.push(v);
+      }
+      const order = [...sim.cat.species.keys()];
+      const ids = [...groups.keys()].sort((a, b) => {
+        const fa = groups.get(a)!.some((v) => enc[v.id]?.discovered) ? 0 : 1;
+        const fb = groups.get(b)!.some((v) => enc[v.id]?.discovered) ? 0 : 1;
+        return fa - fb || order.indexOf(a) - order.indexOf(b);
+      });
+      grid = ids
+        .map((sid) => {
+          const vs = groups.get(sid)!;
+          const all = [...sim.cat.varieties.values()].filter((v) => v.speciesId === sid);
+          const got = all.filter((v) => enc[v.id]?.discovered).length;
+          const sp = sim.cat.sp(sid);
+          const first = all.find((v) => enc[v.id]?.discovered) ?? all[0];
+          return `<section class="eshelf${got === all.length ? " done" : ""}">
+            <header>${spriteHTML(first.id, 2, { silhouette: !got })}<b>${got ? esc(sp.commonName) : "???"}</b><span class="eshelf-n">${got}/${all.length}</span>${bar(got / all.length)}${got === all.length ? `<span class="eshelf-ok">✓ ${t("enc.complete")}</span>` : ""}</header>
+            <div class="egrid">${vs.map(card).join("")}</div></section>`;
+        })
+        .join("");
+    } else grid = `<div class="egrid">${list.map(card).join("")}</div>`;
     const speciesOpts = [...sim.cat.species.values()].map((s) => `<option value="${s.id}" ${f.species === s.id ? "selected" : ""}>${esc(s.commonName)}</option>`).join("");
     const tierOpts = RARITY_TIERS.map((tr) => `<option value="${tr}" ${f.tier === tr ? "selected" : ""}>${TIER_STYLES[tr].symbol} ${t(`tier.${tr}`)}</option>`).join("");
     const sortBtn = (id: string, label: string) => `<button class="${f.sort === id ? "on" : ""}" data-act="encSort" data-id="${id}">${label}</button>`;
@@ -1307,11 +1403,11 @@ export class UI {
       <select data-change="encTier"><option value="">${t("enc.allTiers")}</option>${tierOpts}</select>
       <label><input type="checkbox" data-change="encFound" ${f.found ? "checked" : ""}> ${t("enc.onlyFound")}</label>
       <input data-input="encq" placeholder="${t("enc.search")}" value="${esc(f.q)}">
-      ${sortBtn("rankDesc", t("enc.sortRankDesc"))}${sortBtn("rankAsc", t("enc.sortRankAsc"))}${sortBtn("name", t("enc.sortName"))}
+      ${sortBtn("species", t("enc.sortSpecies"))}${sortBtn("rankDesc", t("enc.sortRankDesc"))}${sortBtn("rankAsc", t("enc.sortRankAsc"))}${sortBtn("name", t("enc.sortName"))}
     </div>`;
     const summary = `<div class="encsum"><b>${t("enc.progress", { found: prog.found, total: prog.total })}</b> ${bar(prog.found / prog.total)} ${tierBars}
       <span>${t("enc.rarest")} : ${rarest ? `${esc(rarest.displayName)} ${rarityBadge(rarest, true)}` : t("enc.none")}</span></div>`;
-    return this.frame(t("enc.title"), `${summary}${filters}<div class="encwrap"><div class="egrid">${cards}</div>${this.encDetailHTML()}</div>`);
+    return this.frame(t("enc.title"), `${summary}${filters}<div class="encwrap"><div class="ealbum">${grid}</div>${this.encDetailHTML()}</div>`);
   }
 
   private encDetailHTML(): string {

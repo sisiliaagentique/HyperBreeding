@@ -11,7 +11,7 @@
   "lineage": { "bonusPerGen": 0.05, "maxBonus": 0.25, "pureFrom": 5, "keepGenerations": 3 },
   "market": { "driftSd": 0.035, "driftMin": 0.8, "driftMax": 1.25, "driftReversion": 0.08, "saturationHalfLifeSeconds": 90, "minFactor": 0.45, "maxFactor": 1.4, "historyLength": 24 },
   "merchant": { "offers": 3, "markup": 1.35, "refreshDays": 1, "tierWeights": { "yellow": 70, "red": 26, "blue": 3.5, "purple": 0 }, "sellRatio": 0.6, "ownedSpeciesBias": 0.5 },
-  "coop": { "stock": ["leghorn", "pekin", "holstein", "alpine", "large_white", "merinos"], "markup": 1.2 },
+  "coop": { "stock": ["leghorn", "pekin", "holstein", "alpine", "large_white", "merinos"], "markup": 1.2, "catalogMarkup": 1.6 },
   "auction": { "everyDays": 2, "durationSeconds": 150, "tierWeights": { "yellow": 0, "red": 60, "blue": 34, "purple": 6 }, "startRatio": 0.55, "minIncrementRatio": 0.05, "npcMaxMin": 0.85, "npcMaxMax": 1.35 },
   "shipping": { "fee": 0.08 },
   "orders": { "open": 3, "firstDay": 1, "durationDays": 3, "rawBonus": 1.3, "processedBonus": 1.6, "baseValue": 120, "valuePerDay": 40, "maxValue": 2500, "discoverChance": 0.3, "discoverFromDay": 3, "repPerLevel": 5, "repBonus": 0.03, "repMaxLevel": 10 },

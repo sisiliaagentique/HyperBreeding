@@ -54,6 +54,20 @@
     {"id": "spore_bloom", "name": "Fleur de spores", "nameEn": "Spore bloom", "refPrice": 130, "marketDepth": 18, "category": "raw"},
     {"id": "vicuna_cloth", "name": "Étoffe de vigogne", "nameEn": "Vicuña cloth", "refPrice": 420, "marketDepth": 12, "category": "processed"},
     {"id": "camel_cheese", "name": "Fromage de chamelle", "nameEn": "Camel cheese", "refPrice": 95, "marketDepth": 35, "category": "processed"},
-    {"id": "moose_cheese", "name": "Fromage d'élan", "nameEn": "Moose cheese", "refPrice": 160, "marketDepth": 20, "category": "processed"}
+    {"id": "moose_cheese", "name": "Fromage d'élan", "nameEn": "Moose cheese", "refPrice": 160, "marketDepth": 20, "category": "processed"},
+    {"id": "partridge_egg", "name": "Œuf de perdrix", "nameEn": "Partridge egg", "refPrice": 5, "marketDepth": 140, "category": "raw"},
+    {"id": "chinchilla_hair", "name": "Poil de chinchilla", "nameEn": "Chinchilla hair", "refPrice": 55, "marketDepth": 30, "category": "raw"},
+    {"id": "mealworm", "name": "Vers de farine séchés", "nameEn": "Dried mealworms", "refPrice": 7, "marketDepth": 130, "category": "raw"},
+    {"id": "chrysalis", "name": "Chrysalide", "nameEn": "Chrysalis", "refPrice": 28, "marketDepth": 50, "category": "raw"},
+    {"id": "camel_fiber", "name": "Duvet de chameau", "nameEn": "Camel down", "refPrice": 70, "marketDepth": 30, "category": "raw"},
+    {"id": "eland_milk", "name": "Lait d'éland", "nameEn": "Eland milk", "refPrice": 40, "marketDepth": 35, "category": "raw"},
+    {"id": "guanaco_fiber", "name": "Fibre de guanaco", "nameEn": "Guanaco fibre", "refPrice": 85, "marketDepth": 25, "category": "raw"},
+    {"id": "cassowary_egg", "name": "Œuf de casoar", "nameEn": "Cassowary egg", "refPrice": 85, "marketDepth": 20, "category": "raw"},
+    {"id": "iguana_egg", "name": "Œuf d'iguane", "nameEn": "Iguana egg", "refPrice": 30, "marketDepth": 40, "category": "raw"},
+    {"id": "prism_nectar", "name": "Nectar prismatique", "nameEn": "Prism nectar", "refPrice": 140, "marketDepth": 18, "category": "raw"},
+    {"id": "crystal_slime", "name": "Bave cristalline", "nameEn": "Crystal slime", "refPrice": 150, "marketDepth": 16, "category": "raw"},
+    {"id": "ember_fluff", "name": "Duvet de braise", "nameEn": "Ember fluff", "refPrice": 160, "marketDepth": 15, "category": "raw"},
+    {"id": "moon_antler", "name": "Bois de lune", "nameEn": "Moon antler", "refPrice": 175, "marketDepth": 14, "category": "raw"},
+    {"id": "storm_feather", "name": "Plume d'orage", "nameEn": "Storm feather", "refPrice": 135, "marketDepth": 18, "category": "raw"}
   ]
 }

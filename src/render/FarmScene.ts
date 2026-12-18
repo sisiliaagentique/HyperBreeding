@@ -56,6 +56,8 @@ export class FarmScene extends Phaser.Scene {
   sim!: Sim;
   private bviews = new Map<string, BuildingView>();
   private aviews = new Map<string, AnimalView>();
+  /** pointer pressed on an animal: becomes a drag once the pointer moves */
+  private animalPress: { id: string; hits: string[]; x: number; y: number; dragging: boolean } | null = null;
   private loves = new Map<string, LoveView>();
   /** where each parent stands while breeding: animalId → spot */
   private loveSpot = new Map<string, { x: number; y: number; left: boolean }>();
@@ -339,6 +341,15 @@ export class FarmScene extends Phaser.Scene {
           const row = Math.floor(Number(v.sprite.frame.name) / 2);
           v.sprite.setFrame(row * 2 + (Math.floor(v.frameT / 420) % 2));
         } else this.stepAnimal(v, enc, delta, true);
+      } else if (this.animalPress?.dragging && this.animalPress.id === a.id) {
+        // carried by the pointer: position is set in pointermove
+      } else if (store.selection?.kind === "animal" && store.selection.id === a.id) {
+        // the selected animal stands still (easy to see, easy to click again), still breathing
+        v.frameT += delta;
+        const row = Math.floor(Number(v.sprite.frame.name) / 2);
+        v.sprite.setFrame(row * 2 + (Math.floor(v.frameT / 420) % 2));
+        v.tx = v.sprite.x;
+        v.ty = v.sprite.y;
       } else if (animated < maxAnim && !store.settings.reducedMotion) {
         animated++;
         this.stepAnimal(v, enc, delta);
@@ -349,7 +360,7 @@ export class FarmScene extends Phaser.Scene {
         const k = v.hop / 360; // 1 → 0
         v.sprite.setOrigin(0.5, 1 + Math.sin(k * Math.PI) * 0.28);
       }
-      v.sprite.setDepth(20 + v.sprite.y * 0.01);
+      v.sprite.setDepth(this.animalPress?.dragging && this.animalPress.id === a.id ? 400 : 20 + v.sprite.y * 0.01);
       if (v.marker) v.marker.setPosition(v.sprite.x, v.sprite.y - (adult ? 17 : 12)).setDepth(v.sprite.depth + 0.001);
     }
     this.stats.visibleAnimals = animated;
@@ -368,7 +379,8 @@ export class FarmScene extends Phaser.Scene {
     const sprite = this.add.sprite(p.x, p.y, "animals", row * 2).setOrigin(0.5, 1);
     const v = this.sim.cat.variety(varietyId);
     let marker: Phaser.GameObjects.Text | undefined;
-    if (v.tier !== "yellow") {
+    // only the really rare animals wear a marker: red ones are common enough to be noise on the map
+    if (v.tier === "blue" || v.tier === "purple") {
       const st = TIER_STYLES[v.tier];
       marker = this.add
         .text(p.x, p.y - 17, st.symbol, { fontFamily: "monospace", fontSize: "8px", color: st.color, stroke: "#16130f", strokeThickness: 2 })
@@ -618,6 +630,37 @@ export class FarmScene extends Phaser.Scene {
     }
   }
 
+  /** animals whose sprite covers a world point, topmost first */
+  private animalsAt(wx: number, wy: number): string[] {
+    const hits: { id: string; depth: number }[] = [];
+    for (const [id, v] of this.aviews) {
+      const sp = v.sprite;
+      if (!sp.visible) continue;
+      const half = 8 * sp.scaleX + 2;
+      const h = 16 * sp.scaleY + 2;
+      if (wx >= sp.x - half && wx <= sp.x + half && wy <= sp.y + 2 && wy >= sp.y - h) hits.push({ id, depth: sp.depth });
+    }
+    return hits.sort((a, b) => b.depth - a.depth).map((h) => h.id);
+  }
+
+  /** enclosures an animal could go to: room left (green) or full (red) */
+  private drawDestinations(g: Phaser.GameObjects.Graphics, animalId: string, hoverTile: { x: number; y: number } | null) {
+    const sim = this.sim;
+    const a = sim.state.animals[animalId];
+    if (!a) return;
+    const habitat = sim.cat.speciesOf(a.varietyId).habitat;
+    const over = hoverTile ? sim.buildingAt(hoverTile.x, hoverTile.y) : null;
+    for (const b of Object.values(sim.state.buildings)) {
+      const d = sim.def(b);
+      if (d.kind !== "enclosure" || d.habitat !== habitat || b.id === a.enclosureId) continue;
+      const room = sim.usedSlots(b.id) < sim.capacityOf(b);
+      const hot = over?.id === b.id;
+      const pulse = 0.5 + 0.5 * Math.sin(this.animT / 220);
+      g.fillStyle(room ? 0x7dff5a : 0xff5a5a, (hot ? 0.32 : 0.12 + 0.08 * pulse)).fillRect(b.x * T, b.y * T, d.w * T, d.h * T);
+      g.lineStyle(hot ? 2 : 1, room ? 0x7dff5a : 0xff5a5a, 1).strokeRect(b.x * T - 1, b.y * T - 1, d.w * T + 2, d.h * T + 2);
+    }
+  }
+
   private drawSelection() {
     const g = this.selGfx;
     g.clear();
@@ -634,9 +677,21 @@ export class FarmScene extends Phaser.Scene {
       if (v && v.sprite.visible) {
         const a = sim.state.animals[sel.id];
         const col = a ? Phaser.Display.Color.HexStringToColor(TIER_STYLES[sim.cat.variety(a.varietyId).tier].color).color : 0xffffff;
-        g.lineStyle(1, col, 1).strokeEllipse(v.sprite.x, v.sprite.y, 16, 5);
+        const w = 16 * v.sprite.scaleX;
+        g.lineStyle(1, col, 1).strokeEllipse(v.sprite.x, v.sprite.y, w + 2, 6);
+        // bouncing pointer above the selected animal
+        const by = v.sprite.y - 16 * v.sprite.scaleY - 5 + Math.round(Math.sin(this.animT / 180) * 1.5);
+        g.fillStyle(col, 1).fillTriangle(v.sprite.x - 3, by - 3, v.sprite.x + 3, by - 3, v.sprite.x, by + 1);
+        g.lineStyle(1, 0x16130f, 1).strokeTriangle(v.sprite.x - 3, by - 3, v.sprite.x + 3, by - 3, v.sprite.x, by + 1);
       }
     }
+    // hover: soft ring under the animal the cursor is on
+    if (store.tool === "select" && store.hoverAnimal && store.hoverAnimal !== sel?.id && !this.animalPress?.dragging) {
+      const v = this.aviews.get(store.hoverAnimal);
+      if (v?.sprite.visible) g.lineStyle(1, 0xffffff, 0.8).strokeEllipse(v.sprite.x, v.sprite.y, 16 * v.sprite.scaleX + 2, 6);
+    }
+    const moving = this.animalPress?.dragging ? this.animalPress.id : store.moveAnimal;
+    if (moving) this.drawDestinations(g, moving, store.hover);
     // hover highlight in demolish / parcel mode
     if (store.hover && store.tool === "demolish") {
       const b = sim.buildingAt(store.hover.x, store.hover.y);
@@ -697,6 +752,13 @@ export class FarmScene extends Phaser.Scene {
         this.drag = null;
         return;
       }
+      if (p.button === 0 && store.tool === "select" && !store.moveAnimal) {
+        const w = this.tileAt(p);
+        const hits = this.animalsAt(w.wx, w.wy);
+        // the selected animal wins a drag when it is in the pile under the pointer
+        const selId = store.selection?.kind === "animal" ? store.selection.id : null;
+        if (hits.length) this.animalPress = { id: selId && hits.includes(selId) ? selId : hits[0], hits, x: p.x, y: p.y, dragging: false };
+      }
       if (p.button === 0 && store.tool === "build" && store.buildType) {
         const tile = this.tileAt(p);
         this.tryBuild(tile.x, tile.y, store.dir);
@@ -711,6 +773,26 @@ export class FarmScene extends Phaser.Scene {
     this.input.on("pointermove", (p: Phaser.Input.Pointer) => {
       const tile = this.tileAt(p);
       store.hover = { x: tile.x, y: tile.y };
+      const press = this.animalPress;
+      if (press && p.isDown) {
+        if (!press.dragging && Math.hypot(p.x - press.x, p.y - press.y) > 6 && !this.loveSpot.has(press.id) && !this.sim.state.breedings.some((b) => b.parentA === press.id || b.parentB === press.id)) {
+          press.dragging = true;
+          this.drag = null; // no camera pan while carrying an animal
+          store.select({ kind: "animal", id: press.id });
+          uiApi.sfx("click");
+        }
+        if (press.dragging) {
+          this.aviews.get(press.id)?.sprite.setPosition(tile.wx, tile.wy + 6);
+          this.game.canvas.style.cursor = "grabbing";
+          return;
+        }
+      }
+      if (store.tool === "select") {
+        const hit = this.animalsAt(tile.wx, tile.wy)[0] ?? null;
+        store.hoverAnimal = hit;
+        const overBuilding = !!this.sim.buildingAt(tile.x, tile.y);
+        this.game.canvas.style.cursor = store.moveAnimal ? (overBuilding ? "pointer" : "not-allowed") : hit ? "grab" : overBuilding ? "pointer" : "";
+      } else store.hoverAnimal = null;
       if (this.convDrag && p.isDown && store.buildType === "conveyor") {
         const { lastX, lastY } = this.convDrag;
         if (tile.x !== lastX || tile.y !== lastY) {
@@ -749,11 +831,19 @@ export class FarmScene extends Phaser.Scene {
         this.drag = null;
         return;
       }
+      const press = this.animalPress;
+      this.animalPress = null;
+      if (press?.dragging) {
+        this.drag = null;
+        const tile = this.tileAt(p);
+        this.dropAnimal(press.id, tile.x, tile.y, tile.wx, tile.wy + 6);
+        return;
+      }
       const d = this.drag;
       this.drag = null;
       if (!d || d.moved || d.button !== 0) return;
       const tile = this.tileAt(p);
-      this.click(tile.x, tile.y, tile.wx, tile.wy);
+      this.click(tile.x, tile.y, tile.wx, tile.wy, press?.hits);
     });
 
     this.input.on("wheel", (p: Phaser.Input.Pointer, _o: unknown, _dx: number, dy: number) => {
@@ -794,8 +884,52 @@ export class FarmScene extends Phaser.Scene {
     else if (!silent || r.error === "err.noMoney") uiApi.error(r.error, r.params);
   }
 
-  private click(x: number, y: number, wx: number, wy: number) {
+  /** drop a carried animal: into the enclosure under the pointer, or back where it was */
+  private dropAnimal(id: string, x: number, y: number, wx: number, wy: number) {
     const sim = this.sim;
+    const v = this.aviews.get(id);
+    const a = sim.state.animals[id];
+    this.game.canvas.style.cursor = "";
+    if (!v || !a) return;
+    const b = sim.buildingAt(x, y);
+    const back = () => {
+      const enc = a.enclosureId ? sim.state.buildings[a.enclosureId] : null;
+      if (enc) {
+        const r = this.area(enc);
+        v.sprite.setPosition(Phaser.Math.Clamp(v.tx, r.x0, r.x1), Phaser.Math.Clamp(v.ty, r.y0, r.y1));
+      }
+    };
+    if (!b || b.id === a.enclosureId) return back();
+    const r = sim.moveAnimal(id, b.id);
+    if (!r.ok) {
+      uiApi.error(r.error, r.params);
+      return back();
+    }
+    // land where it was dropped (inside the new pen)
+    const area = this.area(b);
+    const px = Phaser.Math.Clamp(wx, area.x0, area.x1);
+    const py = Phaser.Math.Clamp(wy, area.y0, area.y1);
+    v.sprite.setPosition(px, py);
+    v.tx = px;
+    v.ty = py;
+    v.enclosureId = b.id;
+    v.hop = 360;
+    uiApi.sfx("land");
+    const sp = this.toScreen(px, py - 18);
+    uiApi.floatText(sp.x, sp.y, `→ ${sim.def(b).name}`, "info");
+  }
+
+  private click(x: number, y: number, wx: number, wy: number, pressHits?: string[]) {
+    const sim = this.sim;
+    if (store.moveAnimal) {
+      const id = store.moveAnimal;
+      const b = sim.buildingAt(x, y);
+      store.setMoveAnimal(null);
+      if (!b || sim.def(b).kind !== "enclosure") return;
+      const v = this.aviews.get(id);
+      this.dropAnimal(id, x, y, v ? (b.x + sim.def(b).w / 2) * T : wx, v ? (b.y + sim.def(b).h / 2) * T + 4 : wy);
+      return;
+    }
     if (store.tool === "demolish") {
       const b = sim.buildingAt(x, y);
       if (!b) return;
@@ -837,19 +971,13 @@ export class FarmScene extends Phaser.Scene {
       return;
     }
     if (store.tool !== "select") return;
-    // animals first (they are drawn above buildings)
-    let best: string | null = null;
-    let bestD = 9;
-    for (const [id, v] of this.aviews) {
-      if (!v.sprite.visible) continue;
-      const dx = wx - v.sprite.x;
-      const dy = wy - (v.sprite.y - 6);
-      const d = Math.hypot(dx, dy);
-      if (d < bestD) {
-        bestD = d;
-        best = id;
-      }
-    }
+    // animals first (they are drawn above buildings). Hits were taken when the button went down,
+    // so an animal that walked a step meanwhile is still the one clicked. Clicking again on a pile
+    // of animals cycles through them.
+    const hits = pressHits?.length ? pressHits : this.animalsAt(wx, wy);
+    let best: string | null = hits[0] ?? null;
+    const cur = store.selection?.kind === "animal" ? hits.indexOf(store.selection.id) : -1;
+    if (cur >= 0 && hits.length > 1) best = hits[(cur + 1) % hits.length];
     if (best) {
       store.select({ kind: "animal", id: best });
       uiApi.sfx("click");

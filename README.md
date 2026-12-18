@@ -32,7 +32,7 @@ npm run dev        # http://localhost:5178
 - **20-rank rarity system** — Jaune ● / Rouge ▲ / Bleu ◆ / Violet ✦ × 1–5 stars.
   One star of a higher tier always outranks five stars of the tier below.
   Colour is never the only signal (symbol + stars + “Rang n/20”).
-- **196 varieties of 48 species** — real breeds with factual descriptions
+- **270 varieties of 68 species** — real breeds with factual descriptions
   (Marans, Ayam Cemani, Highland, Mangalica, Nez noir du Valais, canard de
   Rouen, chèvre col noir du Valais, alpaga Suri, bison des bois, dinde noire
   de Sologne, oie de Sébastopol, baudet du Poitou, Comtois, Frison,
@@ -40,9 +40,17 @@ npm run dev        # http://localhost:5178
   clearly labelled fictional ones (Poule Néon, Vache Aurore, Néolapin, larves
   Lumen, Voltortue, Méduson, Salamandre braise…), eight of them secret.
 - **Species by habitat** — coop: hen, duck, turkey, goose, quail, guineafowl,
-  rabbit; livestock pen: cow, pig, sheep, goat, bison, donkey, horse, water
-  buffalo, yak; exotic pen: ostrich, capybara, alpaca, emu, peafowl, reindeer;
-  bio-lab: Néolapin, Lumen, Voltortue, Méduson, Salamandre braise.
+  rabbit, pigeon, pheasant, guinea pig, swan, partridge, dove, chinchilla and
+  small livestock (snail, silkworm, bee, cricket, mealworm, morpho butterfly);
+  livestock pen: cow, pig, sheep, goat, bison, donkey, horse, water buffalo,
+  yak, llama, dromedary, Bactrian camel, zebu, gayal, red and fallow deer, boar,
+  peccary, mouflon, musk ox; exotic pen: ostrich, capybara, alpaca, emu,
+  peafowl, reindeer, moose, rhea, vicuña, guanaco, crocodile, eland,
+  cassowary, iguana, paca; bio-lab: 13 fictional species. Every unlocked
+  species can be bought from the co-op catalogue.
+- **Hands-on animals** — click an animal on the map (or cycle through a pile),
+  drag it onto another enclosure, or press "Déplacer" to see every enclosure
+  it fits highlighted on the map.
 - **Breeding with visible odds** — pick a couple, see every baby it can give
   with its odds, watch the parents meet under a heart, and the baby appear
   between them and grow up (growth bar); pity counter, cooldowns, research

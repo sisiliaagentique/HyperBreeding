@@ -14,38 +14,38 @@ One in-game day = 120 s. Seeds: 1000, 8919, 16838, 24757, 32676, 40595, 48514, 5
 
 | day | idle | casual | breeder | industrial |
 |---:|---:|---:|---:|---:|
-| 1 | 659 | 628 | 598 | 577 |
-| 5 | 1,008 | 1,138 | 929 | 1,003 |
-| 10 | 1,428 | 3,025 | 1,607 | 2,415 |
-| 20 | 2,263 | 9,735 | 3,438 | 7,311 |
-| 30 | 3,092 | 20,569 | 5,773 | 13,678 |
-| 50 | 4,783 | 87,357 | 15,209 | 27,026 |
-| 75 | 6,867 | 200,923 | 29,737 | 50,420 |
-| 100 | 8,944 | 290,393 | 44,880 | 58,516 |
-| 120 | 10,608 | 365,176 | 55,667 | 79,066 |
+| 1 | 656 | 623 | 575 | 578 |
+| 5 | 995 | 1,156 | 941 | 1,002 |
+| 10 | 1,407 | 3,021 | 1,731 | 2,373 |
+| 20 | 2,234 | 9,493 | 3,584 | 6,896 |
+| 30 | 3,082 | 26,012 | 5,625 | 13,850 |
+| 50 | 4,779 | 92,024 | 15,021 | 33,699 |
+| 75 | 6,865 | 214,647 | 29,800 | 55,057 |
+| 100 | 8,953 | 298,785 | 47,325 | 85,483 |
+| 120 | 10,616 | 324,503 | 61,267 | 99,052 |
 
 ## Earnings per day (mean)
 
 | day | idle | casual | breeder | industrial |
 |---:|---:|---:|---:|---:|
-| 1 | 100 | 170 | 171 | 119 |
-| 5 | 91 | 440 | 258 | 338 |
-| 10 | 88 | 975 | 378 | 618 |
-| 20 | 89 | 1,687 | 655 | 1,186 |
-| 30 | 91 | 2,751 | 1,024 | 2,666 |
-| 50 | 88 | 4,333 | 1,790 | 2,027 |
-| 75 | 88 | 7,128 | 2,544 | 4,699 |
-| 100 | 90 | 17,674 | 2,314 | 2,648 |
-| 120 | 87 | 24,154 | 2,446 | 5,066 |
+| 1 | 97 | 173 | 171 | 121 |
+| 5 | 89 | 459 | 268 | 333 |
+| 10 | 89 | 998 | 426 | 639 |
+| 20 | 87 | 1,946 | 600 | 1,275 |
+| 30 | 94 | 3,210 | 1,090 | 2,640 |
+| 50 | 87 | 4,289 | 1,725 | 2,493 |
+| 75 | 90 | 5,483 | 2,367 | 5,061 |
+| 100 | 88 | 15,507 | 2,667 | 3,859 |
+| 120 | 87 | 18,277 | 2,594 | 7,545 |
 
 ## End state (day 120, mean)
 
-| strategy | money | animals | buildings | parcels | discovered /196 | research | breedings | mutations | orders | aid | ms/day |
+| strategy | money | animals | buildings | parcels | discovered /270 | research | breedings | mutations | orders | aid | ms/day |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| idle | 10,443 | 3 | 1 | 1 | 1.0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 5.65 |
-| casual | 126,214 | 618 | 314 | 16 | 6.0 | 3 | 0 | 0.0 | 184.6 | 0.0 | 191.92 |
-| breeder | 2,190 | 210 | 112 | 7 | 37.5 | 7 | 1,072 | 129.3 | 6.5 | 0.0 | 95.89 |
-| industrial | 18,470 | 733 | 182 | 9 | 6.0 | 6 | 0 | 0.0 | 40.4 | 0.0 | 233.14 |
+| idle | 10,451 | 3 | 1 | 1 | 1.0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 7.20 |
+| casual | 111,141 | 648 | 298 | 15 | 6.0 | 3 | 0 | 0.0 | 168.4 | 0.0 | 192.50 |
+| breeder | 4,353 | 208 | 118 | 7 | 39.5 | 7 | 1,026 | 119.3 | 5.6 | 0.0 | 98.34 |
+| industrial | 11,658 | 763 | 213 | 9 | 6.0 | 6 | 0 | 0.0 | 54.2 | 0.0 | 242.87 |
 
 ## Unlock / milestone days (per seed)
 
@@ -70,51 +70,51 @@ One in-game day = 120 s. Seeds: 1000, 8919, 16838, 24757, 32676, 40595, 48514, 5
 
 | seed | first red | first blue | first purple | first parcel | research done (in order) | rarest owned |
 |---|---:|---:|---:|---:|---|---|
-| 1000 | — | — | — | 17.9 | husbandry, storage_2, productivity | leghorn |
-| 8919 | — | — | — | 16.8 | husbandry, storage_2, productivity | leghorn |
-| 16838 | — | — | — | 15 | husbandry, storage_2, productivity | leghorn |
-| 24757 | — | — | — | 18.6 | husbandry, storage_2, productivity | leghorn |
-| 32676 | — | — | — | 18 | husbandry, storage_2, productivity | leghorn |
-| 40595 | — | — | — | 18.6 | husbandry, storage_2, productivity | leghorn |
-| 48514 | — | — | — | 19 | husbandry, storage_2, productivity | leghorn |
-| 56433 | — | — | — | 18.8 | husbandry, storage_2, productivity | leghorn |
-| 64352 | — | — | — | 18.1 | husbandry, storage_2, productivity | leghorn |
-| 72271 | — | — | — | 18.8 | husbandry, storage_2, productivity | leghorn |
-| 80190 | — | — | — | 19.8 | husbandry, storage_2, productivity | leghorn |
-| 88109 | — | — | — | 16.5 | husbandry, storage_2, productivity | leghorn |
+| 1000 | — | — | — | 18.4 | husbandry, storage_2, productivity | leghorn |
+| 8919 | — | — | — | 17.3 | husbandry, storage_2, productivity | leghorn |
+| 16838 | — | — | — | 19.3 | husbandry, storage_2, productivity | leghorn |
+| 24757 | — | — | — | 18 | husbandry, storage_2, productivity | leghorn |
+| 32676 | — | — | — | 17 | husbandry, storage_2, productivity | leghorn |
+| 40595 | — | — | — | 18.5 | husbandry, storage_2, productivity | leghorn |
+| 48514 | — | — | — | 18 | husbandry, storage_2, productivity | leghorn |
+| 56433 | — | — | — | 19.5 | husbandry, storage_2, productivity | leghorn |
+| 64352 | — | — | — | 18.2 | husbandry, storage_2, productivity | leghorn |
+| 72271 | — | — | — | 18.6 | husbandry, storage_2, productivity | leghorn |
+| 80190 | — | — | — | 17.5 | husbandry, storage_2, productivity | leghorn |
+| 88109 | — | — | — | 19.5 | husbandry, storage_2, productivity | leghorn |
 
 **breeder**
 
 | seed | first red | first blue | first purple | first parcel | research done (in order) | rarest owned |
 |---|---:|---:|---:|---:|---|---|
-| 1000 | 39.6 | — | — | 19 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | bison_bois |
-| 8919 | 28.7 | 72.8 | — | 15.3 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | lapin_opale |
-| 16838 | 40.1 | 89.5 | — | 18 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | canard_mercure |
-| 24757 | 35.6 | 91.8 | — | 19.4 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | dindon_vitrail |
-| 32676 | 60.4 | — | — | 19.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | valais_blacknose |
-| 40595 | 36.5 | 119.5 | — | 16 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | chevre_basalte |
-| 48514 | 40.5 | 116.5 | — | 16.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | poule_neon |
-| 56433 | 25.1 | 87.1 | — | 17.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | lapin_opale |
-| 64352 | 35.1 | 76.1 | — | 16 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | poule_neon |
-| 72271 | 37.1 | — | — | 19.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | agrino |
-| 80190 | 34.5 | — | — | 17.3 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity | valais_col_noir |
-| 88109 | 27.3 | 92.9 | — | 15 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | dindon_vitrail |
+| 1000 | 45 | 108 | — | 16.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | canard_mercure |
+| 8919 | 37.3 | — | — | 15 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity | faisan_amherst |
+| 16838 | 39.6 | 117.9 | — | 17.7 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | cobaye_arcenciel |
+| 24757 | 39 | 76.4 | — | 15.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | canard_mercure |
+| 32676 | 43.5 | 95.1 | — | 16.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | tourterelle_saphir |
+| 40595 | 43.2 | 90.4 | — | 15.2 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | poule_neon |
+| 48514 | 44 | — | — | 16 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | faisan_amherst |
+| 56433 | 41.5 | — | — | 16.2 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | valais_blacknose |
+| 64352 | 31.4 | 71.4 | — | 17.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | vache_chromee |
+| 72271 | 34.8 | 105.5 | — | 17.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | porc_phosphore |
+| 80190 | 28.8 | — | — | 13.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity | valais_col_noir |
+| 88109 | 33.7 | — | — | 14.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | cerf_blanc |
 
 **industrial**
 
 | seed | first red | first blue | first purple | first parcel | research done (in order) | rarest owned |
 |---|---:|---:|---:|---:|---|---|
-| 1000 | — | — | — | 20.3 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 1000 | — | — | — | 15 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
 | 8919 | — | — | — | 15 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 16838 | — | — | — | 12.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 24757 | — | — | — | 15.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 16838 | — | — | — | 13.5 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 24757 | — | — | — | 17.3 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
 | 32676 | — | — | — | 15 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 40595 | — | — | — | 13.5 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 48514 | — | — | — | 13.5 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 56433 | — | — | — | 15.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 40595 | — | — | — | 15 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 48514 | — | — | — | 15.2 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 56433 | — | — | — | 20.3 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
 | 64352 | — | — | — | 15.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 72271 | — | — | — | 16.5 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 80190 | — | — | — | 15 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 72271 | — | — | — | 15.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 80190 | — | — | — | 24.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
 | 88109 | — | — | — | 15.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
 
 ## Mutation odds (catalog, research ×1, pity applied)
@@ -140,6 +140,9 @@ Expected breedings = mean number of breedings of that exact pair until the first
 | pigeon_paon | yellow ★★★ (rank 3) | pigeon_mondain × pigeon_mondain | 6.25 % | 12 | 10 |
 | gros_gris | yellow ★★★ (rank 3) | petit_gris × petit_gris | 6.25 % | 12 | 10 |
 | grillon_champetre | yellow ★★★ (rank 3) | grillon_domestique × grillon_domestique | 6.25 % | 12 | 10 |
+| perdrix_grise | yellow ★★★ (rank 3) | perdrix_rouge × perdrix_rouge | 6.25 % | 12 | 10 |
+| tourterelle_blanche | yellow ★★★ (rank 3) | tourterelle_rieuse × tourterelle_rieuse | 6.25 % | 12 | 10 |
+| ver_farine_geant | yellow ★★★ (rank 3) | ver_farine × ver_farine | 6.25 % | 12 | 10 |
 | highland | yellow ★★★★ (rank 4) | charolaise × charolaise | 5.00 % | 14 | 12 |
 | kunekune | yellow ★★★★ (rank 4) | duroc × duroc | 5.00 % | 14 | 12 |
 | rouen | yellow ★★★★ (rank 4) | coureur_indien × coureur_indien | 5.00 % | 14 | 12 |
@@ -156,6 +159,10 @@ Expected breedings = mean number of breedings of that exact pair until the first
 | lama_tapada | yellow ★★★★ (rank 4) | lama_ccara × lama_ccara | 5.00 % | 14 | 12 |
 | zebu_gir | yellow ★★★★ (rank 4) | zebu_brahman × zebu_brahman | 5.00 % | 14 | 12 |
 | porc_corse | yellow ★★★★ (rank 4) | sanglier × sanglier | 5.00 % | 14 | 12 |
+| cygne_chanteur | yellow ★★★★ (rank 4) | cygne_tubercule × cygne_tubercule | 5.00 % | 14 | 12 |
+| chinchilla_beige | yellow ★★★★ (rank 4) | chinchilla_gris × chinchilla_gris | 5.00 % | 14 | 12 |
+| daim_menil | yellow ★★★★ (rank 4) | daim_commun × daim_commun | 5.00 % | 14 | 12 |
+| pecari_levres | yellow ★★★★ (rank 4) | pecari_collier × pecari_collier | 5.00 % | 14 | 12 |
 | silkie | yellow ★★★★★ (rank 5) | marans × marans | 5.00 % | 14 | 12 |
 | royal_palm | yellow ★★★★★ (rank 5) | dinde_sologne × dinde_sologne | 5.00 % | 14 | 12 |
 | percheron | yellow ★★★★★ (rank 5) | comtois × comtois | 6.25 % | 12 | 10 |
@@ -163,6 +170,8 @@ Expected breedings = mean number of breedings of that exact pair until the first
 | pigeon_boulant | yellow ★★★★★ (rank 5) | pigeon_paon × pigeon_paon | 5.00 % | 14 | 12 |
 | grillon_tropical | yellow ★★★★★ (rank 5) | grillon_champetre × grillon_champetre | 5.00 % | 14 | 12 |
 | zebu_nelore | yellow ★★★★★ (rank 5) | zebu_gir × zebu_gir | 5.00 % | 14 | 12 |
+| monarque | yellow ★★★★★ (rank 5) | morpho_bleu × morpho_bleu | 5.00 % | 14 | 12 |
+| gayal_pie | yellow ★★★★★ (rank 5) | gayal × gayal | 5.00 % | 14 | 12 |
 | mangalica | red ★ (rank 6) | kunekune × kunekune | 3.90 % | 17 | 14 |
 | angora | red ★ (rank 6) | anglo_nubienne × anglo_nubienne | 3.90 % | 17 | 14 |
 | pintade_blanche | red ★ (rank 6) | pintade_lavande × pintade_lavande | 3.90 % | 17 | 14 |
@@ -176,6 +185,8 @@ Expected breedings = mean number of breedings of that exact pair until the first
 | wapiti | red ★ (rank 6) | cerf_elaphe × cerf_elaphe | 3.90 % | 17 | 14 |
 | sanglier_pie | red ★ (rank 6) | porc_corse × porc_corse | 3.90 % | 17 | 14 |
 | mouflon_armenie | red ★ (rank 6) | mouflon_corse × mouflon_corse | 3.90 % | 17 | 14 |
+| perdrix_choukar | red ★ (rank 6) | perdrix_grise × perdrix_grise | 3.90 % | 17 | 14 |
+| tourterelle_diamant | red ★ (rank 6) | tourterelle_blanche × tourterelle_blanche | 3.90 % | 17 | 14 |
 | white_park | red ★★ (rank 7) | highland × highland | 2.93 % | 21 | 18 |
 | ouessant | red ★★ (rank 7) | jacob × jacob | 3.90 % | 17 | 14 |
 | cayuga | red ★★ (rank 7) | rouen × rouen | 3.90 % | 17 | 14 |
@@ -186,6 +197,12 @@ Expected breedings = mean number of breedings of that exact pair until the first
 | bombyx_zebre | red ★★ (rank 7) | bombyx_jaune × bombyx_jaune | 3.90 % | 17 | 14 |
 | lama_appaloosa | red ★★ (rank 7) | lama_tapada × lama_tapada | 3.90 % | 17 | 14 |
 | zebu_sahiwal | red ★★ (rank 7) | zebu_nelore × zebu_nelore | 3.90 % | 17 | 14 |
+| cygne_noir | red ★★ (rank 7) | cygne_chanteur × cygne_chanteur | 3.90 % | 17 | 14 |
+| chinchilla_velours | red ★★ (rank 7) | chinchilla_beige × chinchilla_beige | 3.90 % | 17 | 14 |
+| daim_noir | red ★★ (rank 7) | daim_menil × daim_menil | 3.90 % | 17 | 14 |
+| bactriane_blanc | red ★★ (rank 7) | bactriane × bactriane | 3.90 % | 17 | 14 |
+| iguane_rouge | red ★★ (rank 7) | iguane_vert × iguane_vert | 3.90 % | 17 | 14 |
+| paca_montagne | red ★★ (rank 7) | paca_plaine × paca_plaine | 3.90 % | 17 | 14 |
 | ayam_cemani | red ★★★ (rank 8) | marans × silkie | 2.93 % | 21 | 18 |
 | ayam_cemani | red ★★★ (rank 8) | silkie × silkie | 1.95 % | 28 | 24 |
 | autruche_masai | red ★★★ (rank 8) | autruche_noire × autruche_noire | 3.90 % | 17 | 14 |
@@ -198,6 +215,10 @@ Expected breedings = mean number of breedings of that exact pair until the first
 | agrino | red ★★★ (rank 8) | mouflon_armenie × mouflon_armenie | 3.90 % | 17 | 14 |
 | boeuf_musque_wardi | red ★★★ (rank 8) | boeuf_musque × boeuf_musque | 3.90 % | 17 | 14 |
 | nandou_blanc | red ★★★ (rank 8) | nandou_amerique × nandou_amerique | 3.90 % | 17 | 14 |
+| ornithoptere | red ★★★ (rank 8) | monarque × monarque | 2.34 % | 25 | 21 |
+| gaur | red ★★★ (rank 8) | gayal_pie × gayal_pie | 2.34 % | 25 | 21 |
+| pecari_chaco | red ★★★ (rank 8) | pecari_levres × pecari_levres | 2.34 % | 25 | 21 |
+| guanaco_andin | red ★★★ (rank 8) | guanaco_commun × guanaco_commun | 3.90 % | 17 | 14 |
 | valais_blacknose | red ★★★★ (rank 9) | ouessant × ouessant | 2.34 % | 25 | 21 |
 | bison_bois | red ★★★★ (rank 9) | bison_plaines × bison_plaines | 3.90 % | 17 | 14 |
 | emeu_blanc | red ★★★★ (rank 9) | emeu × emeu | 3.90 % | 17 | 14 |
@@ -206,12 +227,20 @@ Expected breedings = mean number of breedings of that exact pair until the first
 | cerf_blanc | red ★★★★ (rank 9) | wapiti × wapiti | 3.90 % | 17 | 14 |
 | elan_blanc | red ★★★★ (rank 9) | elan_europe × elan_europe | 3.90 % | 17 | 14 |
 | crocodile_marin | red ★★★★ (rank 9) | crocodile_nil × crocodile_nil | 3.90 % | 17 | 14 |
+| cygne_cou_noir | red ★★★★ (rank 9) | cygne_noir × cygne_noir | 3.90 % | 17 | 14 |
+| daim_blanc | red ★★★★ (rank 9) | daim_noir × daim_noir | 3.90 % | 17 | 14 |
+| bactriane_sauvage | red ★★★★ (rank 9) | bactriane_blanc × bactriane_blanc | 3.90 % | 17 | 14 |
+| eland_geant | red ★★★★ (rank 9) | eland_cap × eland_cap | 3.90 % | 17 | 14 |
 | autruche_leucique | red ★★★★★ (rank 10) | autruche_masai × autruche_masai | 1.95 % | 28 | 24 |
 | alpaga_gris_rose | red ★★★★★ (rank 10) | suri × suri | 1.95 % | 28 | 24 |
 | akhal_teke | red ★★★★★ (rank 10) | frison × frison | 1.95 % | 28 | 24 |
 | paon_panache | red ★★★★★ (rank 10) | paon_blanc × paon_blanc | 1.95 % | 28 | 24 |
 | nandou_darwin | red ★★★★★ (rank 10) | nandou_blanc × nandou_blanc | 3.90 % | 17 | 14 |
 | vigogne_australe | red ★★★★★ (rank 10) | vigogne × vigogne | 3.90 % | 17 | 14 |
+| chinchilla_violet | red ★★★★★ (rank 10) | chinchilla_velours × chinchilla_velours | 3.90 % | 17 | 14 |
+| casoar_unicaronculé | red ★★★★★ (rank 10) | casoar_sud × casoar_sud | 3.90 % | 17 | 14 |
+| iguane_bleu | red ★★★★★ (rank 10) | iguane_rouge × iguane_rouge | 3.90 % | 17 | 14 |
+| prismouche_rubis | red ★★★★★ (rank 10) | prismouche_vitrail × prismouche_vitrail | 3.90 % | 17 | 14 |
 | poule_neon | blue ★ (rank 11) | ayam_cemani × ayam_cemani | 0.60 % | 70 | 56 |
 | lumen_azur | blue ★ (rank 11) | lumen_ambre × lumen_ambre | 0.75 % | 59 | 48 |
 | dindon_vitrail | blue ★ (rank 11) | bourbon_red × bourbon_red | 0.75 % | 59 | 48 |
@@ -222,6 +251,10 @@ Expected breedings = mean number of breedings of that exact pair until the first
 | sanglier_runique | blue ★ (rank 11) | sanglier_pie × sanglier_pie | 0.75 % | 59 | 48 |
 | nandou_saphir | blue ★ (rank 11) | nandou_darwin × nandou_darwin | 0.75 % | 59 | 48 |
 | mycelien_lumineux | blue ★ (rank 11) | mycelien_morille × mycelien_morille | 0.75 % | 59 | 48 |
+| perdrix_aurore | blue ★ (rank 11) | perdrix_choukar × perdrix_choukar | 0.75 % | 59 | 48 |
+| ver_farine_ambre | blue ★ (rank 11) | ver_farine_geant × ver_farine_geant | 0.75 % | 59 | 48 |
+| pecari_truffier | blue ★ (rank 11) | pecari_chaco × pecari_chaco | 0.75 % | 59 | 48 |
+| cristalisse_amethyste | blue ★ (rank 11) | cristalisse_quartz × cristalisse_quartz | 0.75 % | 59 | 48 |
 | vache_chromee | blue ★★ (rank 12) | white_park × white_park | 0.53 % | 79 | 61 |
 | neolapin_cyan | blue ★★ (rank 12) | neolapin_cendre × neolapin_cendre | 0.75 % | 59 | 48 |
 | caille_quartz | blue ★★ (rank 12) | caille_celadon × caille_celadon | 0.60 % | 70 | 56 |
@@ -235,6 +268,11 @@ Expected breedings = mean number of breedings of that exact pair until the first
 | mouflon_basalte | blue ★★ (rank 12) | agrino × agrino | 0.60 % | 70 | 56 |
 | crocodile_jade | blue ★★ (rank 12) | crocodile_marin × crocodile_marin | 0.60 % | 70 | 56 |
 | lumicorne_azur | blue ★★ (rank 12) | lumicorne_aube × lumicorne_aube | 0.60 % | 70 | 56 |
+| cygne_opale | blue ★★ (rank 12) | cygne_cou_noir × cygne_cou_noir | 0.60 % | 70 | 56 |
+| bactriane_dune | blue ★★ (rank 12) | bactriane_sauvage × bactriane_sauvage | 0.60 % | 70 | 56 |
+| guanaco_lunaire | blue ★★ (rank 12) | guanaco_andin × guanaco_andin | 0.60 % | 70 | 56 |
+| paca_constellation | blue ★★ (rank 12) | paca_montagne × paca_montagne | 0.60 % | 70 | 56 |
+| orageon_foudre | blue ★★ (rank 12) | orageon_gris × orageon_gris | 0.60 % | 70 | 56 |
 | porc_phosphore | blue ★★★ (rank 13) | mangalica × mangalica | 0.45 % | 89 | 69 |
 | bison_blanc | blue ★★★ (rank 13) | bison_bois × bison_bois | 0.60 % | 70 | 56 |
 | canard_mercure | blue ★★★ (rank 13) | cayuga × cayuga | 0.60 % | 70 | 56 |
@@ -246,6 +284,12 @@ Expected breedings = mean number of breedings of that exact pair until the first
 | cerf_sylvestre | blue ★★★ (rank 13) | cerf_blanc × cerf_blanc | 0.45 % | 89 | 69 |
 | boeuf_blizzard | blue ★★★ (rank 13) | boeuf_musque_wardi × boeuf_musque_wardi | 0.45 % | 89 | 69 |
 | nuagelle_orage | blue ★★★ (rank 13) | nuagelle_cumulus × nuagelle_cumulus | 0.45 % | 89 | 69 |
+| tourterelle_saphir | blue ★★★ (rank 13) | tourterelle_diamant × tourterelle_diamant | 0.45 % | 89 | 69 |
+| chinchilla_givre | blue ★★★ (rank 13) | chinchilla_violet × chinchilla_violet | 0.45 % | 89 | 69 |
+| daim_spectral | blue ★★★ (rank 13) | daim_blanc × daim_blanc | 0.45 % | 89 | 69 |
+| gayal_obsidienne | blue ★★★ (rank 13) | gaur × gaur | 0.45 % | 89 | 69 |
+| eland_ivoire | blue ★★★ (rank 13) | eland_geant × eland_geant | 0.45 % | 89 | 69 |
+| pyrolapin_flamme | blue ★★★ (rank 13) | pyrolapin_tison × pyrolapin_tison | 0.45 % | 89 | 69 |
 | mouton_cuivre | blue ★★★★ (rank 14) | valais_blacknose × valais_blacknose | 0.38 % | 104 | 79 |
 | chevre_basalte | blue ★★★★ (rank 14) | valais_col_noir × valais_col_noir | 0.38 % | 104 | 79 |
 | alpaga_givre | blue ★★★★ (rank 14) | alpaga_gris_rose × alpaga_gris_rose | 0.38 % | 104 | 79 |
@@ -253,31 +297,41 @@ Expected breedings = mean number of breedings of that exact pair until the first
 | ver_lunaire | blue ★★★★ (rank 14) | bombyx_zebre × bombyx_zebre | 0.45 % | 89 | 69 |
 | dromadaire_mirage | blue ★★★★ (rank 14) | majaheem × majaheem | 0.45 % | 89 | 69 |
 | elan_brume | blue ★★★★ (rank 14) | elan_blanc × elan_blanc | 0.45 % | 89 | 69 |
+| papillon_nebula | blue ★★★★ (rank 14) | ornithoptere × ornithoptere | 0.45 % | 89 | 69 |
+| casoar_emeraude | blue ★★★★ (rank 14) | casoar_unicaronculé × casoar_unicaronculé | 0.45 % | 89 | 69 |
+| iguane_dragon | blue ★★★★ (rank 14) | iguane_bleu × iguane_bleu | 0.45 % | 89 | 69 |
+| prismouche_arcenciel | blue ★★★★ (rank 14) | prismouche_rubis × prismouche_rubis | 0.45 % | 89 | 69 |
+| lunacerf_eclipse | blue ★★★★ (rank 14) | lunacerf_croissant × lunacerf_croissant | 0.45 % | 89 | 69 |
 | capybara_dore | blue ★★★★★ (rank 15) | capybara × capybara | 0.45 % | 89 | 69 |
 | lumen_nacre | blue ★★★★★ (rank 15) | lumen_azur × lumen_azur | 0.45 % | 89 | 69 |
 | oie_nimbus | blue ★★★★★ (rank 15) | oie_sebastopol × oie_sebastopol | 0.45 % | 89 | 69 |
 | buffle_obsidienne | blue ★★★★★ (rank 15) | murrah × murrah | 0.45 % | 89 | 69 |
 | vigogne_soleil | blue ★★★★★ (rank 15) | vigogne_australe × vigogne_australe | 0.45 % | 89 | 69 |
+| cristalisse_diamant | blue ★★★★★ (rank 15) | cristalisse_amethyste × cristalisse_amethyste | 0.45 % | 89 | 69 |
 | mouton_stellaire | purple ★ (rank 16) | mouton_cuivre × mouton_cuivre | 0.07 % | 493 | 347 |
 | nuagelle_aurore | purple ★ (rank 16) | nuagelle_orage × nuagelle_orage | 0.05 % | 683 | 479 |
 | capybara_lunaire | purple ★★ (rank 17) | capybara_dore × capybara_dore | 0.06 % | 572 | 402 |
 | lumen_diademe | purple ★★ (rank 17) | lumen_nacre × lumen_nacre | 0.06 % | 572 | 402 |
 | cheval_nebuleuse | purple ★★ (rank 17) | akhal_teke × akhal_teke | 0.06 % | 572 | 402 |
 | meduson_abyssal | purple ★★ (rank 17) | meduson_corail × meduson_corail | 0.06 % | 572 | 402 |
+| prismouche_reine | purple ★★ (rank 17) | prismouche_arcenciel × prismouche_arcenciel | 0.05 % | 683 | 479 |
 | poule_prismatique | purple ★★★ (rank 18) | poule_neon × poule_neon | 0.08 % | 433 | 306 |
 | poule_prismatique | purple ★★★ (rank 18) | poule_neon × ayam_cemani | 0.03 % | 1128 | 787 |
 | chevre_eclipse | purple ★★★ (rank 18) | chevre_basalte × chevre_basalte | 0.06 % | 572 | 402 |
 | paon_hologramme | purple ★★★ (rank 18) | paon_panache × paon_panache | 0.05 % | 683 | 479 |
 | lumicorne_astrale | purple ★★★ (rank 18) | lumicorne_azur × lumicorne_azur | 0.05 % | 683 | 479 |
+| orageon_tempete | purple ★★★ (rank 18) | orageon_foudre × orageon_foudre | 0.05 % | 683 | 479 |
 | vache_aurore | purple ★★★★ (rank 19) | vache_chromee × vache_chromee | 0.06 % | 572 | 402 |
 | voltortue_plasma | purple ★★★★ (rank 19) | voltortue_ion × voltortue_ion | 0.05 % | 683 | 479 |
 | mycelien_roi | purple ★★★★ (rank 19) | mycelien_lumineux × mycelien_lumineux | 0.05 % | 683 | 479 |
+| pyrolapin_phenix | purple ★★★★ (rank 19) | pyrolapin_flamme × pyrolapin_flamme | 0.05 % | 683 | 479 |
 | neolapin_spectre | purple ★★★★★ (rank 20) | neolapin_cyan × neolapin_cyan | 0.05 % | 683 | 479 |
 | salamandre_solaire | purple ★★★★★ (rank 20) | salamandre_magma × salamandre_magma | 0.04 % | 850 | 595 |
+| lunacerf_pleine_lune | purple ★★★★★ (rank 20) | lunacerf_eclipse × lunacerf_eclipse | 0.05 % | 683 | 479 |
 
 ## Bot command failures (sum over seeds)
 
 - idle: none
 - casual: none
 - breeder: none
-- industrial: err.occupied×16
+- industrial: none

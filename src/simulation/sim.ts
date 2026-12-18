@@ -603,12 +603,34 @@ export class Sim {
     return ok(null);
   }
 
+  /** The entry variety of every unlocked species that is not one of the six base breeds: the co-op's
+   * catalogue, so a species you just researched can always be bought (dearer than the merchant). */
+  coopCatalog(): string[] {
+    const base = new Set(this.cat.balance.coop.stock);
+    const out: string[] = [];
+    for (const sp of this.cat.species.values()) {
+      if (!this.effects.species.has(sp.id)) continue;
+      if ([...this.cat.varieties.values()].some((v) => v.speciesId === sp.id && base.has(v.id))) continue;
+      const entry = [...this.cat.varieties.values()]
+        .filter((v) => v.speciesId === sp.id && !v.secret && v.mutationSources.length === 0)
+        .sort((a, b) => a.rank - b.rank)[0];
+      if (entry) out.push(entry.id);
+    }
+    return out;
+  }
+
+  coopStock(): string[] {
+    return [...this.cat.balance.coop.stock, ...this.coopCatalog()];
+  }
+
   coopPrice(varietyId: string) {
-    return Math.round(this.cat.variety(varietyId).baseValue * this.cat.balance.coop.markup);
+    const bal = this.cat.balance.coop;
+    const m = bal.stock.includes(varietyId) ? bal.markup : bal.catalogMarkup;
+    return Math.round(this.cat.variety(varietyId).baseValue * m);
   }
 
   buyFromCoop(varietyId: string, enclosureId?: string): Result<AnimalInstance> {
-    if (!this.cat.balance.coop.stock.includes(varietyId)) return fail("err.unknown");
+    if (!this.coopStock().includes(varietyId)) return fail("err.unknown");
     const price = this.coopPrice(varietyId);
     if (this.state.money < price) return fail("err.noMoney", { price });
     const where = this.placeNew(varietyId, enclosureId);

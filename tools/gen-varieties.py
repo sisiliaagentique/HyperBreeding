@@ -1,6 +1,6 @@
 import json
 VAL={r: round(50*1.52**(r-1)/5)*5 for r in range(1,21)}
-M=dict(chicken=1.0,pig=1.15,sheep=1.2,cow=1.35,ostrich=1.4,capybara=1.3,bison=1.45,neolapin=1.45,duck=1.4,goat=1.3,alpaca=1.4,lumen=1.48,turkey=1.25,goose=1.3,quail=1.1,guineafowl=1.15,donkey=1.35,horse=1.45,buffalo=1.4,rabbit=1.2,emu=1.45,peafowl=1.45,yak=1.45,reindeer=1.45,voltortue=1.48,meduson=1.48,salamandre=1.49,pigeon=1.1,pheasant=1.2,guineapig=1.05,snail=1.15,silkworm=1.25,bee=1.3,cricket=1.0,llama=1.3,dromedary=1.4,zebu=1.35,reddeer=1.4,boar=1.2,mouflon=1.25,muskox=1.45,moose=1.45,rhea=1.4,vicuna=1.48,crocodile=1.45,lumicorne=1.48,nuagelle=1.48,mycelien=1.49)  # < 1.52 so value stays monotonic in global rank across species
+M=dict(chicken=1.0,pig=1.15,sheep=1.2,cow=1.35,ostrich=1.4,capybara=1.3,bison=1.45,neolapin=1.45,duck=1.4,goat=1.3,alpaca=1.4,lumen=1.48,turkey=1.25,goose=1.3,quail=1.1,guineafowl=1.15,donkey=1.35,horse=1.45,buffalo=1.4,rabbit=1.2,emu=1.45,peafowl=1.45,yak=1.45,reindeer=1.45,voltortue=1.48,meduson=1.48,salamandre=1.49,pigeon=1.1,pheasant=1.2,guineapig=1.05,snail=1.15,silkworm=1.25,bee=1.3,cricket=1.0,llama=1.3,dromedary=1.4,zebu=1.35,reddeer=1.4,boar=1.2,mouflon=1.25,muskox=1.45,moose=1.45,rhea=1.4,vicuna=1.48,crocodile=1.45,lumicorne=1.48,nuagelle=1.48,mycelien=1.49,swan=1.3,partridge=1.1,dove=1.05,chinchilla=1.25,mealworm=1.0,butterfly=1.3,fallowdeer=1.35,bactrian=1.4,mithun=1.35,peccary=1.2,eland=1.45,guanaco=1.42,cassowary=1.45,iguana=1.3,paca=1.25,prismouche=1.48,cristalisse=1.48,orageon=1.48,pyrolapin=1.49,lunacerf=1.49)  # < 1.52 so value stays monotonic in global rank across species
 T=["yellow","red","blue","purple"]
 def rk(t,s): return T.index(t)*5+s
 V=[]
@@ -294,6 +294,121 @@ C("mycelien", [
  ("mycelien_morille","Mycélien Morille",True,"red",2,"Espèce fictive de biolab : champignon ambulant qui sème des fleurs de spores.",L("#a8805a","#74563a","#c8a07a","#f0e0c8","spots",extra="#5a3e28")),
  ("mycelien_lumineux","Mycélien Bioluminescent",True,"blue",1,"Variété fictive qui brille d'un vert doux dans le noir, comme certains champignons réels.",L("#3a4a3a","#222e22","#5a6a5a","#8affc8","glow",glow="#8affc8")),
  ("mycelien_roi","Roi Mycélien",True,"purple",4,"Variété fictive légendaire couronnée d'un chapeau rouge à pois d'or.",L("#d83a2a","#a0241a","#f06a4a","#ffd23a","spots",extra="#ffd23a",glow="#ffb080"),dict(secret=True,auction=False)),
+])
+# ── 0.11 content: 20 more species ──
+C("swan", [
+ ("cygne_tubercule","Cygne tuberculé",False,"yellow",2,"Le grand cygne blanc des parcs européens, au bec orange surmonté d'un tubercule noir.",L("#f4f4f0","#c8c8c0","#ffffff","#e8782a")),
+ ("cygne_chanteur","Cygne chanteur",False,"yellow",4,"Cygne nordique au bec jaune et noir, connu pour son cri de trompette.",L("#f0f2f4","#c4c8cc","#ffffff","#e8c82a")),
+ ("cygne_noir","Cygne noir",False,"red",2,"Cygne d'Australie au plumage noir et au bec rouge vif.",L("#1e1c22","#0e0c10","#3a3842","#d8282a")),
+ ("cygne_cou_noir","Cygne à cou noir",False,"red",4,"Cygne d'Amérique du Sud au corps blanc, au cou noir et à la caroncule rouge.",L("#f4f4f0","#c8c8c0","#ffffff","#1e1c22","points",extra="#1e1c22")),
+ ("cygne_opale","Cygne Opale",True,"blue",2,"Variété fictive dont les plumes ont les reflets laiteux d'une opale.",L("#e8f0ff","#a8b8d8","#ffffff","#ff9ad8","prism",glow="#e0f0ff")),
+])
+C("partridge", [
+ ("perdrix_rouge","Perdrix rouge",False,"yellow",1,"Perdrix du sud-ouest de l'Europe, élevée pour la table et le repeuplement.",L("#a8886a","#74583e","#c8aa88","#d8382a","points",extra="#f4ece0")),
+ ("perdrix_grise","Perdrix grise",False,"yellow",3,"Perdrix des plaines cultivées, au ventre marqué d'un fer à cheval brun.",L("#8a8478","#5e584e","#aaa498","#a8582a","speckle",extra="#5a3a24")),
+ ("perdrix_choukar","Perdrix choukar",False,"red",1,"Perdrix des montagnes d'Asie, aux flancs barrés de noir et de roux.",L("#b8a88a","#86765a","#d8c8a8","#d8382a","woolpatch",extra="#2a2420")),
+ ("perdrix_aurore","Perdrix Aurore",True,"blue",1,"Variété fictive au plumage rose et or comme un lever de soleil.",L("#f8c8b8","#d0907a","#fff0e8","#ffd23a","glow",glow="#ffe0c0")),
+])
+C("dove", [
+ ("tourterelle_rieuse","Tourterelle rieuse",False,"yellow",1,"Tourterelle domestique crème, au demi-collier noir, élevée depuis l'Antiquité.",L("#e8d8c0","#bca88a","#f8eedc","#2a2420","points",extra="#2a2420")),
+ ("tourterelle_blanche","Tourterelle blanche",False,"yellow",3,"Forme entièrement blanche de la tourterelle rieuse, lâchée lors des mariages.",L("#f8f6f2","#cfcbc4","#ffffff","#e88a8a")),
+ ("tourterelle_diamant","Colombe diamant",False,"red",1,"Petite colombe australienne grise, aux ailes semées de points blancs.",L("#a8aab8","#7a7c8a","#c8cad8","#d8482a","stars")),
+ ("tourterelle_saphir","Tourterelle Saphir",True,"blue",3,"Variété fictive d'un bleu profond, au chant cristallin.",L("#3a5aa8","#22387a","#6a8ad8","#ffffff","glow",glow="#a8c8ff")),
+])
+C("chinchilla", [
+ ("chinchilla_gris","Chinchilla gris standard",False,"yellow",2,"Le chinchilla d'élevage d'origine, à la fourrure gris-bleu très dense.",L("#9aa0ac","#6a707c","#c4c8d2","#f4f4f4")),
+ ("chinchilla_beige","Chinchilla beige",False,"yellow",4,"Mutation à fourrure beige rosé et aux oreilles roses.",L("#e0c8b0","#b49a80","#f4e4d2","#f0a0b0")),
+ ("chinchilla_velours","Chinchilla velours noir",False,"red",2,"Mutation au dos noir velouté et au ventre blanc.",L("#3a3a42","#1e1e24","#5a5a64","#f4f4f4","patch",extra="#f4f4f4")),
+ ("chinchilla_violet","Chinchilla violet",False,"red",5,"Mutation rare à la fourrure gris lilas, apparue en Afrique du Sud.",L("#a898b8","#7a6a8a","#c8bcd8","#f4f4f4")),
+ ("chinchilla_givre","Chinchilla Givre",True,"blue",3,"Variété fictive dont la fourrure scintille comme du givre.",L("#e8f4ff","#a8c4e0","#ffffff","#59c8ff","glow",glow="#d8f0ff")),
+])
+C("mealworm", [
+ ("ver_farine","Ver de farine",False,"yellow",1,"Larve du ténébrion meunier, élevée en bacs pour nourrir volailles et poissons.",L("#d8a860","#a47838","#f0c888","#6a4a24","speckle",extra="#8a6030")),
+ ("ver_farine_geant","Ver de farine géant",False,"yellow",3,"Larve de Zophobas morio, trois fois plus longue que le ver de farine.",L("#c89a5a","#946a34","#e8ba7a","#3a2a1a","speckle",extra="#5a3a1e")),
+ ("ver_farine_ambre","Ver Ambré",True,"blue",1,"Variété fictive translucide comme de l'ambre, où l'on devine une lueur.",L("#f0b040","#c07a18","#ffd880","#fff0a0","glow",glow="#ffd070")),
+])
+C("butterfly", [
+ ("morpho_bleu","Morpho bleu",False,"yellow",3,"Grand papillon d'Amérique tropicale aux ailes bleu métallique ; élevé en fermes à papillons.",L("#2a7ae8","#1a4aa8","#6ab0ff","#1e1c22")),
+ ("monarque","Monarque",False,"yellow",5,"Papillon orange veiné de noir, célèbre pour sa migration de 4000 km.",L("#e87a1a","#a84a10","#ffa848","#1e1c22","points",extra="#1e1c22")),
+ ("ornithoptere","Ornithoptère",False,"red",3,"Papillon géant d'Asie, élevé en fermes à Papouasie, aux ailes vert émeraude.",L("#2ab06a","#1a7a48","#6ae0a0","#1e1c22","points",extra="#ffe84a")),
+ ("papillon_nebula","Papillon Nébuleuse",True,"blue",4,"Variété fictive dont les ailes montrent une nébuleuse en mouvement.",L("#3a2a6a","#22183e","#6a4aa8","#ff9ad8","stars",glow="#c8a0ff")),
+])
+C("fallowdeer", [
+ ("daim_commun","Daim commun",False,"yellow",2,"Cervidé élevé en parc pour sa viande, au pelage fauve tacheté de blanc en été.",L("#b8783a","#865222","#d8985a","#f4ece0","spots",extra="#f4ece0")),
+ ("daim_menil","Daim ménil",False,"yellow",4,"Forme claire au pelage roux vif, très tachetée toute l'année.",L("#d0884a","#a0602a","#f0a86a","#ffffff","spots",extra="#ffffff")),
+ ("daim_noir","Daim noir",False,"red",2,"Forme sombre presque noire, sans taches visibles.",L("#3a2e26","#221a14","#5a4a3e","#c8a878")),
+ ("daim_blanc","Daim blanc",False,"red",4,"Forme blanche (non albinos), rare et recherchée dans les parcs.",L("#f4f0e8","#c8c0b0","#ffffff","#c8a878")),
+ ("daim_spectral","Daim Spectral",True,"blue",3,"Variété fictive translucide, comme un daim fait de brume.",L("#d8e4f0","#9aaabc","#f4f8ff","#8affc8","spectral",glow="#d8fff0")),
+])
+C("bactrian", [
+ ("bactriane","Chameau de Bactriane",False,"yellow",4,"Chameau à deux bosses des steppes d'Asie centrale, à l'épais duvet d'hiver.",L("#a8784a","#7a5430","#c8986a","#4a3424","shaggy")),
+ ("bactriane_blanc","Bactriane blanc",False,"red",2,"Forme claire très prisée en Mongolie, au duvet crème.",L("#e8dcc4","#bcae94","#f8f0e0","#8a7058","shaggy")),
+ ("bactriane_sauvage","Chameau sauvage",False,"red",4,"Camelus ferus, cousin sauvage du désert de Gobi, en danger critique.",L("#c89a68","#9a7048","#e0b888","#4a3424")),
+ ("bactriane_dune","Chameau des Dunes d'Or",True,"blue",2,"Variété fictive dont le duvet brille comme le sable au soleil.",L("#f0c04a","#c8901a","#ffe08a","#fff4c0","glow",glow="#ffe8a0")),
+])
+C("mithun", [
+ ("gayal","Gayal",False,"yellow",3,"Bovin domestique des collines du nord-est de l'Inde, noir aux bas de pattes blancs.",L("#2a2420","#16120e","#4a3e36","#f4f0e8","points",extra="#f4f0e8")),
+ ("gayal_pie","Gayal pie",False,"yellow",5,"Gayal à robe pie noir et blanc, croisé avec le zébu.",L("#f0ece4","#c4bcae","#ffffff","#2a2420","patch",extra="#2a2420")),
+ ("gaur","Gaur",False,"red",3,"Bos gaurus, le plus grand bovin sauvage, ancêtre du gayal.",L("#3a2a22","#22160e","#5a4434","#e8d8a0","points",extra="#e8d8a0")),
+ ("gayal_obsidienne","Gayal Obsidienne",True,"blue",3,"Variété fictive au pelage noir vitreux qui reflète le ciel.",L("#1a1a2a","#0a0a14","#3a3a5a","#59c8ff","glow",glow="#80b0ff")),
+])
+C("peccary", [
+ ("pecari_collier","Pécari à collier",False,"yellow",2,"Petit cochon sauvage d'Amérique, gris poivre et sel avec un collier clair.",L("#5a5248","#3a342c","#7a7266","#d8d0c0","points",extra="#d8d0c0")),
+ ("pecari_levres","Pécari à lèvres blanches",False,"yellow",4,"Pécari des forêts tropicales, vivant en grands troupeaux, aux joues blanches.",L("#3a342e","#221e1a","#5a5248","#f4f0e8")),
+ ("pecari_chaco","Pécari du Chaco",False,"red",3,"Le plus grand pécari, redécouvert vivant en 1975 alors qu'on le croyait éteint.",L("#6a5e50","#463c32","#8a7e6e","#e8dcc8","shaggy")),
+ ("pecari_truffier","Pécari Truffier d'Or",True,"blue",1,"Variété fictive au groin doré qui flaire les truffes à cent mètres.",L("#c89a4a","#94702a","#e8c070","#ffe68a","glow",glow="#ffe090")),
+])
+C("eland", [
+ ("eland_cap","Éland du Cap",False,"red",1,"La plus grande antilope, élevée en Russie et en Afrique pour son lait très riche.",L("#c8a070","#9a7448","#e4c090","#f4ece0","spots",extra="#f4ece0")),
+ ("eland_geant","Éland de Derby",False,"red",4,"Éland géant d'Afrique centrale au cou noir et aux longues cornes spiralées.",L("#b07a48","#824e26","#d09a68","#1e1a16","points",extra="#1e1a16")),
+ ("eland_ivoire","Éland d'Ivoire",True,"blue",3,"Variété fictive blanche aux cornes d'ivoire luisant.",L("#f4f0e4","#c8c0ac","#ffffff","#ffd23a","glow",glow="#fff0c0")),
+])
+C("guanaco", [
+ ("guanaco_commun","Guanaco",False,"red",1,"Lama sauvage de Patagonie, ancêtre du lama, à la fibre fine et chaude.",L("#c8804a","#94582a","#e8a06a","#f4ece0","points",extra="#f4ece0")),
+ ("guanaco_andin","Guanaco des Andes",False,"red",3,"Population des hauts plateaux, plus petite et plus foncée.",L("#9a5a30","#6a3a1a","#ba7a4a","#f0e4d0","points",extra="#f0e4d0")),
+ ("guanaco_lunaire","Guanaco Lunaire",True,"blue",2,"Variété fictive argentée qui semble briller au clair de lune.",L("#d8dce8","#9aa0b4","#f4f6ff","#a8b8ff","glow",glow="#e0e8ff")),
+])
+C("cassowary", [
+ ("casoar_sud","Casoar à casque",False,"red",2,"Grand oiseau coureur d'Australie et de Nouvelle-Guinée, au casque corné et au cou bleu.",L("#1e1c22","#0e0c10","#3a3842","#3a8ae8","points",extra="#d8282a")),
+ ("casoar_unicaronculé","Casoar unicaronculé",False,"red",5,"Casoar de Nouvelle-Guinée à une seule caroncule dorée.",L("#22201e","#121010","#423e3a","#e8c82a","points",extra="#3a8ae8")),
+ ("casoar_emeraude","Casoar Émeraude",True,"blue",4,"Variété fictive au plumage vert émeraude et au casque de cristal.",L("#1a6a4a","#0e4430","#3a9a6a","#a8fff0","glow",glow="#8affd0")),
+])
+C("iguana", [
+ ("iguane_vert","Iguane vert",False,"yellow",5,"Grand lézard d'Amérique tropicale élevé en ferme au Costa Rica et au Panama.",L("#5aa84a","#3a7a30","#8ad070","#e8c860","spots",extra="#2a5a24")),
+ ("iguane_rouge","Iguane rouge",False,"red",2,"Forme orangée à rouge, sélectionnée en captivité.",L("#d8683a","#a8441e","#f08a5a","#ffd23a","spots",extra="#8a2a14")),
+ ("iguane_bleu","Iguane bleu",False,"red",5,"Cyclura lewisi des îles Caïmans, sauvé de l'extinction par l'élevage.",L("#5a8ac8","#3a5e94","#8ab0e8","#e8e0d0")),
+ ("iguane_dragon","Iguane Dragon",True,"blue",4,"Variété fictive aux écailles de bronze, à la crête qui rougeoie.",L("#a8782a","#74501a","#d0a04a","#ff6a2a","glow",glow="#ffb060")),
+])
+C("paca", [
+ ("paca_plaine","Paca de plaine",False,"yellow",3,"Gros rongeur d'Amérique tropicale, brun à rangées de taches blanches, élevé pour sa viande.",L("#8a5a32","#5e3a1e","#aa7a50","#f4ece0","spots",extra="#f4ece0")),
+ ("paca_montagne","Paca des montagnes",False,"red",2,"Paca des Andes au pelage plus dense et plus sombre.",L("#5a3e28","#3a2616","#7a5a40","#e8dcc8","spots",extra="#e8dcc8")),
+ ("paca_constellation","Paca Constellation",True,"blue",2,"Variété fictive dont les taches brillent comme des étoiles.",L("#2a2a4a","#16162e","#4a4a7a","#fff0a0","stars",glow="#e0e0ff")),
+])
+C("prismouche", [
+ ("prismouche_vitrail","Prismouche Vitrail",True,"red",2,"Espèce fictive de biolab : grosse mouche aux ailes de vitrail qui butine des cristaux.",L("#3a8a8a","#225a5a","#6ab8b8","#ff9ad8","prism",glow="#f0e0ff")),
+ ("prismouche_rubis","Prismouche Rubis",True,"red",5,"Variété fictive au corps rouge rubis et au nectar sucré comme un bonbon.",L("#c8283a","#8a1424","#e85a6a","#ffd0e0","glow",glow="#ffa0b0")),
+ ("prismouche_arcenciel","Prismouche Arc-en-ciel",True,"blue",4,"Variété fictive qui laisse une traînée colorée en volant.",L("#f0e0ff","#b090d8","#ffffff","#7affc8","prism",glow="#ffe0ff")),
+ ("prismouche_reine","Prismouche Reine",True,"purple",2,"Variété fictive légendaire : une seule reine suffit à illuminer le labo.",L("#ffd84a","#c89a1a","#fff4b0","#ff5ad1","prism",glow="#fff0a0"),dict(secret=True,auction=False)),
+])
+C("cristalisse", [
+ ("cristalisse_quartz","Cristalisse Quartz",True,"red",3,"Espèce fictive de biolab : escargot dont la coquille pousse en cristal de quartz.",L("#e8e4f0","#b0a8c4","#ffffff","#a8c8ff","glow",glow="#e8f0ff")),
+ ("cristalisse_amethyste","Cristalisse Améthyste",True,"blue",1,"Variété fictive à la coquille violette, qui chante quand on la frotte.",L("#a868d8","#7040a8","#d0a0ff","#f0e0ff","glow",glow="#e0c0ff")),
+ ("cristalisse_diamant","Cristalisse Diamant",True,"blue",5,"Variété fictive à la coquille parfaitement transparente.",L("#f4fcff","#c0e0f0","#ffffff","#59c8ff","prism",glow="#ffffff")),
+])
+C("orageon", [
+ ("orageon_gris","Orageon Gris",True,"red",3,"Espèce fictive de biolab : pigeon qui se charge d'électricité statique avant l'orage.",L("#6a7488","#46506a","#8a94aa","#ffe84a","speckle",extra="#ffe84a")),
+ ("orageon_foudre","Orageon Foudre",True,"blue",2,"Variété fictive dont les plumes crépitent d'étincelles.",L("#2a3458","#161e38","#4a5888","#ffe84a","glow",glow="#fff8a0")),
+ ("orageon_tempete","Orageon Tempête",True,"purple",3,"Variété fictive légendaire : un petit nuage d'orage le suit partout.",L("#3a3a5a","#1e1e34","#5a5a8a","#a8f0ff","aurora",glow="#c0f0ff"),dict(secret=True,auction=False)),
+])
+C("pyrolapin", [
+ ("pyrolapin_tison","Pyrolapin Tison",True,"red",4,"Espèce fictive de biolab : lapin au duvet chaud comme une couverture de braises.",L("#c8582a","#8a3414","#f08a4a","#ffd23a","glow",glow="#ffb060")),
+ ("pyrolapin_flamme","Pyrolapin Flamme",True,"blue",3,"Variété fictive aux oreilles qui ondulent comme des flammes.",L("#ff7a2a","#c84a10","#ffb060","#fff0a0","aurora",glow="#ffd080")),
+ ("pyrolapin_phenix","Pyrolapin Phénix",True,"purple",4,"Variété fictive légendaire qui renaît de ses cendres à chaque mue.",L("#ffd84a","#e08a1a","#fff4b0","#ff3a2a","glow",glow="#fff0a0"),dict(secret=True,auction=False)),
+])
+C("lunacerf", [
+ ("lunacerf_croissant","Lunacerf Croissant",True,"red",5,"Espèce fictive de biolab : cerf aux bois argentés qui suivent les phases de la lune.",L("#c8cce0","#9094b0","#eceeff","#e8ecff","crescent")),
+ ("lunacerf_eclipse","Lunacerf Éclipse",True,"blue",4,"Variété fictive sombre, à l'auréole lumineuse autour des bois.",L("#1e1e2e","#0e0e18","#3a3a54","#ffd23a","glow",glow="#ffe8a0")),
+ ("lunacerf_pleine_lune","Lunacerf Pleine Lune",True,"purple",5,"Variété fictive ultime : sa robe éclaire la nuit comme une pleine lune.",L("#f4f4ff","#c8c8e8","#ffffff","#a8b8ff","glow",glow="#ffffff"),dict(secret=True,auction=False)),
 ])
 json.dump(dict(schemaVersion=1,varieties=V),open("data/varieties/varieties.json","w"),ensure_ascii=False,indent=1)
 ranks=sorted(set(rk(x["tier"],x["stars"]) for x in V)); print(len(V), ranks==list(range(1,21)))
