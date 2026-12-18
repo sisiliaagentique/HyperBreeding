@@ -15,37 +15,37 @@ One in-game day = 120 s. Seeds: 1000, 8919, 16838, 24757, 32676, 40595, 48514, 5
 | day | idle | casual | breeder | industrial |
 |---:|---:|---:|---:|---:|
 | 1 | 659 | 628 | 598 | 577 |
-| 5 | 1,008 | 1,138 | 929 | 900 |
-| 10 | 1,428 | 3,053 | 1,595 | 2,214 |
-| 20 | 2,263 | 8,364 | 3,445 | 6,679 |
-| 30 | 3,092 | 20,360 | 5,738 | 11,586 |
-| 50 | 4,783 | 71,316 | 15,287 | 20,592 |
-| 75 | 6,867 | 159,192 | 29,365 | 41,814 |
-| 100 | 8,944 | 216,590 | 48,018 | 55,833 |
-| 120 | 10,608 | 273,104 | 61,365 | 60,664 |
+| 5 | 1,008 | 1,138 | 929 | 1,003 |
+| 10 | 1,428 | 3,025 | 1,607 | 2,415 |
+| 20 | 2,263 | 9,735 | 3,520 | 7,311 |
+| 30 | 3,092 | 20,569 | 5,687 | 13,678 |
+| 50 | 4,783 | 87,357 | 15,469 | 27,026 |
+| 75 | 6,867 | 200,923 | 29,935 | 50,420 |
+| 100 | 8,944 | 290,393 | 44,145 | 58,516 |
+| 120 | 10,608 | 365,176 | 61,307 | 79,066 |
 
 ## Earnings per day (mean)
 
 | day | idle | casual | breeder | industrial |
 |---:|---:|---:|---:|---:|
 | 1 | 100 | 170 | 171 | 119 |
-| 5 | 91 | 440 | 258 | 275 |
-| 10 | 88 | 976 | 350 | 693 |
-| 20 | 89 | 1,808 | 642 | 923 |
-| 30 | 91 | 1,774 | 1,128 | 1,902 |
-| 50 | 88 | 2,254 | 1,797 | 1,431 |
-| 75 | 88 | 4,328 | 2,378 | 2,393 |
-| 100 | 90 | 14,591 | 2,726 | 1,740 |
-| 120 | 87 | 14,341 | 3,435 | 3,408 |
+| 5 | 91 | 440 | 258 | 338 |
+| 10 | 88 | 975 | 378 | 618 |
+| 20 | 89 | 1,687 | 657 | 1,186 |
+| 30 | 91 | 2,751 | 1,084 | 2,666 |
+| 50 | 88 | 4,333 | 1,820 | 2,027 |
+| 75 | 88 | 7,128 | 2,141 | 4,699 |
+| 100 | 90 | 17,674 | 2,733 | 2,648 |
+| 120 | 87 | 24,154 | 3,632 | 5,066 |
 
 ## End state (day 120, mean)
 
-| strategy | money | animals | buildings | parcels | discovered /196 | research | breedings | mutations | aid | ms/day |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| idle | 10,443 | 3 | 1 | 1 | 1.0 | 0 | 0 | 0.0 | 0.0 | 5.65 |
-| casual | 53,203 | 587 | 255 | 13 | 6.0 | 3 | 0 | 0.0 | 0.0 | 165.89 |
-| breeder | 4,972 | 209 | 122 | 8 | 37.6 | 7 | 1,063 | 110.2 | 0.0 | 94.87 |
-| industrial | 10,085 | 625 | 141 | 7 | 6.0 | 6 | 0 | 0.0 | 0.0 | 199.39 |
+| strategy | money | animals | buildings | parcels | discovered /196 | research | breedings | mutations | orders | aid | ms/day |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| idle | 10,443 | 3 | 1 | 1 | 1.0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 6.91 |
+| casual | 126,214 | 618 | 314 | 16 | 6.0 | 3 | 0 | 0.0 | 184.6 | 0.0 | 193.05 |
+| breeder | 4,928 | 210 | 125 | 8 | 37.4 | 7 | 1,056 | 112.0 | 6.2 | 0.0 | 103.92 |
+| industrial | 18,470 | 733 | 182 | 9 | 6.0 | 6 | 0 | 0.0 | 40.4 | 0.0 | 252.55 |
 
 ## Unlock / milestone days (per seed)
 
@@ -70,52 +70,52 @@ One in-game day = 120 s. Seeds: 1000, 8919, 16838, 24757, 32676, 40595, 48514, 5
 
 | seed | first red | first blue | first purple | first parcel | research done (in order) | rarest owned |
 |---|---:|---:|---:|---:|---|---|
-| 1000 | — | — | — | 18 | husbandry, storage_2, productivity | leghorn |
-| 8919 | — | — | — | 19.5 | husbandry, storage_2, productivity | leghorn |
+| 1000 | — | — | — | 17.9 | husbandry, storage_2, productivity | leghorn |
+| 8919 | — | — | — | 16.8 | husbandry, storage_2, productivity | leghorn |
 | 16838 | — | — | — | 15 | husbandry, storage_2, productivity | leghorn |
-| 24757 | — | — | — | 20.3 | husbandry, storage_2, productivity | leghorn |
+| 24757 | — | — | — | 18.6 | husbandry, storage_2, productivity | leghorn |
 | 32676 | — | — | — | 18 | husbandry, storage_2, productivity | leghorn |
-| 40595 | — | — | — | 17.8 | husbandry, storage_2, productivity | leghorn |
-| 48514 | — | — | — | 19.5 | husbandry, storage_2, productivity | leghorn |
-| 56433 | — | — | — | 19 | husbandry, storage_2, productivity | leghorn |
+| 40595 | — | — | — | 18.6 | husbandry, storage_2, productivity | leghorn |
+| 48514 | — | — | — | 19 | husbandry, storage_2, productivity | leghorn |
+| 56433 | — | — | — | 18.8 | husbandry, storage_2, productivity | leghorn |
 | 64352 | — | — | — | 18.1 | husbandry, storage_2, productivity | leghorn |
-| 72271 | — | — | — | 18.3 | husbandry, storage_2, productivity | leghorn |
+| 72271 | — | — | — | 18.8 | husbandry, storage_2, productivity | leghorn |
 | 80190 | — | — | — | 19.8 | husbandry, storage_2, productivity | leghorn |
-| 88109 | — | — | — | 19 | husbandry, storage_2, productivity | leghorn |
+| 88109 | — | — | — | 16.5 | husbandry, storage_2, productivity | leghorn |
 
 **breeder**
 
 | seed | first red | first blue | first purple | first parcel | research done (in order) | rarest owned |
 |---|---:|---:|---:|---:|---|---|
-| 1000 | 46 | 109.5 | — | 19 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | pigeon_argent |
-| 8919 | 33.5 | 105.4 | — | 15.3 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | pintade_constellation |
-| 16838 | 40.1 | 85.4 | — | 18 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | canard_mercure |
-| 24757 | 35.1 | — | — | 19 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | cerf_blanc |
-| 32676 | 63.5 | — | — | 19.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | ayam_cemani |
-| 40595 | 41.5 | 78.6 | — | 16 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | canard_mercure |
-| 48514 | 37.5 | 101.2 | — | 16.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | cobaye_arcenciel |
-| 56433 | 34 | 89.6 | — | 22 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | porc_phosphore |
-| 64352 | 35.1 | 95.9 | — | 16 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | vache_chromee |
-| 72271 | 41.6 | 110.4 | — | 19.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | pintade_constellation |
-| 80190 | 34.5 | — | — | 17.3 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | faisan_amherst |
-| 88109 | 27.3 | 76.1 | — | 15 | genetics_1, husbandry, merchant_network, exotic_fauna | vache_chromee |
+| 1000 | 45.5 | 118.8 | — | 19 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | dindon_vitrail |
+| 8919 | 33.5 | 68.9 | — | 15.3 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | porc_phosphore |
+| 16838 | 40.1 | 110.9 | — | 18 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | canard_mercure |
+| 24757 | 35.1 | 104.8 | — | 19 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | lapin_opale |
+| 32676 | 60.4 | — | — | 19.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | ayam_cemani |
+| 40595 | 36.5 | — | — | 16 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | faisan_amherst |
+| 48514 | 42 | 115.3 | — | 16.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | lapin_opale |
+| 56433 | 34.3 | 70.8 | — | 14.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | poule_neon |
+| 64352 | 35.1 | 114.3 | — | 16 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | canard_mercure |
+| 72271 | 41.6 | 113.5 | — | 19.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | pigeon_argent |
+| 80190 | 34.5 | 80.6 | — | 17.3 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity | canard_mercure |
+| 88109 | 27.3 | — | — | 15 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | faisan_amherst |
 
 **industrial**
 
 | seed | first red | first blue | first purple | first parcel | research done (in order) | rarest owned |
 |---|---:|---:|---:|---:|---|---|
-| 1000 | — | — | — | 16.5 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 8919 | — | — | — | 15.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 16838 | — | — | — | 15.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 24757 | — | — | — | 16.5 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 32676 | — | — | — | 16.5 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 40595 | — | — | — | 18 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 48514 | — | — | — | 15.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 56433 | — | — | — | 16.5 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 64352 | — | — | — | 17.3 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 1000 | — | — | — | 20.3 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 8919 | — | — | — | 15 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 16838 | — | — | — | 12.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 24757 | — | — | — | 15.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 32676 | — | — | — | 15 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 40595 | — | — | — | 13.5 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 48514 | — | — | — | 13.5 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 56433 | — | — | — | 15.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 64352 | — | — | — | 15.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
 | 72271 | — | — | — | 16.5 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
 | 80190 | — | — | — | 15 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 88109 | — | — | — | 16.5 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 88109 | — | — | — | 15.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
 
 ## Mutation odds (catalog, research ×1, pity applied)
 
@@ -280,4 +280,4 @@ Expected breedings = mean number of breedings of that exact pair until the first
 - idle: none
 - casual: none
 - breeder: none
-- industrial: err.occupied×4
+- industrial: err.occupied×16

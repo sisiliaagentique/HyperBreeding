@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.7.0 — 2026-12-18
+
+### Added
+- Client orders, in a new "Commandes" tab of the Market:
+  - up to 3 open orders from 12 fictional clients (bakery, cheese shop,
+    hotel, fashion house, lab…), each asking for a quantity of one product;
+  - fixed reward above the market (×1.3 raw goods, ×1.6 processed
+    goods) and no market saturation, so they are the way out of crashed
+    prices;
+  - 3 in-game days to deliver from the warehouse; expired or declined
+    orders are replaced the next morning;
+  - first orders on day 2, only for goods the farm already makes; from day 3
+    at most one order at a time asks for something you don't make yet;
+  - reputation: every 5 delivered orders raise rewards by 3 % (up to +30 %).
+- The Market button shows how many orders are open, in green with a pulse
+  when one can be delivered now; delivering plays a bigger coin burst.
+- Balance bots (except the AFK one) deliver the orders they can.
+
+### Technical
+- Save schema 3: `orders`, `orderRng` (separate RNG stream, so orders never
+  change the rest of the simulation) and `stats.ordersDone`; schema-2 saves
+  migrate automatically.
+
 ## 0.6.1 — 2026-12-18
 
 ### Changed

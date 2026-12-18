@@ -4,7 +4,7 @@
  */
 import type { RngState } from "../core/rng";
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export type Dir = 0 | 1 | 2 | 3; // 0=E, 1=S, 2=W, 3=N
 
@@ -95,6 +95,17 @@ export interface AuctionState {
   resolved: boolean;
 }
 
+/** A client order: deliver qty × itemId from the warehouse before expiresTick for a fixed reward (no market saturation). */
+export interface Order {
+  id: string;
+  client: number; // index into the client name list
+  itemId: string;
+  qty: number;
+  reward: number;
+  createdTick: number;
+  expiresTick: number;
+}
+
 export interface EncyclopediaEntry {
   discovered: boolean;
   firstDiscoveryTick: number;
@@ -118,6 +129,7 @@ export interface GameStats {
   mutations: number;
   milestones: Record<string, number>; // name -> tick
   aidCount: number;
+  ordersDone: number;
 }
 
 export interface GameState {
@@ -144,4 +156,7 @@ export interface GameState {
   log: LogEntry[];
   nameCounter: number;
   lastDay: number;
+  orders: Order[];
+  /** separate stream so orders never shift the main simulation RNG (keeps balance runs comparable) */
+  orderRng: RngState;
 }

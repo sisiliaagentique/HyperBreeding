@@ -33,9 +33,18 @@ export interface UiHost {
   ghostInfo(): { ok: boolean; error?: string; params?: Record<string, string | number>; cost?: number } | null;
 }
 
+/** In-game duration (24 h per in-game day) for a tick count. */
+function gameDuration(ticks: number, ticksPerDay: number): string {
+  const hours = Math.max(0, Math.ceil((ticks / ticksPerDay) * 24));
+  const d = Math.floor(hours / 24);
+  const h = hours % 24;
+  return d > 0 ? `${d} j ${h} h` : `${h} h`;
+}
+
 export class UI {
   private panel: PanelId = null;
   private shopTab: "coop" | "merchant" | "auction" | "dock" = "coop";
+  private marketTab: "sell" | "orders" = "sell";
   private encFilter = { species: "", tier: "", found: false, sort: "rankDesc", q: "" };
   private encDetail: string | null = null;
   private buildCat: "enclosure" | "industry" | "logistics" = "enclosure";
@@ -61,10 +70,11 @@ export class UI {
     this.money = new MoneyTicker(Math.floor(sim.state.money));
     this.earnedAtDayStart = sim.state.stats.totalEarned;
     sim.events.on("earned", (e) => {
-      if (e.source !== "sale" && e.source !== "animal") return;
+      if (e.source !== "sale" && e.source !== "animal" && e.source !== "order") return;
       // market / animal sales are triggered from the DOM: burst from the clicked control
       const from = this.lastActionAt ?? { x: innerWidth / 2, y: innerHeight / 2 };
-      sfx("cash", { amount: e.amount });
+      sfx("cash", { amount: e.source === "order" ? e.amount * 3 : e.amount });
+      if (e.source === "order") sfx("discover", { delay: 0.12 });
       floatText(from.x, from.y - 10, `+${fmtNum(e.amount)} ¢`, "gain big");
       coinsToMoney(e.amount, from.x, from.y);
     });
@@ -321,6 +331,17 @@ export class UI {
       case "bid":
         this.result(sim.placeBid(Number(d.v)), "coin");
         break;
+      case "marketTab":
+        this.marketTab = d.id as typeof this.marketTab;
+        sfx("click");
+        this.renderPanel(true);
+        break;
+      case "deliverOrder":
+        this.result(sim.deliverOrder(d.id!), null);
+        break;
+      case "dismissOrder":
+        this.result(sim.dismissOrder(d.id!));
+        break;
       case "shopTab":
         this.shopTab = d.id as typeof this.shopTab;
         this.renderPanel(true);
@@ -522,6 +543,15 @@ export class UI {
   private renderHUD() {
     const sim = this.sim;
     const s = sim.state;
+    const ordersReady = s.orders.filter((o) => (s.inventory[o.itemId] ?? 0) >= o.qty).length;
+    const ob = document.querySelector<HTMLElement>("[data-orders-badge]");
+    if (ob) {
+      const txt = ordersReady > 0 ? String(ordersReady) : s.orders.length > 0 ? String(s.orders.length) : "";
+      ob.textContent = txt;
+      ob.classList.toggle("hidden", !txt);
+      ob.classList.toggle("ready", ordersReady > 0);
+      ob.title = ordersReady > 0 ? t("orders.badgeReady", { n: ordersReady }) : t("orders.badgeOpen", { n: s.orders.length });
+    }
     const hour = Math.floor(sim.clockHours);
     const min = Math.floor((sim.clockHours * 60) % 60);
     const time = `${String(hour).padStart(2, "0")}:${String(min).padStart(2, "0")}`;
@@ -589,7 +619,7 @@ export class UI {
         : `<button class="dk${store.tool === id && this.panel !== "build" ? " on" : ""}${id === "demolish" ? " red" : ""}" data-act="tool" data-id="${id}" title="${label}">${uiIcon(ic, 2)}<span class="dk-l">${label}</span></button>`;
     this.el("toolbar").innerHTML =
       `<div class="dk-group">${tools.map(toolBtn).join("")}</div><span class="dk-sep"></span><div class="dk-group">` +
-      panels.map(([id, ic, label, key]) => `<button class="dk${this.panel === id ? " on" : ""}" data-act="panel" data-id="${id}" title="${label}${key ? ` (${key})` : ""}">${uiIcon(ic, 2)}<span class="dk-l">${label}</span></button>`).join("") +
+      panels.map(([id, ic, label, key]) => `<button class="dk${this.panel === id ? " on" : ""}" data-act="panel" data-id="${id}" title="${label}${key ? ` (${key})` : ""}">${uiIcon(ic, 2)}<span class="dk-l">${label}</span>${id === "market" ? `<span class="dk-badge hidden" data-orders-badge></span>` : ""}</button>`).join("") +
       `</div>`;
   }
 
@@ -910,12 +940,48 @@ export class UI {
         </tr>`;
       })
       .join("");
+    const s = sim.state;
+    const ready = s.orders.filter((o) => (inv[o.itemId] ?? 0) >= o.qty).length;
+    const tabs = `<div class="tabs"><button class="${this.marketTab === "sell" ? "on" : ""}" data-act="marketTab" data-id="sell">${t("market.tabSell")}</button><button class="${this.marketTab === "orders" ? "on" : ""}" data-act="marketTab" data-id="orders">${t("market.tabOrders")}${s.orders.length ? ` (${ready}/${s.orders.length})` : ""}</button></div>`;
+    if (this.marketTab === "orders") return this.frame(t("market.title"), tabs + this.ordersBody(), `<span class="money-pill">${uiIcon("crate", 1)}<b class="num">${sim.inventoryUsed()}<small>/${sim.inventoryCapacity()}</small></b></span>`);
     return this.frame(
       t("market.title"),
-      `<p class="muted small">${t("market.explain")}</p>
+      `${tabs}<p class="muted small">${t("market.explain")}</p>
       <table class="market"><thead><tr><th></th><th>${t("market.item")}</th><th>${t("market.stock")}</th><th>${t("market.price")}</th><th>${t("market.ref")}</th><th>${t("market.trend")}</th><th>${t("market.sell")}</th></tr></thead><tbody>${rows}</tbody></table>`,
       `<span class="money-pill">${uiIcon("crate", 1)}<b class="num">${sim.inventoryUsed()}<small>/${sim.inventoryCapacity()}</small></b></span>`,
     );
+  }
+
+  private ordersBody(): string {
+    const sim = this.sim;
+    const s = sim.state;
+    const bal = sim.cat.balance.orders;
+    const lv = sim.reputationLevel();
+    const done = s.stats.ordersDone;
+    const inLevel = done - lv * bal.repPerLevel;
+    const rep = `<div class="rep">${uiIcon("rarity", 2)}<div><b>${t("orders.rep", { level: lv, bonus: Math.round(lv * bal.repBonus * 100) })}</b><br>${
+      lv >= bal.repMaxLevel ? `<small class="muted">${t("orders.repMax")}</small>` : `<small class="muted">${t("orders.repNext", { done: inLevel, need: bal.repPerLevel, next: lv + 1 })}</small> ${bar(inLevel / bal.repPerLevel, "grow")}`
+    }</div></div>`;
+    const day = Math.floor(s.tick / sim.ticksPerDay);
+    if (s.orders.length === 0) return `${rep}<p class="muted">${t(day < bal.firstDay ? "orders.first" : "orders.none")}</p>`;
+    const cards = s.orders.map((o) => {
+      const it = sim.cat.item(o.itemId);
+      const have = s.inventory[o.itemId] ?? 0;
+      const ok = have >= o.qty;
+      const left = o.expiresTick - s.tick;
+      const urgent = left < sim.ticksPerDay;
+      const market = sim.quote(o.itemId, o.qty);
+      return `<div class="ocard${ok ? " ready" : ""}">
+        <div class="oc-item">${itemIcon(o.itemId, 3)}<b class="num">×${o.qty}</b></div>
+        <div class="oc-info"><small class="muted">${esc(t(`order.client.${o.client}`))}</small><br><b>${t("orders.wants", { qty: o.qty, item: esc(it.name) })}</b>
+          <div class="oc-have">${bar(have / o.qty, ok ? "grow" : "")}<small>${t("orders.have", { have: Math.min(have, o.qty), qty: o.qty })}</small></div>
+          <small class="${urgent ? "warn" : "muted"}">⏱ ${t("orders.expires", { time: gameDuration(left, sim.ticksPerDay) })}</small></div>
+        <div class="oc-act"><div class="oc-reward"><span class="num">+${fmtNum(o.reward)} ¢</span><small class="muted">${t("orders.market", { money: fmtNum(market) })}</small></div>
+          <button class="primary${ok ? "" : " poor"}" data-act="deliverOrder" data-id="${o.id}"${ok ? "" : ` title="${t("err.orderMissing", { missing: o.qty - have })}"`}>${t("orders.deliver")}</button>
+          <button class="ghost small" data-act="dismissOrder" data-id="${o.id}">${t("orders.dismiss")}</button></div>
+      </div>`;
+    }).join("");
+    return `${rep}<p class="muted small">${t("orders.explain", { days: bal.durationDays })}</p>${cards}`;
   }
 
   private animalCardHTML(varietyId: string, price: number | null, action: string, extra = ""): string {

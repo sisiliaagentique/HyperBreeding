@@ -6,6 +6,8 @@
  */
 import type { Catalog } from "../core/catalog";
 import { SCHEMA_VERSION, type GameState } from "../simulation/state";
+import { createRng } from "../core/rng";
+import { ORDER_SEED } from "../simulation/sim";
 
 export interface KVStorage {
   getItem(key: string): string | null;
@@ -67,6 +69,15 @@ export const MIGRATIONS: Record<number, Migration> = {
     s.schemaVersion = 2;
     return s;
   },
+  2: (s) => {
+    // v2 → v3: client orders (own RNG stream) and the delivered-orders counter
+    s.orders ??= [];
+    s.orderRng ??= createRng((Number(s.seed) >>> 0) ^ ORDER_SEED);
+    s.stats ??= {};
+    s.stats.ordersDone ??= 0;
+    s.schemaVersion = 3;
+    return s;
+  },
 };
 
 export function migrate(raw: Record<string, any>): Record<string, any> {
@@ -106,6 +117,9 @@ export function validateState(s: any, cat: Catalog): GameState {
   for (const [item, q] of Object.entries<any>(s.inventory ?? {})) need(cat.items.has(item) && Number.isInteger(q) && q >= 0, `inventory ${item}`);
   for (const r of s.research ?? []) need(cat.research.has(r), `research ${r}`);
   for (const id of Object.keys(s.encyclopedia ?? {})) need(cat.varieties.has(id), `encyclopedia ${id}`);
+  need(Array.isArray(s.orders), "orders");
+  for (const o of s.orders) need(cat.items.has(o.itemId) && Number.isInteger(o.qty) && o.qty > 0 && Number.isFinite(o.reward), `order ${o.id}`);
+  need(s.orderRng && Number.isInteger(s.orderRng.s), "orderRng");
   for (const it of cat.items.keys()) s.market[it] ??= { drift: 1, saturation: 0, history: [cat.item(it).refPrice] };
   return s as GameState;
 }

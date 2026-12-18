@@ -306,3 +306,91 @@ describe("arrival dock (0.6.1)", () => {
     expect(sim.dockAnimals().some((a) => a.varietyId === "leghorn")).toBe(true);
   });
 });
+
+describe("client orders (0.7)", () => {
+  const day = (sim: ReturnType<typeof newSim>, n: number) => sim.tick(sim.ticksPerDay * n);
+
+  it("first orders arrive on day 2, only for goods the farm already makes, then top up every morning", () => {
+    const sim = newSim(3);
+    expect(sim.state.orders.length).toBe(0);
+    day(sim, 1);
+    const can = sim.producibleItems();
+    expect(sim.state.orders.length).toBe(Math.min(3, can.size));
+    for (const o of sim.state.orders) {
+      expect(can.has(o.itemId), o.itemId).toBe(true);
+      expect(o.reward).toBeGreaterThan(o.qty * cat.item(o.itemId).refPrice);
+    }
+    expect(new Set(sim.state.orders.map((o) => o.itemId)).size).toBe(sim.state.orders.length);
+  });
+
+  it("delivering takes the goods, pays the fixed reward without touching market saturation, and builds reputation", () => {
+    const sim = newSim(3);
+    day(sim, 1);
+    const o = sim.state.orders[0];
+    expect(sim.deliverOrder(o.id).ok).toBe(false);
+    sim.state.inventory[o.itemId] = o.qty + 2;
+    const sat = sim.state.market[o.itemId].saturation;
+    const money = sim.state.money;
+    const r = sim.deliverOrder(o.id);
+    expect(r.ok).toBe(true);
+    expect(sim.state.money - money).toBe(o.reward);
+    expect(sim.state.inventory[o.itemId]).toBe(2);
+    expect(sim.state.market[o.itemId].saturation).toBe(sat);
+    expect(sim.state.orders.some((x) => x.id === o.id)).toBe(false);
+    expect(sim.state.stats.ordersDone).toBe(1);
+    sim.state.stats.ordersDone = cat.balance.orders.repPerLevel * 2;
+    expect(sim.reputationLevel()).toBe(2);
+  });
+
+  it("orders expire after their deadline and are replaced; declining frees a slot", () => {
+    const sim = newSim(3);
+    day(sim, 1);
+    const first = sim.state.orders.map((o) => o.id);
+    expect(sim.dismissOrder(first[0]).ok).toBe(true);
+    expect(sim.state.orders.length).toBe(first.length - 1);
+    day(sim, cat.balance.orders.durationDays);
+    for (const id of first) expect(sim.state.orders.some((o) => o.id === id)).toBe(false);
+    // refilled: every good the farm makes (plus at most one it doesn't), up to the open count
+    expect(sim.state.orders.length).toBe(Math.min(cat.balance.orders.open, sim.producibleItems().size + 1));
+  });
+
+  it("never more than one open order for goods the farm cannot make yet", () => {
+    const sim = newSim(8);
+    for (let d = 0; d < 12; d++) {
+      sim.tick(sim.ticksPerDay);
+      const can = sim.producibleItems();
+      expect(sim.state.orders.filter((o) => !can.has(o.itemId)).length).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it("orders use their own RNG stream: the main simulation RNG is unchanged", () => {
+    const a = newSim(11);
+    const b = newSim(11);
+    b.state.orderRng = { s: 12345 } as typeof b.state.orderRng;
+    day(a, 4);
+    day(b, 4);
+    expect(a.state.rng).toEqual(b.state.rng);
+    expect(a.state.money).toBe(b.state.money);
+  });
+});
+
+describe("orders in saves (schema 3)", () => {
+  it("orders round-trip, and a schema-2 save gets an empty order list and its own order RNG", async () => {
+    const { serialize, deserialize, migrate, validateState } = await import("../src/persistence/save");
+    const sim = newSim(3);
+    sim.tick(sim.ticksPerDay * 2);
+    const back = deserialize(serialize(sim.state), cat);
+    expect(back.orders).toEqual(sim.state.orders);
+    expect(back.orderRng).toEqual(sim.state.orderRng);
+    const v2 = JSON.parse(JSON.stringify(sim.state));
+    delete v2.orders;
+    delete v2.orderRng;
+    delete v2.stats.ordersDone;
+    v2.schemaVersion = 2;
+    const up = validateState(migrate(v2), cat);
+    expect(up.schemaVersion).toBe(3);
+    expect(up.orders).toEqual([]);
+    expect(up.stats.ordersDone).toBe(0);
+    expect(Number.isInteger(up.orderRng.s)).toBe(true);
+  });
+});

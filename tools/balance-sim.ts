@@ -104,6 +104,8 @@ class Bot {
   collectAndSell() {
     const s = this.sim;
     s.collectAll();
+    // every active player fills the client orders it can (the AFK one never opens the Orders tab)
+    if (this.st.id !== "idle") for (const o of [...s.state.orders]) if ((s.state.inventory[o.itemId] ?? 0) >= o.qty) this.note(s.deliverOrder(o.id));
     for (const [item, qty] of Object.entries({ ...s.state.inventory })) {
       if (qty <= 0) continue;
       // sell while the marginal price is at least 70% of reference (like a sensible player)
@@ -407,6 +409,7 @@ function runOne(st: Strategy, seed: number) {
     breedings: sim.state.stats.breedings,
     mutations: sim.state.stats.mutations,
     aid: sim.state.stats.aidCount,
+    orders: sim.state.stats.ordersDone,
     lines: bot.lines,
     failures: bot.failures,
     itemsSold: sim.state.stats.itemsSold,
@@ -468,13 +471,13 @@ for (const d of checkpoints) {
   md.push(`| ${d} | ${STRATEGIES.map((st) => fmt(mean(results.filter((r) => r.strategy === st.id).map((r) => r.rows[d - 1].earnedToday)))).join(" | ")} |`);
 }
 md.push(``, `## End state (day ${DAYS}, mean)`, ``);
-md.push(`| strategy | money | animals | buildings | parcels | discovered /${cat.varieties.size} | research | breedings | mutations | aid | ms/day |`);
-md.push(`|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|`);
+md.push(`| strategy | money | animals | buildings | parcels | discovered /${cat.varieties.size} | research | breedings | mutations | orders | aid | ms/day |`);
+md.push(`|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|`);
 for (const st of STRATEGIES) {
   const rs = results.filter((r) => r.strategy === st.id);
   const f = (k: keyof DayRow) => fmt(mean(rs.map((r) => r.final[k])));
   md.push(
-    `| ${st.id} | ${f("money")} | ${f("animals")} | ${f("buildings")} | ${f("parcels")} | ${mean(rs.map((r) => r.final.discovered)).toFixed(1)} | ${f("research")} | ${fmt(mean(rs.map((r) => r.breedings)))} | ${mean(rs.map((r) => r.mutations)).toFixed(1)} | ${mean(rs.map((r) => r.aid)).toFixed(1)} | ${mean(rs.map((r) => r.msPerDay)).toFixed(2)} |`,
+    `| ${st.id} | ${f("money")} | ${f("animals")} | ${f("buildings")} | ${f("parcels")} | ${mean(rs.map((r) => r.final.discovered)).toFixed(1)} | ${f("research")} | ${fmt(mean(rs.map((r) => r.breedings)))} | ${mean(rs.map((r) => r.mutations)).toFixed(1)} | ${mean(rs.map((r) => r.orders)).toFixed(1)} | ${mean(rs.map((r) => r.aid)).toFixed(1)} | ${mean(rs.map((r) => r.msPerDay)).toFixed(2)} |`,
   );
 }
 md.push(``, `## Unlock / milestone days (per seed)`, ``);

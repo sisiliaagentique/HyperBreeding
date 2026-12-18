@@ -75,6 +75,16 @@ try {
   await shot(page, "06-rarity-guide");
   await panel(page, "market");
   await shot(page, "07-market");
+  // client orders: let a morning pass so the board fills, then give the stock for the first order
+  await page.evaluate(() => {
+    const hb = (window as any).hb;
+    hb.sim.tick(hb.sim.ticksPerDay);
+    const o = hb.sim.state.orders[0];
+    if (o) hb.sim.state.inventory[o.itemId] = (hb.sim.state.inventory[o.itemId] ?? 0) + o.qty;
+  });
+  await page.click('[data-act="marketTab"][data-id="orders"]');
+  await shot(page, "11-orders");
+  await page.click('[data-act="marketTab"][data-id="sell"]');
   await panel(page, "production");
   await shot(page, "08-production");
   await panel(page, "research");

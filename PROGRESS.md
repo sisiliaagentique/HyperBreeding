@@ -165,3 +165,10 @@ Commands run and observed results:
 
 - `npm test` 74 passed (new: dock → new pen, wrong-habitat animal stays, capacity respected); `npx tsc --noEmit` clean.
 - Played with real clicks (seed 3): bought 2 Prim'Holstein (dock 2/12), Construire → Enclos à bétail → placed it: both cows were in the pen right away, dock 0, message shown, no console errors.
+
+## 0.7 — client orders (2026-12-18)
+
+- `npx tsc --noEmit` clean; `npm test` 80 passed (6 new: arrival on day 2 with producible goods only, delivery pays the fixed reward without saturation, reputation level, expiry/decline/refill, at most one "discover" order, separate RNG stream, save round-trip and schema 2 → 3 migration).
+- `npm run balance -- --days 120 --seeds 12` run twice (~10 min each): see BALANCING iteration 14; rewards lowered after the first run.
+- Played with real clicks (seed 3): day 2 → 3 orders appeared, Market button showed "3"; Market → Commandes tab; collected eggs (29 in stock), the 23-egg card turned green and the badge showed a green "1"; Livrer → money 394 → 601 (+207, the shown reward), eggs 29 → 6, reputation 1/5, toast "Commande livrée". Seed 8: found a hens-only farm could get 3 orders it could not fill; capped "discover" orders at one and added a test.
+- `npm run screenshots`: new `11-orders`, smoke test passed, no console errors.

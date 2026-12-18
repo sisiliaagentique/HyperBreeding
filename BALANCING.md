@@ -110,3 +110,23 @@ first red median ≈ 38 days (was ≈ 40).
   the casual bot also buys pen animals that earn a little less (zebu, red
   deer). Not tuned further; if blue feels late in real play, raise
   `merchant.ownedSpeciesBias` (0.5) first.
+
+## Iteration 14 — 0.7: client orders (2026-12-18)
+
+Bots other than "idle" now deliver every order they can at each collect round.
+Orders use their own RNG stream, so they only change a run through the money
+and stock they move. `npm run balance -- --days 120 --seeds 12`, net worth on
+day 120:
+
+| | 0.6 (no orders) | orders ×1.5 / ×1.9, rep +5 %/level | orders ×1.3 / ×1.6, rep +3 %/level (kept) |
+|---|---:|---:|---:|
+| idle | 10,608 | 10,608 | 10,608 |
+| casual | 273,104 | 411,819 (+51 %) | 365,176 (+34 %) |
+| breeder | 61,365 | 59,972 | 61,307 |
+| industrial | 60,664 | 108,508 (+79 %) | 79,066 (+30 %) |
+
+Orders delivered by day 120 (kept settings): casual 185, industrial 40,
+breeder 6. Breeder blue on 9/12 seeds (same as 0.6). The first settings made
+orders worth more than the farm itself for an attentive player; the kept ones
+reward engagement by about a third and give the industrial strategy a way
+around saturated markets, which was the goal.

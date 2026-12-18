@@ -414,3 +414,20 @@ ul.bn { margin: 0; padding-left: 18px; }
   .fab .fab-label { display: none; }
 }
 .breeding .bar { width: 100%; height: 9px; }
+
+/* ── client orders (0.7) ── */
+button.dk { position: relative; }
+.dk-badge { position: absolute; top: -6px; right: -4px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: linear-gradient(#9aa6b4, #5e6a7a); border: 2px solid var(--ink); font: 13px/18px var(--display); color: #fff; text-align: center; box-shadow: 0 2px 0 rgba(0,0,0,.4); }
+.dk-badge.ready { background: linear-gradient(#9cf07a, #3fa83a); animation: beat 1.2s ease-in-out infinite; }
+.rep { display: flex; gap: 10px; align-items: center; padding: 8px 12px; margin: 0 0 8px; background: var(--well-2); border: 2px solid var(--ink); border-radius: 12px; }
+.rep .bar { width: 160px; height: 8px; vertical-align: middle; }
+.ocard { display: grid; grid-template-columns: 76px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; margin: 8px 0; background: var(--well-2); border: 2px solid var(--ink); border-radius: 14px; box-shadow: inset 5px 0 0 var(--line); }
+.ocard.ready { box-shadow: inset 5px 0 0 #5fcf4a, 0 0 0 2px rgba(95,207,74,.35); }
+.ocard .oc-item { position: relative; display: grid; place-items: center; width: 68px; height: 68px; background: rgba(0,0,0,.22); border-radius: 12px; }
+.ocard .oc-item b { position: absolute; right: -6px; bottom: -6px; font: 17px var(--display); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; color: #fff; }
+.ocard .oc-have { display: flex; gap: 8px; align-items: center; margin: 4px 0 2px; }
+.ocard .oc-have .bar, .ocard .oc-have .bar.grow { width: 120px; height: 8px; flex: none; }
+.ocard .oc-act { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.ocard .oc-reward { text-align: right; line-height: 1.1; }
+.ocard .oc-reward .num { display: block; font: 22px var(--display); color: #ffd65a; -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; }
+.ocard button.small { font-size: 12px; padding: 2px 10px; }

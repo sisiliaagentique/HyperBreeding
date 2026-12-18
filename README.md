@@ -11,6 +11,7 @@ processing machines. Mouse-driven, playable in the browser, interface in French.
 |---|---|
 | ![Industry line](screenshots/03-industry-line.png) | ![Encyclopedia](screenshots/05-encyclopedia-detail.png) |
 | ![0.4 species: turkeys, geese, horses, buffalo, yak, peafowl, emu, reindeer, lab species](screenshots/10-new-species.png) | ![Research](screenshots/09-research.png) |
+| ![Client orders](screenshots/11-orders.png) | |
 | ![Rarity guide](screenshots/06-rarity-guide.png) | ![Production](screenshots/08-production.png) |
 
 *Screenshots are captured automatically by `npm run screenshots` from a staged
@@ -46,6 +47,9 @@ npm run dev        # http://localhost:5178
   with its odds, watch the parents meet under a heart, and the baby appear
   between them and grow up (growth bar); pity counter, cooldowns, research
   multipliers.
+- **Client orders** — bakeries, hotels and labs order your goods at a fixed
+  premium that ignores market saturation; deliver in time to build reputation
+  and raise every future reward.
 - **One-tap economy** — round “Collecter” (C) and “Vendre” (V) buttons: collect
   every building, then sell the whole stock with the estimated total shown.
 - **Economy** — dynamic market with saturation and drift, coop shop, daily

@@ -16,6 +16,7 @@ import {
   type Dir,
   type GameState,
   type LogEntry,
+  type Order,
 } from "./state";
 
 export type Result<T = undefined> = { ok: true; value: T } | { ok: false; error: string; params?: Record<string, string | number> };
@@ -31,10 +32,15 @@ export const DIRS: [number, number][] = [
 
 export const MAX_DOCK = 12;
 
+/** Salt for the order RNG stream and number of client names (ui: order.client.N). */
+export const ORDER_SEED = 0x5bd1e995;
+export const ORDER_CLIENTS = 12;
+
 export interface SimEvents extends Record<string, unknown> {
   log: LogEntry;
   built: BuildingInstance;
   dockSettled: { enclosureId: string; n: number };
+  orderDone: { orderId: string; itemId: string; qty: number; reward: number };
   removed: string;
   animalAdded: AnimalInstance;
   animalRemoved: string;
@@ -45,7 +51,7 @@ export interface SimEvents extends Record<string, unknown> {
   tutorial: number;
   /** feedback-only events (rendering/audio); never needed to reproduce the state */
   collected: { buildingId: string; items: Record<string, number> };
-  earned: { amount: number; source: "sale" | "ship" | "animal" | "refund"; buildingId?: string; itemId?: string; qty?: number };
+  earned: { amount: number; source: "sale" | "ship" | "animal" | "refund" | "order"; buildingId?: string; itemId?: string; qty?: number };
   crafted: { buildingId: string; items: Record<string, number> };
   born: { animalId: string; enclosureId: string; mutation: boolean };
 }
@@ -122,10 +128,12 @@ export class Sim {
       nextAuctionTick: -1,
       pity: {},
       tutorialStep: 0,
-      stats: { totalEarned: 0, totalSpent: 0, itemsSold: {}, breedings: 0, mutations: 0, milestones: {}, aidCount: 0 },
+      stats: { totalEarned: 0, totalSpent: 0, itemsSold: {}, breedings: 0, mutations: 0, milestones: {}, aidCount: 0, ordersDone: 0 },
       log: [],
       nameCounter: 0,
       lastDay: 0,
+      orders: [],
+      orderRng: createRng(seed ^ ORDER_SEED),
     };
     for (const it of cat.items.values()) state.market[it.id] = newMarketEntry(it.refPrice);
     const sim = new Sim(cat, state);
@@ -237,6 +245,7 @@ export class Sim {
 
   private onNewDay() {
     const s = this.state;
+    this.stepOrders();
     // upkeep
     let cost = 0;
     for (const a of Object.values(s.animals)) {
@@ -907,6 +916,108 @@ export class Sim {
     this.state.stats.itemsSold[itemId] = (this.state.stats.itemsSold[itemId] ?? 0) + qty;
     this.milestone("firstSale");
     return ok(revenue);
+  }
+
+  // ───────────────────────────── client orders ─────────────────────────────
+
+  reputationLevel(): number {
+    const o = this.cat.balance.orders;
+    return Math.min(o.repMaxLevel, Math.floor(this.state.stats.ordersDone / o.repPerLevel));
+  }
+
+  /** Items the farm can make right now: products of placed animals + outputs of built machines. */
+  producibleItems(): Set<string> {
+    const out = new Set<string>();
+    for (const a of Object.values(this.state.animals)) {
+      if (a.enclosureId === null) continue;
+      for (const p of this.cat.speciesOf(a.varietyId).products) out.add(p.itemId);
+    }
+    for (const b of Object.values(this.state.buildings)) {
+      for (const rid of this.def(b).recipes ?? []) for (const o of this.cat.recipes.get(rid)?.outputs ?? []) out.add(o.itemId);
+    }
+    return out;
+  }
+
+  /** Expire old orders, then top up to the open count. Called each new day; public for tests and the UI. */
+  stepOrders() {
+    const s = this.state;
+    const bal = this.cat.balance.orders;
+    for (const o of s.orders.filter((x) => x.expiresTick <= s.tick)) {
+      this.log("warning", "log.orderExpired", { item: this.cat.item(o.itemId).name, qty: o.qty });
+    }
+    s.orders = s.orders.filter((x) => x.expiresTick > s.tick);
+    const day = Math.floor(s.tick / this.ticksPerDay);
+    if (day < bal.firstDay) return;
+    let added = 0;
+    while (s.orders.length < bal.open) {
+      const o = this.makeOrder();
+      if (!o) break;
+      s.orders.push(o);
+      added++;
+    }
+    if (added > 0) this.log("info", "log.newOrders", { n: added });
+  }
+
+  private makeOrder(): Order | null {
+    const s = this.state;
+    const bal = this.cat.balance.orders;
+    const r = s.orderRng;
+    const taken = new Set(s.orders.map((o) => o.itemId));
+    const can = this.producibleItems();
+    const known = [...can].filter((i) => !taken.has(i));
+    const discoverOpen = s.orders.filter((o) => !can.has(o.itemId)).length;
+    const discover = new Set<string>();
+    for (const sp of this.effects.species) for (const p of this.cat.sp(sp).products) if (!taken.has(p.itemId)) discover.add(p.itemId);
+    const day = Math.floor(s.tick / this.ticksPerDay);
+    // early days: only what the farm already makes; later, some orders point at species not owned yet
+    const allowDiscover = day >= bal.discoverFromDay;
+    // at most one order at a time for goods the farm cannot make yet
+    const mayDiscover = allowDiscover && discoverOpen < 1;
+    if (!mayDiscover && known.length === 0) return null;
+    const roll = next(r);
+    const pool = known.length > 0 && (!mayDiscover || roll >= bal.discoverChance) ? known : [...discover].sort();
+    if (pool.length === 0) return null;
+    const itemId = pool[int(r, 0, pool.length - 1)];
+    const item = this.cat.item(itemId);
+    const target = Math.min(bal.maxValue, bal.baseValue + bal.valuePerDay * day) * range(r, 0.7, 1.3);
+    const qty = Math.max(item.refPrice >= 100 ? 1 : 2, Math.min(80, Math.round(target / item.refPrice)));
+    const mult = (item.category === "processed" ? bal.processedBonus : bal.rawBonus) * (1 + bal.repBonus * this.reputationLevel());
+    return {
+      id: `o${s.tick}-${s.stats.ordersDone}-${s.orders.length}`,
+      client: int(r, 0, ORDER_CLIENTS - 1),
+      itemId,
+      qty,
+      reward: Math.round(qty * item.refPrice * mult),
+      createdTick: s.tick,
+      expiresTick: s.tick + bal.durationDays * this.ticksPerDay,
+    };
+  }
+
+  deliverOrder(id: string): Result<number> {
+    const s = this.state;
+    const o = s.orders.find((x) => x.id === id);
+    if (!o) return fail("err.unknown");
+    const have = s.inventory[o.itemId] ?? 0;
+    if (have < o.qty) return fail("err.orderMissing", { missing: o.qty - have });
+    const levelBefore = this.reputationLevel();
+    s.inventory[o.itemId] = have - o.qty;
+    if (s.inventory[o.itemId] === 0) delete s.inventory[o.itemId];
+    s.orders = s.orders.filter((x) => x !== o);
+    s.stats.ordersDone++;
+    this.earn(o.reward, { source: "order", itemId: o.itemId, qty: o.qty });
+    this.events.emit("orderDone", { orderId: o.id, itemId: o.itemId, qty: o.qty, reward: o.reward });
+    this.log("sale", "log.orderDone", { qty: o.qty, item: this.cat.item(o.itemId).name, reward: o.reward });
+    const lv = this.reputationLevel();
+    if (lv > levelBefore) this.log("research", "log.reputationUp", { level: lv, bonus: Math.round(lv * this.cat.balance.orders.repBonus * 100) });
+    return ok(o.reward);
+  }
+
+  /** Turn an order down; a new one comes the next morning. */
+  dismissOrder(id: string): Result {
+    const s = this.state;
+    if (!s.orders.some((x) => x.id === id)) return fail("err.unknown");
+    s.orders = s.orders.filter((x) => x.id !== id);
+    return ok(undefined);
   }
 
   /** What selling every stored resource right now would pay (saturation included). */
