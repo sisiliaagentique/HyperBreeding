@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.8.0 — 2026-12-18
+
+### Changed
+- Lists became game-style tile grids (several columns, two on phones):
+  - Animals (co-op, merchant, auction, arrival dock): each animal is a tile
+    with its sprite on a rarity-lit pedestal, its rarity, where it will
+    live, and a big price button;
+  - Market: one tile per stocked good (quantity, price and trend,
+    sparkline, 1 / 10 / All buttons), then a compact price board for the
+    rest instead of a 54-row table;
+  - Orders: one tile per order with the client on top;
+  - Production: machines as tiles with their picture, rate and status;
+  - Rarity guide: one tile per rank with discovered animals as sprites and
+    the others as silhouettes.
+- Opening another panel or tab starts it at the top.
+
+### Fixed
+- Order cards reused the `.ocard` class of the breeding outcome cards; they
+  now use their own tile styles.
+
 ## 0.7.0 — 2026-12-18
 
 ### Added

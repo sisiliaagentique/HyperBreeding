@@ -333,4 +333,11 @@ export const fr: Record<string, string> = {
   "log.orderExpired": "Commande expirée : {qty} × {item}.",
   "log.newOrders": "Nouvelles commandes de clients au marché ({n}).",
   "log.reputationUp": "Réputation niveau {level} : primes des commandes +{bonus} %.",
+  "market.processed": "Produit transformé",
+  "market.refShort": "réf. {ref} ¢",
+  "market.sat": "saturation {sat} %",
+  "market.sellAllShort": "Tout",
+  "market.emptyStock": "Entrepôt vide : collectez vos enclos pour avoir quelque chose à vendre.",
+  "market.board": "Cours du marché",
+  "rg.found": "{n}/{total} découvertes",
 };

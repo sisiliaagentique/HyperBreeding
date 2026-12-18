@@ -93,4 +93,11 @@ export const en: Record<string, string> = {
   "log.orderExpired": "Order expired: {qty} × {item}.",
   "log.newOrders": "New client orders at the market ({n}).",
   "log.reputationUp": "Reputation level {level}: order rewards +{bonus} %.",
+  "market.processed": "Processed good",
+  "market.refShort": "ref. {ref} ¢",
+  "market.sat": "saturation {sat} %",
+  "market.sellAllShort": "All",
+  "market.emptyStock": "Empty warehouse: collect your enclosures to have something to sell.",
+  "market.board": "Market prices",
+  "rg.found": "{n}/{total} discovered",
 };

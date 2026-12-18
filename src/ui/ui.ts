@@ -888,8 +888,13 @@ export class UI {
       case "rarity": html = this.rarityPanel(); break;
     }
     el.classList.remove("hidden");
+    // a different panel or tab starts at the top (morph keeps the scroll of the old one otherwise)
+    const view = `${this.panel}:${this.panel === "market" ? this.marketTab : this.panel === "animals" ? this.shopTab : ""}`;
+    const changed = el.dataset.view !== view;
     el.dataset.panel = this.panel;
+    el.dataset.view = view;
     morph(el, html);
+    if (changed) el.querySelector(".pbody")?.scrollTo(0, 0);
     void keepFocus;
   }
 
@@ -924,31 +929,46 @@ export class UI {
   private marketPanel(): string {
     const sim = this.sim;
     const inv = sim.state.inventory;
-    const rows = [...sim.cat.items.values()]
+    const s = sim.state;
+    const items = [...sim.cat.items.values()];
+    const trend = (id: string) => {
+      const ref = sim.cat.item(id).refPrice;
+      const pct = Math.round((sim.price(id) / ref - 1) * 100);
+      return `<small class="${pct >= 0 ? "up" : "down"}">${pct >= 0 ? "▲ +" : "▼ "}${pct} %</small>`;
+    };
+    // goods in the warehouse: one big tile each, most valuable stock first
+    const stocked = items.filter((it) => (inv[it.id] ?? 0) > 0).sort((a, b) => sim.quote(b.id, inv[b.id]) - sim.quote(a.id, inv[a.id]));
+    const tiles = stocked
       .map((it) => {
-        const have = inv[it.id] ?? 0;
-        const m = sim.state.market[it.id];
-        const p = sim.price(it.id);
-        const pct = Math.round((p / it.refPrice - 1) * 100);
+        const have = inv[it.id];
+        const m = s.market[it.id];
         const sat = Math.round(m.saturation * 100);
-        return `<tr class="${have ? "" : "dim"}">
-          <td>${itemIcon(it.id, 2)}</td><td>${esc(it.name)}${sat > 5 ? `<br><small class="muted">saturation ${sat} %</small>` : ""}</td><td class="num">${have}</td>
-          <td class="num"><b>${fmtNum(p, 1)}</b> <small class="${pct >= 0 ? "up" : "down"}">${pct >= 0 ? "+" : ""}${pct} %</small></td>
-          <td class="num muted">${it.refPrice}</td>
-          <td>${sparkline(m.history, it.refPrice)}</td>
-          <td class="sellc">${have ? `<button data-act="sell" data-item="${it.id}" data-qty="1">1</button><button data-act="sell" data-item="${it.id}" data-qty="10">10</button><button class="primary" data-act="sell" data-item="${it.id}" data-qty="${have}">${t("market.sellAll", { total: fmtNum(sim.quote(it.id, have)) })}</button>` : ""}</td>
-        </tr>`;
+        return `<div class="tile item">
+          <div class="tile-art">${itemIcon(it.id, 4)}<b class="tile-qty num">×${fmtNum(have)}</b>${it.category === "processed" ? `<span class="tile-tag" title="${t("market.processed")}">⚙</span>` : ""}</div>
+          <div class="tile-body"><b class="tile-name">${esc(it.name)}</b>
+            <span class="tile-price"><b class="num">${fmtNum(sim.price(it.id), 1)} ¢</b> ${trend(it.id)}</span>
+            ${sparkline(m.history, it.refPrice, 140, 24)}
+            <small class="muted">${t("market.refShort", { ref: it.refPrice })}${sat > 5 ? ` · ${t("market.sat", { sat })}` : ""}</small></div>
+          <div class="tile-foot"><div class="sellrow"><button data-act="sell" data-item="${it.id}" data-qty="1">1</button><button data-act="sell" data-item="${it.id}" data-qty="10"${have < 10 ? " disabled" : ""}>10</button></div>
+            <button class="primary price" data-act="sell" data-item="${it.id}" data-qty="${have}">${t("market.sellAllShort")} · ${uiIcon("coin", 1)} ${fmtNum(sim.quote(it.id, have))}</button></div>
+        </div>`;
       })
       .join("");
-    const s = sim.state;
+    // everything else: a compact price board
+    const board = items
+      .filter((it) => !(inv[it.id] > 0))
+      .map((it) => `<div class="pchip" title="${esc(it.name)}">${itemIcon(it.id, 2)}<span class="pn">${esc(it.name)}</span><b class="num">${fmtNum(sim.price(it.id), 1)}</b>${trend(it.id)}</div>`)
+      .join("");
     const ready = s.orders.filter((o) => (inv[o.itemId] ?? 0) >= o.qty).length;
     const tabs = `<div class="tabs"><button class="${this.marketTab === "sell" ? "on" : ""}" data-act="marketTab" data-id="sell">${t("market.tabSell")}</button><button class="${this.marketTab === "orders" ? "on" : ""}" data-act="marketTab" data-id="orders">${t("market.tabOrders")}${s.orders.length ? ` (${ready}/${s.orders.length})` : ""}</button></div>`;
-    if (this.marketTab === "orders") return this.frame(t("market.title"), tabs + this.ordersBody(), `<span class="money-pill">${uiIcon("crate", 1)}<b class="num">${sim.inventoryUsed()}<small>/${sim.inventoryCapacity()}</small></b></span>`);
+    const pill = `<span class="money-pill">${uiIcon("crate", 1)}<b class="num">${sim.inventoryUsed()}<small>/${sim.inventoryCapacity()}</small></b></span>`;
+    if (this.marketTab === "orders") return this.frame(t("market.title"), tabs + this.ordersBody(), pill);
     return this.frame(
       t("market.title"),
       `${tabs}<p class="muted small">${t("market.explain")}</p>
-      <table class="market"><thead><tr><th></th><th>${t("market.item")}</th><th>${t("market.stock")}</th><th>${t("market.price")}</th><th>${t("market.ref")}</th><th>${t("market.trend")}</th><th>${t("market.sell")}</th></tr></thead><tbody>${rows}</tbody></table>`,
-      `<span class="money-pill">${uiIcon("crate", 1)}<b class="num">${sim.inventoryUsed()}<small>/${sim.inventoryCapacity()}</small></b></span>`,
+      ${tiles ? `<div class="tgrid">${tiles}</div>` : `<p class="empty-note">${uiIcon("crate", 2)} ${t("market.emptyStock")}</p>`}
+      <div class="sub">${t("market.board")}</div><div class="pboard">${board}</div>`,
+      pill,
     );
   }
 
@@ -971,28 +991,29 @@ export class UI {
       const left = o.expiresTick - s.tick;
       const urgent = left < sim.ticksPerDay;
       const market = sim.quote(o.itemId, o.qty);
-      return `<div class="ocard${ok ? " ready" : ""}">
-        <div class="oc-item">${itemIcon(o.itemId, 3)}<b class="num">×${o.qty}</b></div>
-        <div class="oc-info"><small class="muted">${esc(t(`order.client.${o.client}`))}</small><br><b>${t("orders.wants", { qty: o.qty, item: esc(it.name) })}</b>
+      return `<div class="tile order${ok ? " ready" : ""}">
+        <div class="tile-art">${itemIcon(o.itemId, 4)}<b class="tile-qty num">×${o.qty}</b><span class="tile-client">${esc(t(`order.client.${o.client}`))}</span></div>
+        <div class="tile-body"><b class="tile-name">${t("orders.wants", { qty: o.qty, item: esc(it.name) })}</b>
           <div class="oc-have">${bar(have / o.qty, ok ? "grow" : "")}<small>${t("orders.have", { have: Math.min(have, o.qty), qty: o.qty })}</small></div>
-          <small class="${urgent ? "warn" : "muted"}">⏱ ${t("orders.expires", { time: gameDuration(left, sim.ticksPerDay) })}</small></div>
-        <div class="oc-act"><div class="oc-reward"><span class="num">+${fmtNum(o.reward)} ¢</span><small class="muted">${t("orders.market", { money: fmtNum(market) })}</small></div>
-          <button class="primary${ok ? "" : " poor"}" data-act="deliverOrder" data-id="${o.id}"${ok ? "" : ` title="${t("err.orderMissing", { missing: o.qty - have })}"`}>${t("orders.deliver")}</button>
-          <button class="ghost small" data-act="dismissOrder" data-id="${o.id}">${t("orders.dismiss")}</button></div>
+          <small class="${urgent ? "warn" : "muted"}">⏱ ${t("orders.expires", { time: gameDuration(left, sim.ticksPerDay) })}</small>
+          <div class="oc-reward"><span class="num">+${fmtNum(o.reward)} ¢</span><small class="muted">${t("orders.market", { money: fmtNum(market) })}</small></div></div>
+        <div class="tile-foot"><button class="primary price${ok ? "" : " poor"}" data-act="deliverOrder" data-id="${o.id}"${ok ? "" : ` title="${t("err.orderMissing", { missing: o.qty - have })}"`}>${t("orders.deliver")}</button>
+          <button class="link small" data-act="dismissOrder" data-id="${o.id}">${t("orders.dismiss")}</button></div>
       </div>`;
     }).join("");
-    return `${rep}<p class="muted small">${t("orders.explain", { days: bal.durationDays })}</p>${cards}`;
+    return `${rep}<p class="muted small">${t("orders.explain", { days: bal.durationDays })}</p><div class="tgrid orders">${cards}</div>`;
   }
 
   private animalCardHTML(varietyId: string, price: number | null, action: string, extra = ""): string {
     const v = this.sim.cat.variety(varietyId);
     const sp = this.sim.cat.sp(v.speciesId);
     const home = this.sim.findHome(varietyId);
-    return `<div class="acard tier-${v.tier}">
-      ${spriteHTML(varietyId, 4)}
-      <div class="info"><b>${esc(v.displayName)}</b><br><small>${esc(sp.commonName)}${v.isFictional ? " · ⚗ fictif" : ""}</small><br>${rarityBadge(v, true)}
-      <br><small class="${home ? "muted" : "warn"}">${home ? `→ ${esc(this.sim.def(home).name)}` : `→ ${t("shop.dock")}`}</small></div>
-      <div class="buy">${price !== null ? action : ""}${extra}</div></div>`;
+    // game-shop tile: sprite on a rarity-lit pedestal, name, species, destination, big action at the bottom
+    return `<div class="tile tier-${v.tier}">
+      <div class="tile-art">${spriteHTML(varietyId, 5)}<span class="tile-rank">${rarityBadge(v)}</span>${v.isFictional ? `<span class="tile-tag" title="fictif">⚗</span>` : ""}</div>
+      <div class="tile-body"><b class="tile-name">${esc(v.displayName)}</b><small class="muted">${esc(sp.commonName)} · ${t("insp.rank", { rank: v.rank })}</small>
+      <small class="tile-home ${home ? "" : "warn"}">${uiIcon(home ? "parcel" : "crate", 1)} ${home ? esc(this.sim.def(home).name) : t("shop.dock")}</small></div>
+      <div class="tile-foot">${price !== null ? action : ""}${extra}</div></div>`;
   }
 
   private animalsPanel(): string {
@@ -1002,18 +1023,18 @@ export class UI {
       .join("");
     let body = "";
     if (this.shopTab === "coop") {
-      body = `<p class="muted small">${t("shop.coopInfo")}</p>` +
+      body = `<p class="muted small">${t("shop.coopInfo")}</p><div class="tgrid">` +
         sim.cat.balance.coop.stock.map((id) => {
           const price = sim.coopPrice(id);
-          return this.animalCardHTML(id, price, `<button class="primary ${sim.state.money < price ? "poor" : ""}" data-act="buyCoop" data-id="${id}">${t("shop.buy", { price: fmtNum(price) })}</button>`);
-        }).join("");
+          return this.animalCardHTML(id, price, `<button class="primary price ${sim.state.money < price ? "poor" : ""}" data-act="buyCoop" data-id="${id}">${uiIcon("coin", 1)} ${fmtNum(price)}</button>`);
+        }).join("") + `</div>`;
     } else if (this.shopTab === "merchant") {
       const odds = sim.merchantTierOdds();
       const oddsTxt = RARITY_TIERS.filter((tr) => odds[tr] > 0).map((tr) => `<span class="tier-${tr}-text">${TIER_STYLES[tr].symbol} ${fmtPct(odds[tr])}</span>`).join(" · ");
-      body = `<p class="muted small">${t("shop.merchantInfo", { secs: secs(sim.state.merchant.nextRefreshTick - sim.state.tick, sim.tps), odds: oddsTxt })}</p>` +
+      body = `<p class="muted small">${t("shop.merchantInfo", { secs: secs(sim.state.merchant.nextRefreshTick - sim.state.tick, sim.tps), odds: oddsTxt })}</p><div class="tgrid">` +
         sim.state.merchant.offers.map((o, i) =>
-          this.animalCardHTML(o.varietyId, o.price, o.sold ? `<span class="muted">${t("shop.sold")}</span>` : `<button class="primary ${sim.state.money < o.price ? "poor" : ""}" data-act="buyOffer" data-i="${i}">${t("shop.buy", { price: fmtNum(o.price) })}</button>`),
-        ).join("");
+          this.animalCardHTML(o.varietyId, o.price, o.sold ? `<span class="tile-sold">${t("shop.sold")}</span>` : `<button class="primary price ${sim.state.money < o.price ? "poor" : ""}" data-act="buyOffer" data-i="${i}">${uiIcon("coin", 1)} ${fmtNum(o.price)}</button>`),
+        ).join("") + `</div>`;
     } else if (this.shopTab === "auction") {
       const au = sim.state.auction;
       if (!sim.effects.auctions) body = `<p class="muted">${t("shop.auctionLocked")}</p>`;
@@ -1022,21 +1043,21 @@ export class UI {
         const min = sim.minNextBid();
         const hist = au.history.slice().reverse().map((h) => `<li>${h.who === "player" ? `<b>${t("shop.you")}</b>` : esc(h.who)} : ${fmtMoney(h.amount)}</li>`).join("");
         const leader = au.leader === "player" ? `<b class="up">${t("shop.you")}</b>` : esc(au.leader ?? "—");
-        body = `<p class="muted small">${t("shop.auctionInfo")}</p>` +
+        body = `<p class="muted small">${t("shop.auctionInfo")}</p><div class="auction-wrap">` +
           this.animalCardHTML(au.varietyId, au.currentBid, `<div class="auction"><div>${t("shop.currentBid")} : <b>${fmtMoney(au.currentBid)}</b></div><div>${t("shop.leader")} : ${leader}</div><div>${t("shop.timeLeft")} : <b>${secs(au.endTick - sim.state.tick, sim.tps)} s</b> · ${t("shop.bidders", { n: au.bidders.length })}</div>
             ${au.leader !== "player" ? `<button class="primary ${sim.state.money < min ? "poor" : ""}" data-act="bid" data-v="${min}">${t("shop.bid", { price: fmtNum(min) })}</button>` : ""}</div>`) +
-          `<ul class="hist">${hist}</ul>`;
+          `<ul class="hist">${hist}</ul></div>`;
       }
     } else {
       const dock = sim.dockAnimals();
       body = `<p class="muted small">${t("shop.dockInfo")}</p>` +
         (dock.length
-          ? dock.map((a) => {
+          ? `<div class="tgrid">` + dock.map((a) => {
               const sp = sim.cat.speciesOf(a.varietyId);
               const homes = Object.values(sim.state.buildings).filter((b) => sim.def(b).kind === "enclosure" && sim.def(b).habitat === sp.habitat);
               const opts = homes.map((b) => `<option value="${b.id}">${esc(sim.def(b).name)} (${sim.usedSlots(b.id)}/${sim.capacityOf(b)})</option>`).join("");
-              return this.animalCardHTML(a.varietyId, 0, `<div class="move">${opts ? `<select>${opts}</select><button data-act="placeDock" data-id="${a.id}">${t("shop.place")}</button>` : `<small class="warn">${t("err.wrongHabitat")}</small>`}<button data-act="sellAnimal" data-id="${a.id}">${t("insp.sell", { price: fmtNum(sim.animalSellPrice(a)) })}</button></div>`);
-            }).join("")
+              return this.animalCardHTML(a.varietyId, 0, `<div class="move">${opts ? `<select>${opts}</select><button class="primary" data-act="placeDock" data-id="${a.id}">${t("shop.place")}</button>` : `<small class="warn">${t("err.wrongHabitat")}</small>`}<button data-act="sellAnimal" data-id="${a.id}">${t("insp.sell", { price: fmtNum(sim.animalSellPrice(a)) })}</button></div>`);
+            }).join("") + `</div>`
           : `<p class="muted">${t("insp.empty")}</p>`);
     }
     return this.frame(t("shop.title"), `<div class="tabs">${tabs}</div>${body}`, this.moneyPill());
@@ -1154,7 +1175,12 @@ export class UI {
     const mrows = machines
       .map((b) => {
         const def = sim.def(b);
-        return `<tr><td><a data-act="selectBuilding" data-id="${b.id}">${esc(def.name)}</a></td><td>${b.recipeId ? esc(sim.cat.recipe(b.recipeId).name) : "—"}</td><td>${this.statusLabel(b.status)}</td><td class="num">${sim.ratePerMinute(b)}/min</td><td>${this.bufferList(def.kind === "machine" ? b.input : b.buffer)}</td></tr>`;
+        const bad = ["outputFull", "blocked", "noOutput", "noEnclosure", "wrongInput", "noInput"].includes(b.status);
+        const img = `<img class="bimg" src="assets/sprites/buildings/${def.id}.png" style="width:${Math.min(88, def.w * 16 * 2)}px">`;
+        return `<button class="tile machine${bad ? " bad" : ""}" data-act="selectBuilding" data-id="${b.id}">
+          <div class="tile-art">${img}<span class="tile-rate num">${sim.ratePerMinute(b)}/min</span></div>
+          <div class="tile-body"><b class="tile-name">${esc(def.name)}</b><small class="muted">${b.recipeId ? esc(sim.cat.recipe(b.recipeId).name) : "—"}</small>
+            <span>${this.statusLabel(b.status)}</span><div class="tile-buf">${this.bufferList(def.kind === "machine" ? b.input : b.buffer)}</div></div></button>`;
       })
       .join("");
     const convs = Object.values(sim.state.buildings).filter((b) => b.type === "conveyor");
@@ -1175,7 +1201,7 @@ export class UI {
       `<div class="sub">${t("prod.rates")}</div><div>${rateHtml}</div>
        <div class="sub">${t("prod.bottlenecks")}</div><ul class="bn">${full}${bottlenecks || (full ? "" : `<li class="muted">${t("prod.none")}</li>`)}</ul>
        <div class="sub">${t("prod.logistics")}</div><div>${t("prod.conveyors", { n: convs.length, moving, blocked })}</div>
-       <div class="sub">${t("prod.machines")}</div><table class="prod"><tbody>${mrows || `<tr><td class="muted">${t("prod.none")}</td></tr>`}</tbody></table>`,
+       <div class="sub">${t("prod.machines")}</div>${mrows ? `<div class="tgrid">${mrows}</div>` : `<p class="muted">${t("prod.none")}</p>`}`,
     );
   }
 
@@ -1204,15 +1230,20 @@ export class UI {
     for (let rank = 20; rank >= 1; rank--) {
       const r = rarityFromRank(rank);
       const vs = sim.cat.varietiesByRank.filter((v) => v.rank === rank);
-      const examples = vs.map((v) => (sim.state.encyclopedia[v.id]?.discovered ? esc(v.displayName) : v.secret ? "✦?" : "???")).join(", ");
-      ladder.push(`<div class="rung tier-${r.tier}"><span class="rk">${rank}</span>${rarityBadge({ ...r, rank }, true)}<span class="ex">${examples}</span></div>`);
+      const found = vs.filter((v) => sim.state.encyclopedia[v.id]?.discovered);
+      // show discovered ones first as sprites, the rest as silhouettes (secrets stay hidden)
+      const shown = [...found, ...vs.filter((v) => !found.includes(v) && !v.secret)].slice(0, 6);
+      const minis = shown.map((v) => `<span title="${found.includes(v) ? esc(v.displayName) : "???"}">${spriteHTML(v.id, 2, { silhouette: !found.includes(v) })}</span>`).join("");
+      ladder.push(`<div class="tile rank tier-${r.tier}"><div class="rk-head"><b class="rk num">${rank}</b>${rarityBadge({ ...r, rank })}</div>
+        <div class="rk-minis">${minis || `<small class="muted">—</small>`}</div>
+        <small class="muted">${t("rg.found", { n: found.length, total: vs.length })}</small></div>`);
     }
     const tiers = (RARITY_TIERS as readonly RarityTier[]).map((tr) => `<span class="tier-${tr}-text">${TIER_STYLES[tr].symbol} ${t(`tier.${tr}`)}</span>`).join(" &lt; ");
     return this.frame(
       t("rg.title"),
       `<p>${t("rg.text")}</p><p class="big">${tiers}</p>
        <p class="example">${rarityBadge({ tier: "red", stars: 5, rank: 10 }, true)} <b>&lt;</b> ${rarityBadge({ tier: "blue", stars: 1, rank: 11 }, true)}</p>
-       <div class="ladder">${ladder.join("")}</div>`,
+       <div class="tgrid ranks">${ladder.join("")}</div>`,
     );
   }
 }

@@ -172,3 +172,9 @@ Commands run and observed results:
 - `npm run balance -- --days 120 --seeds 12` run twice (~10 min each): see BALANCING iteration 14; rewards lowered after the first run.
 - Played with real clicks (seed 3): day 2 → 3 orders appeared, Market button showed "3"; Market → Commandes tab; collected eggs (29 in stock), the 23-egg card turned green and the badge showed a green "1"; Livrer → money 394 → 601 (+207, the shown reward), eggs 29 → 6, reputation 1/5, toast "Commande livrée". Seed 8: found a hens-only farm could get 3 orders it could not fill; capped "discover" orders at one and added a test.
 - `npm run screenshots`: new `11-orders`, smoke test passed, no console errors.
+
+## 0.8 — tile grids instead of single-column lists (2026-12-18)
+
+- `npx tsc --noEmit` clean; `npm test` 80 passed; `npm run build` OK; `npm run screenshots` OK, smoke test passed, no console errors.
+- Checked in the browser pane: Animals co-op (6 tiles, 5 per row at 800 px), arrival dock (Placer by real click moved the cow into the pen, dock 3 → 2), Market (stock tiles + price board), Orders (ready tile in green), Production machines, Rarity guide (20 rank tiles); at 420 px wide the grids drop to 2 columns.
+- Found while checking: panels kept the previous panel's scroll position (Market opened half-way down); now reset when the panel or tab changes.
