@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 — 2026-12-18
+
+### Changed
+- Building an enclosure moves the animals waiting on the arrival dock that
+  live in that habitat into it (oldest first, up to its capacity), with a
+  message saying how many moved.
+
 ## 0.6.0 — 2026-12-18
 
 ### Added

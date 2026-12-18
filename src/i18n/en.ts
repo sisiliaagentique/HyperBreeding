@@ -58,4 +58,6 @@ export const en: Record<string, string> = {
   "insp.babyIn": "baby in {secs} s",
   "born.baby": "Baby!",
   "born.mutation": "Mutation!",
+  "log.dockSettled": "{n} animals from the arrival dock moved into the new enclosure ({building}).",
+  "log.dockSettledOne": "One animal from the arrival dock moved into the new enclosure ({building}).",
 };

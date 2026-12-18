@@ -288,3 +288,21 @@ describe("content 0.6", () => {
     for (const sp of NEW.filter((s) => cat.species.get(s)!.habitat === "coop")) expect(perSlot(sp), sp).toBeLessThanOrEqual(best * 1.05);
   });
 });
+
+describe("arrival dock (0.6.1)", () => {
+  it("a new enclosure takes the waiting dock animals of its habitat, up to its capacity", () => {
+    const sim = rich(newSim());
+    const add = (v: string) => (sim as unknown as { addAnimal: (...a: unknown[]) => unknown }).addAnimal(v, null, "coop", null, true);
+    for (let i = 0; i < 9; i++) add("holstein");
+    add("leghorn"); // coop species: must stay on the dock
+    expect(sim.dockAnimals().length).toBe(10);
+    const o = origin(sim);
+    const b = sim.build("pen", o.x + 1, o.y + 1);
+    if (!b.ok) throw new Error(b.error);
+    const cap = sim.capacityOf(b.value);
+    expect(sim.animalsIn(b.value.id).length).toBe(Math.min(9, cap));
+    expect(sim.animalsIn(b.value.id).every((a) => cat.speciesOf(a.varietyId).habitat === "pen")).toBe(true);
+    expect(sim.dockAnimals().length).toBe(10 - Math.min(9, cap));
+    expect(sim.dockAnimals().some((a) => a.varietyId === "leghorn")).toBe(true);
+  });
+});

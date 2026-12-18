@@ -34,6 +34,7 @@ export const MAX_DOCK = 12;
 export interface SimEvents extends Record<string, unknown> {
   log: LogEntry;
   built: BuildingInstance;
+  dockSettled: { enclosureId: string; n: number };
   removed: string;
   animalAdded: AnimalInstance;
   animalRemoved: string;
@@ -472,7 +473,25 @@ export class Sim {
     this.spend(def.cost);
     if (def.kind === "enclosure" && type !== "coop") this.milestone("builtEnclosure");
     if (def.kind === "conveyor" || def.kind === "collector") this.milestone("firstAutomation");
+    if (def.kind === "enclosure") this.settleDock(placed.value.id);
     return placed;
+  }
+
+  /** Moves waiting dock animals that live in this enclosure's habitat into it, oldest first, until it is full. */
+  settleDock(enclosureId: string): number {
+    const b = this.state.buildings[enclosureId];
+    if (!b || this.def(b).kind !== "enclosure") return 0;
+    let moved = 0;
+    for (const a of this.dockAnimals()) {
+      if (this.usedSlots(b.id) >= this.capacityOf(b)) break;
+      if (this.cat.speciesOf(a.varietyId).habitat !== this.def(b).habitat) continue;
+      if (this.moveAnimal(a.id, b.id).ok) moved++;
+    }
+    if (moved > 0) {
+      this.log("info", moved === 1 ? "log.dockSettledOne" : "log.dockSettled", { n: moved, building: this.def(b).name });
+      this.events.emit("dockSettled", { enclosureId, n: moved });
+    }
+    return moved;
   }
 
   demolish(id: string): Result<number> {

@@ -160,3 +160,8 @@ Commands run and observed results:
 - `npm run balance -- --days 120 --seeds 12` (~10 min): see BALANCING iteration 13.
 - Played with real clicks (seed 5): merchant offered a Mondain pigeon, bought it (3000 → 2918), it produced feathers and manure; researched Mini-élevage from the Research panel (2902 → 1802), bought a Carnica bee from the merchant, it produced honey and beeswax; Collecter then Vendre sold the whole stock with no dialog (1079 → 1292, stock 0). Collection counter shows /196. No console errors.
 - Seen while playing: the starting coop fills to 40/40 in a few in-game days, after which nothing more is produced until you collect (existing behaviour, shown by the red "!" badge).
+
+## 0.6.1 — dock animals settle into a new enclosure (2026-12-18)
+
+- `npm test` 74 passed (new: dock → new pen, wrong-habitat animal stays, capacity respected); `npx tsc --noEmit` clean.
+- Played with real clicks (seed 3): bought 2 Prim'Holstein (dock 2/12), Construire → Enclos à bétail → placed it: both cows were in the pen right away, dock 0, message shown, no console errors.

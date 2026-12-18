@@ -86,6 +86,8 @@ export const fr: Record<string, string> = {
   "err.nothingToLoad": "Rien à charger depuis le stock.",
 
   // log
+  "log.dockSettled": "{n} animaux du quai d'arrivée se sont installés dans le nouvel enclos ({building}).",
+  "log.dockSettledOne": "Un animal du quai d'arrivée s'est installé dans le nouvel enclos ({building}).",
   "log.welcome": "Bienvenue sur l'exploitation. Les poules pondent déjà : collectez les œufs.",
   "log.upkeepPaid": "Entretien quotidien payé : {cost} ¢.",
   "log.upkeepFailed": "Entretien impayé ({cost} ¢) : animaux affamés, production ralentie.",
