@@ -329,7 +329,14 @@
   "settings": 14,
   "collect": 15,
   "save": 16,
-  "dock": 17
+  "dock": 17,
+  "shelves": 18,
+  "fence": 19,
+  "dna": 20,
+  "boost": 21,
+  "speed": 22,
+  "gavel": 23,
+  "hourglass": 24
  },
  "decorCount": 11,
  "tree": {

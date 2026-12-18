@@ -485,3 +485,15 @@ button.tile.machine { padding: 0; text-align: inherit; color: inherit; font: inh
 .tile.rank .rk-head { display: flex; align-items: center; gap: 8px; }
 .tile.rank .rk { font: 24px var(--display); color: var(--tc); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; }
 .tile.rank .rk-minis { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-height: 34px; align-items: center; }
+/* research cards with pictures (0.8.1) */
+.rcard { padding: 0 0 10px; overflow: hidden; }
+.rcard > b, .rcard > p, .rcard > small { padding: 0 12px; }
+.rcard > button, .rcard > .badge { margin: 4px 12px 0; }
+.rc-art { position: relative; height: 92px; display: flex; justify-content: center; align-items: flex-end; gap: 6px; padding-bottom: 14px; margin-bottom: 4px; background: radial-gradient(circle at 50% 80%, rgba(243,205,76,.22), transparent 62%), linear-gradient(#3d4a5e, #252d3a); border-bottom: 3px solid var(--ink); }
+.rc-art::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 9px; height: 10px; border-radius: 50%; background: rgba(0,0,0,.32); }
+.rc-art > * { position: relative; z-index: 1; }
+.rc-art .bimg { image-rendering: pixelated; }
+.rc-art .bimg.conv { width: 48px; height: 48px; background: url(/assets/sprites/conveyor.png) 0 0 / 192px 48px; image-rendering: pixelated; display: block; }
+.rcard.done .rc-art { background: radial-gradient(circle at 50% 80%, rgba(127,217,87,.3), transparent 62%), linear-gradient(#3b5a3e, #253a2a); }
+.rcard.locked .rc-art > * { filter: grayscale(1) brightness(.6); }
+.rc-check { position: absolute; top: 6px; right: 8px; z-index: 2; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--good); color: var(--ink); font-weight: 900; border: 2px solid var(--ink); }

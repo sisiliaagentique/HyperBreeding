@@ -1073,6 +1073,7 @@ export class UI {
         const missing = r.prerequisites.filter((p) => !sim.state.research.includes(p));
         const state = done ? "done" : missing.length ? "locked" : can.ok ? "ready" : "poor";
         return `<div class="rcard ${state}">
+          <div class="rc-art">${this.researchArt(r)}${done ? `<span class="rc-check">✔</span>` : ""}</div>
           <b>${esc(r.name)}</b>
           <p>${esc(r.description)}</p>
           ${r.prerequisites.length ? `<small class="${missing.length ? "warn" : "muted"}">${t("research.requires", { list: r.prerequisites.map((p) => sim.cat.res(p).name).join(", ") })}</small>` : ""}
@@ -1081,6 +1082,32 @@ export class UI {
       })
       .join("");
     return this.frame(t("research.title"), `<div class="rgrid">${cards}</div>`, this.moneyPill());
+  }
+
+  /** picture for a research card: the building it unlocks, the animals it brings, or an effect icon */
+  private researchArt(r: { effects: readonly { type: string; id?: string }[] }): string {
+    const sim = this.sim;
+    const buildings = r.effects.filter((e) => e.type === "unlockBuilding" && e.id).map((e) => e.id!);
+    const species = r.effects.filter((e) => e.type === "unlockSpecies" && e.id).map((e) => e.id!);
+    const parts: string[] = [];
+    for (const id of buildings.slice(0, 2)) {
+      if (id === "conveyor") parts.push(`<span class="bimg conv"></span>`);
+      else {
+        const b = sim.cat.building(id);
+        parts.push(`<img class="bimg" alt="" src="assets/sprites/buildings/${id}.png" style="width:${Math.min(76, b.w * 16 * 2)}px">`);
+      }
+    }
+    // the most common variety of each species stands in for it
+    const animals = species.slice(0, buildings.length ? 2 : 4).map((sp) => sim.cat.varietiesByRank.find((v) => v.speciesId === sp && !v.secret)).filter(Boolean);
+    for (const v of animals) parts.push(spriteHTML(v!.id, buildings.length || animals.length > 3 ? 3 : 4));
+    if (!parts.length) {
+      const icon: Record<string, string> = { storageBonus: "shelves", capacityBonus: "fence", mutationMult: "dna", breedTimeMult: "hourglass", productionMult: "boost", conveyorSpeedMult: "speed", merchantOffers: "gavel", unlockAuctions: "gavel" };
+      const first = r.effects.map((e) => icon[e.type]).find(Boolean) ?? "research";
+      const second = r.effects.map((e) => icon[e.type]).filter(Boolean).find((x) => x !== first);
+      parts.push(uiIcon(first, 4));
+      if (second) parts.push(uiIcon(second, 3));
+    }
+    return parts.join("");
   }
 
   private encyclopediaPanel(): string {

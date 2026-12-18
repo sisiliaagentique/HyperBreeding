@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.1 — 2026-12-18
+
+### Changed
+- Every research card has a picture: the building it unlocks, the animals
+  it brings, or a new pixel icon for bonuses (shelves, fence, DNA, boost
+  arrow, fast conveyor, auction gavel, hourglass). Bought research glows
+  green with a check mark; locked research is greyed out.
+
 ## 0.8.0 — 2026-12-18
 
 ### Changed

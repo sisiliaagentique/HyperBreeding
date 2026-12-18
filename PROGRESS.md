@@ -178,3 +178,9 @@ Commands run and observed results:
 - `npx tsc --noEmit` clean; `npm test` 80 passed; `npm run build` OK; `npm run screenshots` OK, smoke test passed, no console errors.
 - Checked in the browser pane: Animals co-op (6 tiles, 5 per row at 800 px), arrival dock (Placer by real click moved the cow into the pen, dock 3 → 2), Market (stock tiles + price board), Orders (ready tile in green), Production machines, Rarity guide (20 rank tiles); at 420 px wide the grids drop to 2 columns.
 - Found while checking: panels kept the previous panel's scroll position (Market opened half-way down); now reset when the panel or tab changes.
+
+## 0.8.1 — pictures on research cards (2026-12-18)
+
+- 7 hand-drawn UI icons added to `tools/art/ui-icons.ts`; `npm run sprites` → 54 item icons, UI sheet rebuilt.
+- `npx tsc --noEmit` clean; `npm test` 80 passed; `npm run build` OK; `npm run screenshots` OK, no console errors.
+- Browser pane: Research panel, 24 cards, 0 without a picture, 0 broken images; bought "Rayonnages" by a real click (5000 → 4550), card turned green with a check.
