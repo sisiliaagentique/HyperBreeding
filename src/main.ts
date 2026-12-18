@@ -10,14 +10,21 @@ import { FarmScene } from "./render/FarmScene";
 import { UI } from "./ui/ui";
 import { store } from "./ui/store";
 import { t } from "./i18n/i18n";
+import { populatedFarm, showcaseFarm } from "./simulation/scenario";
 import { SaveError, deserialize, readSave, serialize, writeSave, type KVStorage } from "./persistence/save";
 
 const cat = loadDefaultCatalog();
 const storage: KVStorage = window.localStorage;
 const MAX_TICKS_PER_FRAME = 60;
 
+const params = new URLSearchParams(location.search);
+/** ?bench=N loads a throw-away farm with N animals (perf measurement); it is never saved. */
+const showcase = params.has("showcase");
+const bench = Number(params.get("bench")) || (showcase ? -1 : 0);
+
 function boot(): { sim: Sim; notice?: string } {
-  const params = new URLSearchParams(location.search);
+  if (showcase) return { sim: showcaseFarm(cat) };
+  if (bench > 0) return { sim: populatedFarm(cat, bench) };
   if (params.has("new")) return { sim: Sim.newGame(cat, Number(params.get("seed")) || (Date.now() & 0x7fffffff)) };
   try {
     const r = readSave(storage, cat);
@@ -34,6 +41,7 @@ if (sim.state.speed === 0) sim.state.speed = 1; // never resume a session frozen
 let scene: FarmScene;
 
 function save() {
+  if (bench !== 0) return;
   try {
     writeSave(storage, sim.state, cat);
   } catch (e) {

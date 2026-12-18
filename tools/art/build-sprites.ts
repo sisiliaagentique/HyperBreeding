@@ -85,6 +85,13 @@ async function main() {
     x += s.w + 4;
   }
   preview.scaled(3).save(join(ROOT, "screenshots", "sprite-sheet.png"));
+
+  // ── favicon: the blue-tier Poule Néon on a dark tile, 2× ──
+  const fav = new PixelCanvas(T, T);
+  fav.rect(0, 0, T, T, "#14110e");
+  const neon = V.findIndex((v) => v.id === "poule_neon");
+  fav.blit(renderAnimalFrame(fam[V[neon].speciesId], V[neon].look, 0, neon + 1), 0, 0);
+  fav.scaled(2).save(join(ROOT, "public", "favicon.png"));
   console.log(`sprites: ${V.length} varieties, ${Object.keys(bmeta).length} buildings, ${itemList.length} icons (${Object.keys(icons).length} from Codex batch)`);
 }
 

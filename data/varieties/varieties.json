@@ -44,7 +44,7 @@
     {
      "a": "leghorn",
      "b": "leghorn",
-     "chance": 0.06
+     "chance": 0.075
     }
    ],
    "description": "Race américaine rustique au plumage acajou profond, bonne pondeuse."
@@ -72,12 +72,12 @@
     {
      "a": "rhode_island",
      "b": "rhode_island",
-     "chance": 0.05
+     "chance": 0.0625
     },
     {
      "a": "leghorn",
      "b": "rhode_island",
-     "chance": 0.03
+     "chance": 0.0375
     }
    ],
    "description": "Race française de Charente-Maritime, célèbre pour ses œufs brun chocolat. Plumage noir cuivré."
@@ -104,7 +104,7 @@
     {
      "a": "marans",
      "b": "marans",
-     "chance": 0.04
+     "chance": 0.05
     }
    ],
    "description": "Plumage duveteux semblable à de la fourrure, peau noire, cinq doigts. Origine asiatique."
@@ -131,12 +131,12 @@
     {
      "a": "marans",
      "b": "silkie",
-     "chance": 0.015
+     "chance": 0.02925
     },
     {
      "a": "silkie",
      "b": "silkie",
-     "chance": 0.01
+     "chance": 0.0195
     }
    ],
    "description": "Race indonésienne entièrement noire (fibromélanose) : plumage, peau, crête et même os."
@@ -164,7 +164,7 @@
     {
      "a": "ayam_cemani",
      "b": "ayam_cemani",
-     "chance": 0.004
+     "chance": 0.006
     }
    ],
    "description": "Lignée fictive génétiquement modifiée : crête et rémiges luminescentes cyan."
@@ -246,7 +246,7 @@
     {
      "a": "holstein",
      "b": "holstein",
-     "chance": 0.06
+     "chance": 0.075
     }
    ],
    "description": "Race bovine française de Bourgogne, robe blanc crème, très musclée."
@@ -273,7 +273,7 @@
     {
      "a": "charolaise",
      "b": "charolaise",
-     "chance": 0.04
+     "chance": 0.05
     }
    ],
    "description": "Race écossaise rustique à longs poils roux et grandes cornes."
@@ -301,7 +301,7 @@
     {
      "a": "highland",
      "b": "highland",
-     "chance": 0.015
+     "chance": 0.02925
     }
    ],
    "description": "Race britannique ancienne et rare : robe blanche, oreilles, museau et pieds noirs."
@@ -329,7 +329,7 @@
     {
      "a": "white_park",
      "b": "white_park",
-     "chance": 0.0035
+     "chance": 0.00525
     }
    ],
    "description": "Variété fictive : pelage métallique réfléchissant, produit un lait au reflet argenté."
@@ -405,7 +405,7 @@
     {
      "a": "large_white",
      "b": "large_white",
-     "chance": 0.06
+     "chance": 0.075
     }
    ],
    "description": "Race américaine à robe rousse, oreilles tombantes."
@@ -433,7 +433,7 @@
     {
      "a": "duroc",
      "b": "duroc",
-     "chance": 0.04
+     "chance": 0.05
     }
    ],
    "description": "Petit porc de Nouvelle-Zélande élevé par les Maoris, avec des pampilles sous la mâchoire."
@@ -460,7 +460,7 @@
     {
      "a": "kunekune",
      "b": "kunekune",
-     "chance": 0.02
+     "chance": 0.039
     }
    ],
    "description": "Race hongroise à la toison bouclée comme celle d'un mouton."
@@ -488,7 +488,7 @@
     {
      "a": "mangalica",
      "b": "mangalica",
-     "chance": 0.003
+     "chance": 0.0045
     }
    ],
    "description": "Variété fictive : soies phosphorescentes vert pâle visibles dans l'obscurité."
@@ -537,7 +537,7 @@
     {
      "a": "merinos",
      "b": "merinos",
-     "chance": 0.05
+     "chance": 0.0625
     }
    ],
    "description": "Race britannique pie, souvent dotée de quatre cornes (polycératie)."
@@ -564,7 +564,7 @@
     {
      "a": "jacob",
      "b": "jacob",
-     "chance": 0.02
+     "chance": 0.039
     }
    ],
    "description": "Originaire de l'île bretonne d'Ouessant, l'une des plus petites races de moutons au monde."
@@ -592,7 +592,7 @@
     {
      "a": "ouessant",
      "b": "ouessant",
-     "chance": 0.012
+     "chance": 0.0234
     }
    ],
    "description": "Race suisse de montagne : laine longue et bouclée, face et genoux noirs."
@@ -620,7 +620,7 @@
     {
      "a": "valais_blacknose",
      "b": "valais_blacknose",
-     "chance": 0.0025
+     "chance": 0.00375
     }
    ],
    "description": "Variété fictive : toison aux reflets de cuivre poli, très recherchée des collectionneurs."
@@ -698,7 +698,7 @@
     {
      "a": "autruche_noire",
      "b": "autruche_noire",
-     "chance": 0.02
+     "chance": 0.039
     }
    ],
    "description": "Sous-espèce d'Afrique de l'Est (Struthio camelus massaicus), cou et cuisses rosés chez le mâle."
@@ -726,7 +726,7 @@
     {
      "a": "autruche_masai",
      "b": "autruche_masai",
-     "chance": 0.01
+     "chance": 0.0195
     }
    ],
    "description": "Variante de couleur rare (leucisme) : plumage presque entièrement blanc."
@@ -775,7 +775,7 @@
     {
      "a": "capybara",
      "b": "capybara",
-     "chance": 0.003
+     "chance": 0.0045
     }
    ],
    "description": "Variété fictive au pelage d'or pâle, d'un calme absolu."
@@ -853,7 +853,7 @@
     {
      "a": "bison_plaines",
      "b": "bison_plaines",
-     "chance": 0.02
+     "chance": 0.039
     }
    ],
    "description": "Sous-espèce Bison bison athabascae, plus grande, des forêts boréales du Canada."
@@ -881,7 +881,7 @@
     {
      "a": "bison_bois",
      "b": "bison_bois",
-     "chance": 0.004
+     "chance": 0.006
     }
    ],
    "description": "Individus leucistiques ou albinos extrêmement rares, symboles sacrés pour plusieurs peuples autochtones."
@@ -930,7 +930,7 @@
     {
      "a": "neolapin_cendre",
      "b": "neolapin_cendre",
-     "chance": 0.005
+     "chance": 0.0075
     }
    ],
    "description": "Variété fictive : fibre bleue électrique, oreilles translucides."

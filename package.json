@@ -15,7 +15,8 @@
     "test:watch": "vitest",
     "sprites": "tsx tools/art/build-sprites.ts",
     "balance": "tsx tools/balance-sim.ts",
-    "smoke": "tsx tools/smoke.ts"
+    "perf": "tsx tools/perf.ts",
+    "screenshots": "tsx tools/screenshots.ts"
   },
   "dependencies": {
     "phaser": "3.90.0"
