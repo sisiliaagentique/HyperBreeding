@@ -1,6 +1,6 @@
 import json
 VAL={r: round(50*1.52**(r-1)/5)*5 for r in range(1,21)}
-M=dict(chicken=1.0,pig=1.15,sheep=1.2,cow=1.35,ostrich=1.4,capybara=1.3,bison=1.45,neolapin=1.45,duck=1.4,goat=1.3,alpaca=1.4,lumen=1.48,turkey=1.25,goose=1.3,quail=1.1,guineafowl=1.15,donkey=1.35,horse=1.45,buffalo=1.4,rabbit=1.2,emu=1.45,peafowl=1.45,yak=1.45,reindeer=1.45,voltortue=1.48,meduson=1.48,salamandre=1.49)  # < 1.52 so value stays monotonic in global rank across species
+M=dict(chicken=1.0,pig=1.15,sheep=1.2,cow=1.35,ostrich=1.4,capybara=1.3,bison=1.45,neolapin=1.45,duck=1.4,goat=1.3,alpaca=1.4,lumen=1.48,turkey=1.25,goose=1.3,quail=1.1,guineafowl=1.15,donkey=1.35,horse=1.45,buffalo=1.4,rabbit=1.2,emu=1.45,peafowl=1.45,yak=1.45,reindeer=1.45,voltortue=1.48,meduson=1.48,salamandre=1.49,pigeon=1.1,pheasant=1.2,guineapig=1.05,snail=1.15,silkworm=1.25,bee=1.3,cricket=1.0,llama=1.3,dromedary=1.4,zebu=1.35,reddeer=1.4,boar=1.2,mouflon=1.25,muskox=1.45,moose=1.45,rhea=1.4,vicuna=1.48,crocodile=1.45,lumicorne=1.48,nuagelle=1.48,mycelien=1.49)  # < 1.52 so value stays monotonic in global rank across species
 T=["yellow","red","blue","purple"]
 def rk(t,s): return T.index(t)*5+s
 V=[]
@@ -156,5 +156,144 @@ v("meduson_abyssal","meduson","Méduson Abyssal",True,"purple",2,"Variété fict
 v("salamandre_braise","salamandre","Salamandre braise",True,"red",3,"Espèce fictive de biolab : salamandre dont les écailles mues gardent la chaleur des heures.",L("#2a2220","#161210","#4a3a34","#ff7a2a","spots",extra="#ffb020"))
 v("salamandre_magma","salamandre","Salamandre magma",True,"blue",2,"Variété fictive : peau noire fendue de rivières de lave.",L("#3a1e16","#20100a","#5a3226","#ff5a1a","aurora",glow="#ff9a4a"),[dict(a="salamandre_braise",b="salamandre_braise",chance=0.006)],merchant=False)
 v("salamandre_solaire","salamandre","Salamandre Solaire",True,"purple",5,"Variété fictive ultime : elle brille comme une petite étoile et réchauffe tout le labo.",L("#ffd84a","#e0a020","#fff4b0","#ff6a2a","glow",glow="#fff0a0"),[dict(a="salamandre_magma",b="salamandre_magma",chance=0.0004)],secret=True,merchant=False,auction=False)
+# ── 0.6 content: chained species (each variety mutates from the previous pair) ──
+def _chance(src, tgt):
+    st, tt, ts = src[0], tgt[0], tgt[1]
+    if tt == "purple": return 0.0005
+    if tt == "blue": return 0.0075 if ts == 1 else 0.006 if ts == 2 else 0.0045
+    if tt == "red": return 0.039 if st == "red" or ts <= 2 else 0.0234 if ts == 3 else 0.0195
+    return 0.075 if ts == 2 else 0.0625 if ts == 3 else 0.05
+def C(sp, rows):
+    prev = None
+    for r in rows:
+        vid, name, fic, tier, stars, desc, look = r[:7]
+        kw = r[7] if len(r) > 7 else {}
+        src = [dict(a=prev[0], b=prev[0], chance=_chance(prev[1], (tier, stars)))] if prev else None
+        if tier in ("blue", "purple") and "merchant" not in kw: kw = dict(kw, merchant=False)
+        v(vid, sp, name, fic, tier, stars, desc, look, src, **kw)
+        prev = (vid, (tier, stars))
+C("pigeon", [
+ ("pigeon_mondain","Mondain",False,"yellow",1,"Race française de pigeon de chair, massive et calme, élevée depuis le XIXe siècle.",L("#c8c8cc","#8e8e96","#e8e8ec","#c86a8a")),
+ ("pigeon_paon","Pigeon Paon",False,"yellow",3,"Pigeon d'ornement à la queue dressée en éventail de trente plumes ou plus.",L("#f4f2ee","#c8c4bc","#ffffff","#e8a0a0","fluffy")),
+ ("pigeon_boulant","Boulant",False,"yellow",5,"Pigeon capable de gonfler son jabot comme un ballon ; race de concours.",L("#5a6a8a","#3a4660","#8a9aba","#c86a8a","speckle",extra="#e8e8f0")),
+ ("pigeon_jacobin","Jacobin",False,"red",1,"Pigeon au capuchon de plumes qui encadre toute la tête, connu depuis le XVIe siècle.",L("#8a2a2a","#5e1a1a","#b04a4a","#f4f0e8","points",extra="#f4f0e8")),
+ ("pigeon_argent","Messager d'Argent",True,"blue",2,"Variété fictive au plumage chromé qui renvoie la lumière comme un miroir.",L("#d8e0e8","#9aa6b4","#ffffff","#59c8ff","glow",glow="#d0f0ff")),
+])
+C("pheasant", [
+ ("faisan_commun","Faisan de Colchide",False,"yellow",2,"Le faisan commun des campagnes européennes ; le coq porte un collier blanc et des joues rouges.",L("#a85a2a","#74381a","#d07a3a","#2a6a4a","speckle",extra="#3a2414")),
+ ("faisan_venere","Faisan vénéré",False,"yellow",4,"Faisan de Chine à la queue la plus longue du monde, jusqu'à deux mètres chez le coq.",L("#d8a84a","#a47822","#f4d080","#1e1c1a","spots",extra="#1e1c1a")),
+ ("faisan_dore","Faisan doré",False,"red",2,"Faisan des montagnes de Chine : huppe dorée, poitrine écarlate, cape orange rayée.",L("#d8402a","#a02a1a","#f0684a","#ffd23a","points",extra="#ffd23a")),
+ ("faisan_amherst","Faisan de Lady Amherst",False,"red",4,"Faisan des forêts de Birmanie et du Yunnan, à la cape blanche liserée de noir.",L("#2a5a4a","#1a3a30","#4a8a6a","#d8402a","woolpatch",extra="#f4f2ee")),
+ ("faisan_phenix","Faisan Phénix",True,"blue",3,"Variété fictive : sa longue queue rougeoie comme une braise quand il s'envole.",L("#ff7a2a","#c84a10","#ffb060","#ffe68a","glow",glow="#ffc070")),
+])
+C("guineapig", [
+ ("cobaye_anglais","Anglais à poil court",False,"yellow",1,"Le cochon d'Inde le plus courant, au poil lisse ; élevé au Pérou pour sa viande sous le nom de cuy.",L("#c8864a","#94602e","#e8aa6e","#f4e8d8","patch",extra="#f4e8d8")),
+ ("cobaye_abyssin","Abyssin",False,"yellow",2,"Race au poil dur formant des rosettes réparties sur tout le corps.",L("#6a4a32","#46301e","#8e6a4c","#e8dcc8","shaggy")),
+ ("cobaye_peruvien","Péruvien",False,"yellow",4,"Race à poil très long qui peut dépasser cinquante centimètres.",L("#efe6d4","#c4b8a2","#ffffff","#8a6a4a","fluffy")),
+ ("cobaye_skinny","Skinny",False,"red",1,"Lignée quasiment sans poils, à la peau rose et douce, apparue dans un laboratoire canadien.",L("#e8b0a0","#c08070","#f8d0c4","#3a2a24")),
+ ("cobaye_arcenciel","Cobaye Arc-en-ciel",True,"blue",1,"Variété fictive dont le pelage dessine des bandes de toutes les couleurs.",L("#f0d0e0","#b090a8","#ffffff","#7ac8ff","prism",glow="#ffe0f0")),
+])
+C("snail", [
+ ("petit_gris","Petit-gris",False,"yellow",1,"Escargot (Cornu aspersum aspersum) élevé en France pour la table et pour sa bave, utilisée en cosmétique.",L("#a88a5a","#6e5636","#d0b080","#5a4a3a","speckle",extra="#4a3826")),
+ ("gros_gris","Gros-gris",False,"yellow",3,"Sous-espèce plus grosse (Cornu aspersum maxima) originaire d'Afrique du Nord, très répandue en héliciculture.",L("#8a6a42","#5a4228","#b08a5a","#4a3a2a","speckle",extra="#3a2a1a")),
+ ("escargot_bourgogne","Escargot de Bourgogne",False,"red",1,"Helix pomatia, gros escargot européen protégé à l'état sauvage ; son élevage est difficile.",L("#c8a878","#94784a","#e8d0a0","#6a5a4a")),
+ ("escargot_opalin","Escargot Opalin",True,"blue",2,"Variété fictive à la coquille nacrée qui change de couleur selon l'angle.",L("#e8e0f4","#a8a0c4","#ffffff","#ff9ad8","prism",glow="#f0e0ff")),
+])
+C("silkworm", [
+ ("bombyx_blanc","Bombyx à cocons blancs",False,"yellow",2,"Ver à soie domestique (Bombyx mori) ; un cocon donne un fil continu de près d'un kilomètre.",L("#f0ece2","#c8c2b4","#ffffff","#bcb4a4")),
+ ("bombyx_jaune","Bombyx à cocons jaunes",False,"yellow",4,"Races anciennes, notamment des Cévennes et de Chine, qui filent un cocon jaune d'or.",L("#f0e0b0","#c8b480","#fff4d0","#e8b830")),
+ ("bombyx_zebre","Bombyx zébré",False,"red",2,"Mutation connue des séricicultreurs : la chenille porte des bandes sombres sur chaque segment.",L("#e8e4dc","#b8b0a4","#ffffff","#2a2420")),
+ ("ver_lunaire","Ver Lunaire",True,"blue",4,"Variété fictive qui file une soie argentée phosphorescente.",L("#c8d8f0","#8aa0c8","#eef4ff","#7ab8ff","glow",glow="#c8e0ff")),
+])
+C("bee", [
+ ("abeille_noire","Abeille noire",False,"yellow",2,"Apis mellifera mellifera, l'abeille locale d'Europe de l'Ouest, rustique et économe.",L("#3a3028","#221c16","#5a4a3a","#e8c860")),
+ ("abeille_buckfast","Buckfast",False,"yellow",4,"Lignée créée par le frère Adam à l'abbaye de Buckfast (Angleterre), douce et productive.",L("#c8902a","#946418","#e8b84a","#2a2018")),
+ ("abeille_carnica","Carnica",False,"red",1,"Abeille carniolienne des Alpes slovènes, grise et très calme.",L("#8a8478","#5e5a52","#b0aa9e","#e8c860")),
+ ("abeille_ambre","Abeille d'Ambre",True,"blue",3,"Variété fictive au corps translucide couleur d'ambre ; son miel brille dans le noir.",L("#ffb84a","#d08a1a","#ffe0a0","#ffffff","glow",glow="#ffd890")),
+])
+C("cricket", [
+ ("grillon_domestique","Grillon domestique",False,"yellow",1,"Acheta domesticus, l'insecte le plus élevé pour la farine protéinée.",L("#a8844a","#74582e","#c8a46a","#3a2a1a")),
+ ("grillon_champetre","Grillon champêtre",False,"yellow",3,"Gryllus campestris, le grillon noir des prairies qui chante devant son terrier.",L("#2a2420","#16120f","#4a3e34","#d8a840")),
+ ("grillon_tropical","Grillon tropical",False,"yellow",5,"Gryllodes sigillatus, petit grillon rayé apprécié en élevage pour sa croissance rapide.",L("#c8a878","#94784a","#e8d0a0","#4a3a2a","speckle",extra="#4a3a2a")),
+ ("grillon_neon","Grillon Néon",True,"blue",1,"Variété fictive dont les élytres s'illuminent au rythme de son chant.",L("#3affb0","#1ab078","#a0ffd8","#ffffff","glow",glow="#8affc8")),
+])
+C("llama", [
+ ("lama_ccara","Lama Ccara",False,"yellow",2,"Lama « classique » à poil court, utilisé comme animal de bât dans les Andes.",L("#a8784a","#74502e","#c8986a","#3a2a1a")),
+ ("lama_tapada","Lama laineux",False,"yellow",4,"Lama à toison longue et dense, élevé pour la laine.",L("#efe6d4","#c4b8a2","#ffffff","#8a6a4a","wool")),
+ ("lama_appaloosa","Lama tacheté",False,"red",2,"Robe blanche semée de taches sombres, recherchée en élevage d'agrément.",L("#f0ece4","#c8c0b2","#ffffff","#3a2a1a","spots",extra="#4a3a2a")),
+ ("lama_cristal","Lama de Cristal",True,"blue",2,"Variété fictive à la toison de givre qui tinte quand il marche.",L("#d8ecf8","#98b8d0","#f4fbff","#7ac8ff","wool",glow="#d0ecff")),
+])
+C("dromedary", [
+ ("dromadaire","Dromadaire",False,"yellow",3,"Chameau à une bosse d'Afrique du Nord et d'Arabie ; son lait est riche en vitamine C.",L("#c8a070","#94744a","#e4c494","#6a4a2a")),
+ ("waddah","Waddah",False,"red",1,"Race blanche de la péninsule arabique, élevée pour le lait et les concours de beauté.",L("#f2ece0","#c8bfae","#ffffff","#a89070")),
+ ("majaheem","Majaheem",False,"red",3,"Race arabe à la robe noire, la plus productive en lait.",L("#2a221e","#160f0c","#4a3e36","#8a7458")),
+ ("dromadaire_mirage","Dromadaire Mirage",True,"blue",4,"Variété fictive dont la silhouette ondule comme un mirage dans la chaleur.",L("#f0c890","#c09060","#fff0c8","#ff9a5a","spectral",glow="#ffe0b0")),
+])
+C("zebu", [
+ ("zebu_brahman","Brahman",False,"yellow",2,"Zébu américain gris clair à la bosse marquée, très résistant à la chaleur.",L("#c8c4bc","#94908a","#e4e0d8","#3a3430")),
+ ("zebu_gir","Gir",False,"yellow",4,"Race laitière indienne aux longues oreilles pendantes et au front bombé.",L("#a8502a","#74341a","#c8703e","#f0e0c8","patch",extra="#f0e0c8")),
+ ("zebu_nelore","Nelore",False,"yellow",5,"Zébu blanc d'origine indienne, première race bovine du Brésil.",L("#f2efe8","#c8c4b8","#ffffff","#3a3430")),
+ ("zebu_sahiwal","Sahiwal",False,"red",2,"Race laitière rouge du Pendjab, réputée pour son lait et sa rusticité.",L("#a8442a","#74301a","#c8603e","#2a2018")),
+ ("zebu_totem","Zébu Totem",True,"blue",2,"Variété fictive dont la bosse porte des motifs lumineux gravés.",L("#4a3a6a","#2e2448","#6a5a9a","#ffd23a","aurora",glow="#ffe68a")),
+])
+C("reddeer", [
+ ("cerf_elaphe","Cerf élaphe",False,"yellow",3,"Grand cervidé d'Europe ; élevé en Nouvelle-Zélande et en Écosse, il perd ses bois chaque printemps.",L("#8a5a3a","#5e3c24","#ae7a52","#d8c8a8")),
+ ("wapiti","Wapiti",False,"red",1,"Sous-espèce nord-américaine, plus grande, au cri puissant pendant le brame.",L("#a8784a","#74502e","#c8986a","#4a3020","points",extra="#4a3020")),
+ ("cerf_blanc","Cerf blanc",False,"red",4,"Forme leucique rare du cerf élaphe, longtemps considérée comme un symbole royal.",L("#f2efe8","#c8c2b4","#ffffff","#d8c8a8")),
+ ("cerf_sylvestre","Cerf Sylvestre",True,"blue",3,"Variété fictive dont les bois se couvrent de mousse et de petites fleurs.",L("#5a6a3a","#3a4a24","#7a8a52","#ff9ad2","aurora",glow="#c8ffb0")),
+])
+C("boar", [
+ ("sanglier","Sanglier",False,"yellow",2,"Ancêtre du cochon domestique ; comme lui, il sait flairer les truffes.",L("#4a3a2e","#2e241c","#6a5646","#d9cfb5","shaggy")),
+ ("porc_corse","Porc Nustrale",False,"yellow",4,"Race corse semi-plein-air, proche du sanglier, élevée en liberté dans le maquis.",L("#2a2420","#16120f","#4a3e34","#d9cfb5","shaggy")),
+ ("sanglier_pie","Sanglier pie",False,"red",1,"Robe tachée de blanc, rare chez le sanglier, issue de croisements anciens avec le porc.",L("#3a2e26","#241c16","#5a4a3e","#d9cfb5","patch",extra="#f0e8dc")),
+ ("sanglier_runique","Sanglier Runique",True,"blue",1,"Variété fictive dont les soies dessinent des runes lumineuses.",L("#2a2a3a","#16161e","#44445a","#7ab8ff","stars",glow="#a8d0ff")),
+])
+C("mouflon", [
+ ("mouflon_corse","Mouflon de Corse",False,"yellow",3,"Mouflon méditerranéen (Ovis gmelini musimon), aux cornes enroulées et à la selle claire.",L("#8a5a32","#5e3c20","#ae7a4a","#f0e8dc","points",extra="#f0e8dc")),
+ ("mouflon_armenie","Mouflon d'Arménie",False,"red",1,"Population sauvage du Caucase et d'Iran, considérée comme l'ancêtre du mouton.",L("#a87a4a","#74542e","#c89a6a","#3a2a1a")),
+ ("agrino","Agrino",False,"red",3,"Mouflon de Chypre, protégé et symbole de l'île, plus petit et plus clair.",L("#c8a070","#94744a","#e4c494","#f0e8dc")),
+ ("mouflon_basalte","Mouflon Basalte",True,"blue",2,"Variété fictive aux cornes de pierre volcanique veinées de rouge.",L("#3a3434","#221e1e","#5a5252","#ff5a2a","aurora",glow="#ff9a6a")),
+])
+C("muskox", [
+ ("boeuf_musque","Bœuf musqué",False,"red",1,"Ovibos moschatus de l'Arctique ; son sous-poil, le qiviut, est huit fois plus chaud que la laine.",L("#3a2a20","#221810","#5a4434","#d9cfb5","shaggy",extra="#6a5440")),
+ ("boeuf_musque_wardi","Bœuf musqué du Groenland",False,"red",3,"Sous-espèce plus petite et plus claire, au dos marqué d'une selle pâle.",L("#5a4636","#3a2c20","#7a6450","#efe6d4","shaggy",extra="#c8b89a")),
+ ("boeuf_blizzard","Bœuf Blizzard",True,"blue",3,"Variété fictive : une neige fine tombe sans fin de sa toison.",L("#e8f0f8","#a8b8cc","#ffffff","#4d91ff","shaggy",extra="#c8d8ec",glow="#d8ecff")),
+])
+C("moose", [
+ ("elan_europe","Élan d'Europe",False,"red",2,"Le plus grand des cervidés ; une ferme de Kostroma, en Russie, trait des élans depuis 1963.",L("#4a3628","#2e2218","#6a5040","#d8c8a8")),
+ ("elan_blanc","Élan blanc",False,"red",4,"Forme leucique rare observée notamment dans le Värmland, en Suède.",L("#f0ece4","#c8c0b2","#ffffff","#d8c8a8")),
+ ("elan_brume","Élan Brume",True,"blue",4,"Variété fictive qui apparaît et disparaît dans un voile de brume.",L("#a8b8c8","#7888a0","#d8e4f0","#ffffff","spectral",glow="#e0ecff")),
+])
+C("rhea", [
+ ("nandou_amerique","Nandou d'Amérique",False,"red",1,"Rhea americana, grand oiseau coureur des pampas ; ses plumes servent à faire des plumeaux.",L("#8a8478","#5e5a52","#b0aa9e","#3a3430","shaggy")),
+ ("nandou_blanc","Nandou blanc",False,"red",3,"Forme leucique du nandou d'Amérique, aux yeux bleus.",L("#f4f2ee","#ccc8c0","#ffffff","#8aa8c8","shaggy")),
+ ("nandou_darwin","Nandou de Darwin",False,"red",5,"Rhea pennata, plus petit, des hauts plateaux andins et de Patagonie, au plumage moucheté.",L("#9a8468","#6a5840","#bca488","#3a2a1a","speckle",extra="#f0e8dc")),
+ ("nandou_saphir","Nandou Saphir",True,"blue",1,"Variété fictive au plumage bleu nuit pailleté.",L("#2a3a8a","#1a2458","#4a5ab0","#ffffff","stars",glow="#a8b8ff")),
+])
+C("vicuna", [
+ ("vigogne","Vigogne",False,"red",3,"Vicugna vicugna des hauts plateaux andins ; sa fibre est la plus fine et la plus chère du monde.",L("#c8864a","#94602e","#e8aa6e","#f4ece0","points",extra="#f4ece0")),
+ ("vigogne_australe","Vigogne australe",False,"red",5,"Sous-espèce du sud des Andes, plus grande, à la robe plus claire.",L("#d8a870","#a47c4a","#f0c898","#f4ece0","points",extra="#f4ece0")),
+ ("vigogne_soleil","Vigogne Soleil",True,"blue",5,"Variété fictive dont la fibre semble tissée de lumière dorée.",L("#ffd84a","#e0a020","#fff4b0","#ff9a2a","glow",glow="#fff0a0")),
+])
+C("crocodile", [
+ ("crocodile_nil","Crocodile du Nil",False,"red",2,"Crocodylus niloticus, élevé en ferme en Afrique australe ; les œufs sont incubés à part.",L("#5a6a3a","#3a4a24","#7a8a52","#e8c860")),
+ ("crocodile_marin","Crocodile marin",False,"red",4,"Crocodylus porosus, le plus grand reptile vivant, élevé en Australie du Nord.",L("#6a6a4a","#46462e","#8a8a62","#e8c860","speckle",extra="#3a3a24")),
+ ("crocodile_jade","Crocodile de Jade",True,"blue",2,"Variété fictive aux écailles de jade poli.",L("#3a9a6a","#226a48","#6ac898","#e8fff0","glow",glow="#8affc8")),
+])
+C("lumicorne", [
+ ("lumicorne_aube","Lumicorne de l'Aube",True,"red",4,"Espèce fictive de biolab : équidé à corne de cristal, son crin brille faiblement.",L("#f4eef8","#c4b8d4","#ffffff","#ffb0d8","none",glow="#ffe0f0")),
+ ("lumicorne_azur","Lumicorne Azur",True,"blue",2,"Variété fictive au crin bleu ciel qui flotte comme sous l'eau.",L("#bfe0f4","#80a8c8","#eaf6ff","#4d91ff","glow",glow="#bfe6ff")),
+ ("lumicorne_astrale","Lumicorne Astrale",True,"purple",3,"Variété fictive légendaire : sa robe montre un ciel étoilé en mouvement.",L("#1a1a3a","#0e0e22","#2e2e5a","#ffe68a","stars",glow="#c8c0ff"),dict(secret=True,auction=False)),
+])
+C("nuagelle", [
+ ("nuagelle_cumulus","Nuagelle Cumulus",True,"red",3,"Espèce fictive de biolab : mouton léger comme un nuage, qui flotte à un pas du sol.",L("#f4f8fc","#c4d0dc","#ffffff","#8ab8e8","wool",glow="#ffffff")),
+ ("nuagelle_orage","Nuagelle d'Orage",True,"blue",3,"Variété fictive grise et lourde, traversée de petits éclairs.",L("#5a6478","#3a4254","#7a849a","#ffe84a","wool",glow="#fff8a0")),
+ ("nuagelle_aurore","Nuagelle Aurore",True,"purple",1,"Variété fictive aux reflets roses et verts d'aurore polaire.",L("#f0d8f0","#c0a0c8","#ffffff","#7dffc4","aurora",glow="#ffd0f0")),
+])
+C("mycelien", [
+ ("mycelien_morille","Mycélien Morille",True,"red",2,"Espèce fictive de biolab : champignon ambulant qui sème des fleurs de spores.",L("#a8805a","#74563a","#c8a07a","#f0e0c8","spots",extra="#5a3e28")),
+ ("mycelien_lumineux","Mycélien Bioluminescent",True,"blue",1,"Variété fictive qui brille d'un vert doux dans le noir, comme certains champignons réels.",L("#3a4a3a","#222e22","#5a6a5a","#8affc8","glow",glow="#8affc8")),
+ ("mycelien_roi","Roi Mycélien",True,"purple",4,"Variété fictive légendaire couronnée d'un chapeau rouge à pois d'or.",L("#d83a2a","#a0241a","#f06a4a","#ffd23a","spots",extra="#ffd23a",glow="#ffb080"),dict(secret=True,auction=False)),
+])
 json.dump(dict(schemaVersion=1,varieties=V),open("data/varieties/varieties.json","w"),ensure_ascii=False,indent=1)
 ranks=sorted(set(rk(x["tier"],x["stars"]) for x in V)); print(len(V), ranks==list(range(1,21)))

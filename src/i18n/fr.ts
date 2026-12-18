@@ -23,7 +23,6 @@ export const fr: Record<string, string> = {
   "hud.collect": "Collecter",
   "hud.sell": "Vendre",
   "hud.sellAll": "Tout vendre",
-  "hud.sellAllConfirm": "Vendre toutes les ressources du stock ({n}) au marché pour environ <b>{money}</b> ?",
   "hud.sellAllDone": "Stock vendu : {n} ressources → +{money}",
   "err.nothingToSell": "Le stock est vide : rien à vendre.",
   "hud.ready": "{n} bâtiments à vider",

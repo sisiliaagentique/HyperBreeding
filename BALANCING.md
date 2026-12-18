@@ -92,3 +92,21 @@ genetics II ×1.5). Full table: `docs/balance-report.md`.
    species that still pays its upkeep ends up with hundreds of low-margin
    animals. The daily sales vs upkeep toast shows it, but nothing stops it;
    candidate fix: upkeep that grows with herd size per species.
+
+## Iteration 13 — 0.6: 21 more species (2026-12-18)
+
+`npm run balance -- --days 120 --seeds 12`, net worth on day 120 (0.5 → 0.6):
+idle 10,588 → 10,608; casual 310,425 → 273,104; breeder 66,179 → 61,365;
+industrial 64,681 → 60,664. Breeder reaches blue on 9/12 seeds (was 11/12);
+first red median ≈ 38 days (was ≈ 40).
+
+- Before the run, per-slot income of the new species was checked against the
+  old ones (income per 600 s vs upkeep). Bee (323/600 s), silkworm (240) and
+  vicuña (640) out-earned everything in their building; slowed to honey 70 s,
+  beeswax 200 s, cocoon 65 s, vicuña fibre 190 s. A test now fails if a new
+  coop species out-earns the best existing one per slot.
+- The small drop comes from spread: 28 species are now free, so the half of
+  merchant offers that does not lean on owned species is spread thinner, and
+  the casual bot also buys pen animals that earn a little less (zebu, red
+  deer). Not tuned further; if blue feels late in real play, raise
+  `merchant.ownedSpeciesBias` (0.5) first.

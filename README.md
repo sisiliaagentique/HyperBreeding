@@ -31,7 +31,7 @@ npm run dev        # http://localhost:5178
 - **20-rank rarity system** — Jaune ● / Rouge ▲ / Bleu ◆ / Violet ✦ × 1–5 stars.
   One star of a higher tier always outranks five stars of the tier below.
   Colour is never the only signal (symbol + stars + “Rang n/20”).
-- **115 varieties of 27 species** — real breeds with factual descriptions
+- **196 varieties of 48 species** — real breeds with factual descriptions
   (Marans, Ayam Cemani, Highland, Mangalica, Nez noir du Valais, canard de
   Rouen, chèvre col noir du Valais, alpaga Suri, bison des bois, dinde noire
   de Sologne, oie de Sébastopol, baudet du Poitou, Comtois, Frison,

@@ -231,11 +231,9 @@ export class UI {
           uiApi.error("err.nothingToSell");
           break;
         }
-        this.confirm(t("hud.sellAllConfirm", { n: fmtNum(q.items), money: fmtMoney(q.revenue) }), () => {
-          const r = sim.sellAll();
-          if (r.ok) this.toast(t("hud.sellAllDone", { n: fmtNum(r.value.items), money: fmtMoney(r.value.revenue) }), "sale");
-          else uiApi.error(r.error, r.params);
-        });
+        const r = sim.sellAll(); // no confirmation: one tap sells the whole stock
+        if (r.ok) this.toast(t("hud.sellAllDone", { n: fmtNum(r.value.items), money: fmtMoney(r.value.revenue) }), "sale");
+        else uiApi.error(r.error, r.params);
         break;
       }
       case "sell":

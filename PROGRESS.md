@@ -152,3 +152,11 @@ Commands run and observed results:
 - Played with real clicks: picked two hens in the coop window (couple card, baby odds with a silhouette for the undiscovered mutation), started breeding (parents met under the heart, "en amour" tags, progress bar), saw the birth ("Bébé ! Leghorn" label, chick between the parents with its growth bar). Collected, then Vendre → confirmation "21 ressources … environ 127 ¢" → money 394 → 521 (+127, as quoted), stock 0.
 - Checked a building placed on a tree hides it. Map change is visual only: ground buildability and the balance numbers are unchanged.
 - Bugs found while playing and fixed: the Vendre button covered the bottom of the inspector (inspector now stops above the round buttons); the 3-step breeding guide showed while only one adult was free.
+
+## 0.6 — 21 more species, sell without confirmation (2026-12-18)
+
+- `python3 tools/gen-varieties.py` → "196 True"; `npm run sprites` → "196 varieties, 13 buildings, 54 icons (22 from Codex batch, 32 hand-authored, 0 fallback)".
+- `npx tsc --noEmit` clean; `npm test` 73 passed (5 new 0.6 tests); `npm run build` OK; `npm run screenshots` OK, smoke test passed, no console errors.
+- `npm run balance -- --days 120 --seeds 12` (~10 min): see BALANCING iteration 13.
+- Played with real clicks (seed 5): merchant offered a Mondain pigeon, bought it (3000 → 2918), it produced feathers and manure; researched Mini-élevage from the Research panel (2902 → 1802), bought a Carnica bee from the merchant, it produced honey and beeswax; Collecter then Vendre sold the whole stock with no dialog (1079 → 1292, stock 0). Collection counter shows /196. No console errors.
+- Seen while playing: the starting coop fills to 40/40 in a few in-game days, after which nothing more is produced until you collect (existing behaviour, shown by the red "!" badge).

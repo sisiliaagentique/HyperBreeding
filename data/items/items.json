@@ -37,6 +37,23 @@
     {"id": "star_jelly", "name": "Gelée stellaire", "nameEn": "Star jelly", "refPrice": 130, "marketDepth": 18, "category": "raw"},
     {"id": "ember_scale", "name": "Écaille ignée", "nameEn": "Ember scale", "refPrice": 170, "marketDepth": 15, "category": "raw"},
     {"id": "mozzarella", "name": "Mozzarella di bufala", "nameEn": "Buffalo mozzarella", "refPrice": 95, "marketDepth": 40, "category": "processed"},
-    {"id": "donkey_soap", "name": "Savon au lait d'ânesse", "nameEn": "Donkey milk soap", "refPrice": 100, "marketDepth": 30, "category": "processed"}
+    {"id": "donkey_soap", "name": "Savon au lait d'ânesse", "nameEn": "Donkey milk soap", "refPrice": 100, "marketDepth": 30, "category": "processed"},
+    {"id": "snail_slime", "name": "Bave d'escargot", "nameEn": "Snail slime", "refPrice": 18, "marketDepth": 60, "category": "raw"},
+    {"id": "silk_cocoon", "name": "Cocon de soie", "nameEn": "Silk cocoon", "refPrice": 20, "marketDepth": 60, "category": "raw"},
+    {"id": "honey", "name": "Miel", "nameEn": "Honey", "refPrice": 16, "marketDepth": 90, "category": "raw"},
+    {"id": "beeswax", "name": "Cire d'abeille", "nameEn": "Beeswax", "refPrice": 22, "marketDepth": 60, "category": "raw"},
+    {"id": "cricket_flour", "name": "Farine de grillon", "nameEn": "Cricket flour", "refPrice": 8, "marketDepth": 120, "category": "raw"},
+    {"id": "camel_milk", "name": "Lait de chamelle", "nameEn": "Camel milk", "refPrice": 24, "marketDepth": 50, "category": "raw"},
+    {"id": "truffle", "name": "Truffe", "nameEn": "Truffle", "refPrice": 60, "marketDepth": 30, "category": "raw"},
+    {"id": "qiviut", "name": "Qiviut", "nameEn": "Qiviut", "refPrice": 80, "marketDepth": 25, "category": "raw"},
+    {"id": "moose_milk", "name": "Lait d'élan", "nameEn": "Moose milk", "refPrice": 45, "marketDepth": 25, "category": "raw"},
+    {"id": "vicuna_fiber", "name": "Fibre de vigogne", "nameEn": "Vicuña fiber", "refPrice": 160, "marketDepth": 15, "category": "raw"},
+    {"id": "croc_egg", "name": "Œuf de crocodile", "nameEn": "Crocodile egg", "refPrice": 70, "marketDepth": 20, "category": "raw"},
+    {"id": "lumi_hair", "name": "Crin lumineux", "nameEn": "Glowing hair", "refPrice": 160, "marketDepth": 15, "category": "raw"},
+    {"id": "cloud_wool", "name": "Laine de nuage", "nameEn": "Cloud wool", "refPrice": 150, "marketDepth": 15, "category": "raw"},
+    {"id": "spore_bloom", "name": "Fleur de spores", "nameEn": "Spore bloom", "refPrice": 130, "marketDepth": 18, "category": "raw"},
+    {"id": "vicuna_cloth", "name": "Étoffe de vigogne", "nameEn": "Vicuña cloth", "refPrice": 420, "marketDepth": 12, "category": "processed"},
+    {"id": "camel_cheese", "name": "Fromage de chamelle", "nameEn": "Camel cheese", "refPrice": 95, "marketDepth": 35, "category": "processed"},
+    {"id": "moose_cheese", "name": "Fromage d'élan", "nameEn": "Moose cheese", "refPrice": 160, "marketDepth": 20, "category": "processed"}
   ]
 }

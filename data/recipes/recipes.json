@@ -16,6 +16,12 @@
     {"id": "mozzarella", "name": "Filage de mozzarella", "inputs": [{"itemId": "buffalo_milk", "qty": 3}], "outputs": [{"itemId": "mozzarella", "qty": 1}], "seconds": 16},
     {"id": "donkey_soap", "name": "Saponification au lait d'ânesse", "inputs": [{"itemId": "donkey_milk", "qty": 2}], "outputs": [{"itemId": "donkey_soap", "qty": 1}], "seconds": 18},
     {"id": "spin_angora", "name": "Filage d'angora", "inputs": [{"itemId": "angora", "qty": 6}], "outputs": [{"itemId": "premium_textile", "qty": 1}], "seconds": 18},
-    {"id": "spin_yak", "name": "Filage de duvet de yak", "inputs": [{"itemId": "yak_down", "qty": 2}], "outputs": [{"itemId": "premium_textile", "qty": 1}], "seconds": 18}
+    {"id": "spin_yak", "name": "Filage de duvet de yak", "inputs": [{"itemId": "yak_down", "qty": 2}], "outputs": [{"itemId": "premium_textile", "qty": 1}], "seconds": 18},
+    {"id": "reel_silk", "name": "Dévidage de la soie", "inputs": [{"itemId": "silk_cocoon", "qty": 4}], "outputs": [{"itemId": "premium_textile", "qty": 1}], "seconds": 18},
+    {"id": "spin_qiviut", "name": "Filage de qiviut", "inputs": [{"itemId": "qiviut", "qty": 2}], "outputs": [{"itemId": "premium_textile", "qty": 1}], "seconds": 18},
+    {"id": "weave_vicuna", "name": "Tissage de vigogne", "inputs": [{"itemId": "vicuna_fiber", "qty": 2}], "outputs": [{"itemId": "vicuna_cloth", "qty": 1}], "seconds": 22},
+    {"id": "weave_cloud", "name": "Tissage de nuage", "inputs": [{"itemId": "cloud_wool", "qty": 2}], "outputs": [{"itemId": "lumen_cloth", "qty": 1}], "seconds": 22},
+    {"id": "camel_cheese", "name": "Fromagerie de chamelle", "inputs": [{"itemId": "camel_milk", "qty": 3}], "outputs": [{"itemId": "camel_cheese", "qty": 1}], "seconds": 16},
+    {"id": "moose_cheese", "name": "Fromagerie d'élan", "inputs": [{"itemId": "moose_milk", "qty": 3}], "outputs": [{"itemId": "moose_cheese", "qty": 1}], "seconds": 18}
   ]
 }

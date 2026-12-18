@@ -89,6 +89,7 @@ Every sprite is **generated from code** in `tools/art/` and written to
   tools/art/preview/new-animals.ts out.png <firstSpeciesId>` and
   `tools/art/preview/items.png`.
 
+- 0.6: 9 more animal templates in `animals.ts` (pigeon, pheasant, snail, bee, cricket, camel, zebu, croc, shroom) and `items4.ts`: 17 product icons drawn as 11 hand-made shapes (bottle, jar, egg, skein, wedge, bolt, sack, lump, flower, cocoon, hair) recoloured per product. Not Codex output.
 - 0.5: ground palette `G` in `world.ts` (brighter grass, meadow, ponds, tracks), decor kinds 7–10 (flowers, bush, mushrooms, water lily) and `treeSprite()` (oak, pine, apple, birch, 32×40, bottom-anchored; preview `tools/art/preview/trees.png`).
 
 - `ui-icons.ts` — the 18 HUD/dock icons (coin, crate, book, sun, moon, tools…),

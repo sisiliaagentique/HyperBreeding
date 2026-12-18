@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.6.0 — 2026-12-18
+
+### Added
+- 21 species (48 in all, 196 varieties). Each has a line of 3–5 varieties
+  where every one is bred from the one before, up to a fictional blue (and,
+  for the lab, a secret purple).
+  - Coop: pigeon, pheasant, guinea pig (free); snail, silkworm, honey bee,
+    cricket (new research "Mini-élevage", 1100 ¢).
+  - Pen: llama, zebu, red deer, wild boar (finds truffles), mouflon (free);
+    dromedary ("Andes et déserts"), musk ox ("Faune des toundras").
+  - Exotic: moose ("Faune des toundras"), rhea and vicuña ("Andes et
+    déserts"), Nile crocodile ("Faune tropicale").
+  - Lab: Lumicorne, Nuagelle, Mycélien ("Bio-ingénierie II", 9000 ¢).
+- 17 products (honey, beeswax, truffle, qiviut, vicuña fibre, camel and moose
+  milk, snail slime, silk cocoons, cricket flour…) and 6 recipes (silk
+  reeling, qiviut spinning, vicuña and cloud weaving, camel and moose cheese).
+- 9 new animal sprite shapes and 17 product icons.
+
+### Changed
+- "Vendre" sells the whole stock at once, without a confirmation.
+
 ## 0.5.0 — 2026-12-18
 
 ### Changed
