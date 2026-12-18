@@ -89,6 +89,8 @@ export const fr: Record<string, string> = {
   "log.tutorialDone": "Objectif atteint ! Prime : +{reward} ¢.",
 
   // tutorial
+  "fx.researched": "Recherche terminée !",
+  "day.report": "Bilan du jour : ventes +{earned} ¢ · entretien −{cost} ¢ · solde <b>{net} ¢</b>",
   "tuto.title": "Objectif",
   "tuto.build_enclosure": "Construire un Enclos à bétail",
   "tuto.build_enclosure.hint": "Menu Construire → Enclos à bétail, puis cliquez sur votre parcelle.",
@@ -123,6 +125,11 @@ export const fr: Record<string, string> = {
   "insp.status": "État",
   "insp.rate": "{n} / min",
   "insp.recipe": "Recette",
+  "insp.filter": "Filtre",
+  "hint.wrongInput": "Un produit que la recette n'utilise pas attend sur le tapis. Changez de recette, ou réglez le filtre du collecteur.",
+  "hint.beltBlocked": "Le produit ne peut pas avancer : la machine suivante le refuse ou est pleine. Un filtre sur le collecteur trie à la source.",
+  "insp.filterAll": "Tout prendre",
+  "insp.filterHint": "Le collecteur ne prend que ce produit ; le reste attend dans l'enclos (récolte à la main).",
   "insp.input": "Entrée",
   "insp.output": "Sortie",
   "insp.load": "Charger depuis le stock",

@@ -366,6 +366,26 @@ export function buildingSprite(type: string, w: number, h: number): PixelCanvas 
       c.frame(0, 0, W, H, P.ink);
       break;
     }
+    case "down_workshop": {
+      // tin-roofed workshop with a feather-filled glass hopper and a press
+      shed(c, 1, 1, W - 2, 18, ["", P.rust[1], P.rust[2]], [P.concrete[1], P.concrete[0]], seed);
+      c.rect(0, 18, W, H - 19, P.concrete[0]);
+      c.hline(0, 18, W, P.concrete[1]);
+      // hopper with down tufts
+      c.rect(3, 6, 10, 10, "#cfd6dc");
+      c.frame(2, 5, 12, 12, P.ink);
+      for (let i = 0; i < 14; i++) c.set(4 + Math.floor(hash(i, 2, seed) * 8), 8 + Math.floor(hash(i, 7, seed) * 7), i % 3 ? "#f4f0e6" : "#bfb8ac");
+      c.rect(6, 16, 4, 4, P.steel[1]);
+      // press + folded quilts
+      c.rect(17, 20, 12, 8, P.steel[2]);
+      c.hline(17, 20, 12, P.steel[4]);
+      c.rect(19, 22, 8, 2, "#eee8da");
+      c.rect(19, 24, 8, 2, "#d8d0c0");
+      c.frame(16, 19, 14, 10, P.ink);
+      hazardStripe(c, 2, 29, 12);
+      c.frame(0, 0, W, H - 1, P.ink);
+      break;
+    }
     default:
       c.rect(0, 0, W, H, "#ff00ff");
   }

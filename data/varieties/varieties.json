@@ -962,6 +962,537 @@
     }
    ],
    "description": "Variété fictive ultime : un corps presque immatériel qui scintille. Personne n'en a vu deux."
+  },
+  {
+   "id": "pekin",
+   "speciesId": "duck",
+   "displayName": "Canard de Pékin",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 1,
+   "baseValue": 70,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f1ead6",
+    "shade": "#c4b99c",
+    "light": "#fffaf0",
+    "accent": "#e8902e",
+    "pattern": "none"
+   },
+   "mutationSources": [],
+   "description": "Race chinoise au plumage blanc crème et au bec orange, très répandue en élevage."
+  },
+  {
+   "id": "coureur_indien",
+   "speciesId": "duck",
+   "displayName": "Coureur indien",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 3,
+   "baseValue": 160,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#b8875a",
+    "shade": "#7f5a39",
+    "light": "#d9ad80",
+    "accent": "#4a5a2a",
+    "pattern": "speckle",
+    "extra": "#8f6644"
+   },
+   "mutationSources": [
+    {
+     "a": "pekin",
+     "b": "pekin",
+     "chance": 0.0625
+    }
+   ],
+   "description": "Canard au port vertical presque comme une bouteille ; il court au lieu de se dandiner."
+  },
+  {
+   "id": "rouen",
+   "speciesId": "duck",
+   "displayName": "Canard de Rouen",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 4,
+   "baseValue": 245,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#7a6a58",
+    "shade": "#4e4236",
+    "light": "#a08c74",
+    "accent": "#2f7a4a",
+    "pattern": "patch",
+    "extra": "#3a6a4a"
+   },
+   "mutationSources": [
+    {
+     "a": "coureur_indien",
+     "b": "coureur_indien",
+     "chance": 0.05
+    }
+   ],
+   "description": "Grande race normande au plumage de type colvert, tête verte chez le mâle."
+  },
+  {
+   "id": "cayuga",
+   "speciesId": "duck",
+   "displayName": "Cayuga",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 2,
+   "baseValue": 860,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#1e2420",
+    "shade": "#101411",
+    "light": "#2f4a3a",
+    "accent": "#1f1f1f",
+    "pattern": "glow",
+    "glow": "#3fae6a"
+   },
+   "mutationSources": [
+    {
+     "a": "rouen",
+     "b": "rouen",
+     "chance": 0.039
+    }
+   ],
+   "description": "Race américaine au plumage noir à reflets vert scarabée."
+  },
+  {
+   "id": "canard_mercure",
+   "speciesId": "duck",
+   "displayName": "Canard Mercure",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 3,
+   "baseValue": 10645,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#c8d0d8",
+    "shade": "#7c8692",
+    "light": "#f4f8fc",
+    "accent": "#4d91ff",
+    "pattern": "glow",
+    "glow": "#bcd6ff"
+   },
+   "mutationSources": [
+    {
+     "a": "cayuga",
+     "b": "cayuga",
+     "chance": 0.006
+    }
+   ],
+   "description": "Variété fictive : plumage de métal liquide qui reflète le ciel comme un miroir."
+  },
+  {
+   "id": "alpine",
+   "speciesId": "goat",
+   "displayName": "Chèvre alpine",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 1,
+   "baseValue": 65,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#a87a4e",
+    "shade": "#7a5434",
+    "light": "#c89a6a",
+    "accent": "#2a1e16",
+    "pattern": "points",
+    "extra": "#2a1e16"
+   },
+   "mutationSources": [],
+   "description": "Race laitière française des Alpes, robe chamoisée à raie dorsale noire."
+  },
+  {
+   "id": "saanen",
+   "speciesId": "goat",
+   "displayName": "Saanen",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 2,
+   "baseValue": 100,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f2eee4",
+    "shade": "#c8c0ae",
+    "light": "#ffffff",
+    "accent": "#e3b0a0",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "alpine",
+     "b": "alpine",
+     "chance": 0.075
+    }
+   ],
+   "description": "Race laitière suisse entièrement blanche, très productive."
+  },
+  {
+   "id": "anglo_nubienne",
+   "speciesId": "goat",
+   "displayName": "Anglo-nubienne",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 4,
+   "baseValue": 230,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#8a5a3a",
+    "shade": "#5e3c26",
+    "light": "#b07a52",
+    "accent": "#e8d8c0",
+    "pattern": "spots",
+    "extra": "#e8d8c0"
+   },
+   "mutationSources": [
+    {
+     "a": "saanen",
+     "b": "saanen",
+     "chance": 0.05
+    }
+   ],
+   "description": "Race aux longues oreilles tombantes et au profil busqué, lait riche."
+  },
+  {
+   "id": "angora",
+   "speciesId": "goat",
+   "displayName": "Chèvre angora",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 1,
+   "baseValue": 525,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#eeeae0",
+    "shade": "#c4bcaa",
+    "light": "#ffffff",
+    "accent": "#d8c8a8",
+    "pattern": "curly"
+   },
+   "mutationSources": [
+    {
+     "a": "anglo_nubienne",
+     "b": "anglo_nubienne",
+     "chance": 0.039
+    }
+   ],
+   "description": "Race d'Anatolie dont la toison bouclée donne le mohair."
+  },
+  {
+   "id": "valais_col_noir",
+   "speciesId": "goat",
+   "displayName": "Col noir du Valais",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 3,
+   "baseValue": 1215,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f0ece2",
+    "shade": "#c8c0b0",
+    "light": "#ffffff",
+    "accent": "#141210",
+    "pattern": "shaggy",
+    "extra": "#141210"
+   },
+   "mutationSources": [
+    {
+     "a": "angora",
+     "b": "angora",
+     "chance": 0.0234
+    }
+   ],
+   "description": "Race suisse de montagne : avant du corps noir, arrière blanc, longs poils."
+  },
+  {
+   "id": "chevre_basalte",
+   "speciesId": "goat",
+   "displayName": "Chèvre Basalte",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 4,
+   "baseValue": 15030,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#2a2624",
+    "shade": "#161412",
+    "light": "#4a4440",
+    "accent": "#ff7a2a",
+    "pattern": "aurora",
+    "glow": "#ff9a4a"
+   },
+   "mutationSources": [
+    {
+     "a": "valais_col_noir",
+     "b": "valais_col_noir",
+     "chance": 0.00375
+    }
+   ],
+   "description": "Variété fictive : pelage noir minéral strié de veines de magma orangé."
+  },
+  {
+   "id": "chevre_eclipse",
+   "speciesId": "goat",
+   "displayName": "Chèvre Éclipse",
+   "isFictional": true,
+   "tier": "purple",
+   "stars": 3,
+   "baseValue": 80215,
+   "secret": true,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#1a1830",
+    "shade": "#0e0d1c",
+    "light": "#2e2c50",
+    "accent": "#ffe6a0",
+    "pattern": "crescent",
+    "glow": "#ffe6a0"
+   },
+   "mutationSources": [
+    {
+     "a": "chevre_basalte",
+     "b": "chevre_basalte",
+     "chance": 0.0006
+    }
+   ],
+   "description": "Variété fictive : un disque d'ombre cerclé de lumière glisse lentement sur son flanc."
+  },
+  {
+   "id": "huacaya",
+   "speciesId": "alpaca",
+   "displayName": "Alpaga Huacaya",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 1,
+   "baseValue": 565,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#d8c0a0",
+    "shade": "#a88e6e",
+    "light": "#f0dcc0",
+    "accent": "#3a2a1e",
+    "pattern": "fluffy"
+   },
+   "mutationSources": [],
+   "description": "Type d'alpaga le plus courant, toison dense et frisée comme une peluche."
+  },
+  {
+   "id": "suri",
+   "speciesId": "alpaca",
+   "displayName": "Alpaga Suri",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 3,
+   "baseValue": 1310,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#efe4d0",
+    "shade": "#c0b29a",
+    "light": "#fffaf0",
+    "accent": "#3a2a1e",
+    "pattern": "wool"
+   },
+   "mutationSources": [
+    {
+     "a": "huacaya",
+     "b": "huacaya",
+     "chance": 0.039
+    }
+   ],
+   "description": "Type rare d'alpaga dont la fibre pend en longues mèches soyeuses."
+  },
+  {
+   "id": "alpaga_gris_rose",
+   "speciesId": "alpaca",
+   "displayName": "Alpaga gris rosé",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 5,
+   "baseValue": 3030,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#a8959a",
+    "shade": "#7a6a70",
+    "light": "#c8b8bc",
+    "accent": "#3a2a2e",
+    "pattern": "speckle",
+    "extra": "#c08a8a"
+   },
+   "mutationSources": [
+    {
+     "a": "suri",
+     "b": "suri",
+     "chance": 0.0195
+    }
+   ],
+   "description": "Couleur de toison rare et recherchée, mélange de fibres grises et fauves."
+  },
+  {
+   "id": "alpaga_givre",
+   "speciesId": "alpaca",
+   "displayName": "Alpaga Givre",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 4,
+   "baseValue": 16185,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#dff2ff",
+    "shade": "#9cc4dc",
+    "light": "#ffffff",
+    "accent": "#4d91ff",
+    "pattern": "stars",
+    "glow": "#bfe6ff"
+   },
+   "mutationSources": [
+    {
+     "a": "alpaga_gris_rose",
+     "b": "alpaga_gris_rose",
+     "chance": 0.00375
+    }
+   ],
+   "description": "Variété fictive : chaque fibre se termine par un cristal de givre qui ne fond jamais."
+  },
+  {
+   "id": "lumen_ambre",
+   "speciesId": "lumen",
+   "displayName": "Lumen ambré",
+   "isFictional": true,
+   "tier": "red",
+   "stars": 4,
+   "baseValue": 2110,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#e0a850",
+    "shade": "#a8742a",
+    "light": "#ffd890",
+    "accent": "#6a3a10",
+    "pattern": "glow",
+    "glow": "#ffd27a"
+   },
+   "mutationSources": [],
+   "description": "Espèce fictive de biolab : larve séricigène géante qui file une soie phosphorescente."
+  },
+  {
+   "id": "lumen_azur",
+   "speciesId": "lumen",
+   "displayName": "Lumen azur",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 1,
+   "baseValue": 4870,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#6ab0ff",
+    "shade": "#3a74c0",
+    "light": "#bfe0ff",
+    "accent": "#1a2a6a",
+    "pattern": "glow",
+    "glow": "#9ccfff"
+   },
+   "mutationSources": [
+    {
+     "a": "lumen_ambre",
+     "b": "lumen_ambre",
+     "chance": 0.0075
+    }
+   ],
+   "description": "Variété fictive : sa soie bleutée éclaire faiblement le labo la nuit."
+  },
+  {
+   "id": "lumen_nacre",
+   "speciesId": "lumen",
+   "displayName": "Lumen nacré",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 5,
+   "baseValue": 26005,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#f0e8f8",
+    "shade": "#b8a8d0",
+    "light": "#ffffff",
+    "accent": "#ad72f8",
+    "pattern": "prism",
+    "glow": "#f0d8ff"
+   },
+   "mutationSources": [
+    {
+     "a": "lumen_azur",
+     "b": "lumen_azur",
+     "chance": 0.0045
+    }
+   ],
+   "description": "Variété fictive aux anneaux irisés comme l'intérieur d'un coquillage."
+  },
+  {
+   "id": "lumen_diademe",
+   "speciesId": "lumen",
+   "displayName": "Lumen Diadème",
+   "isFictional": true,
+   "tier": "purple",
+   "stars": 2,
+   "baseValue": 60080,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#2a1840",
+    "shade": "#160c24",
+    "light": "#4a2e70",
+    "accent": "#ad72f8",
+    "pattern": "spectral",
+    "glow": "#d6b8ff"
+   },
+   "mutationSources": [
+    {
+     "a": "lumen_nacre",
+     "b": "lumen_nacre",
+     "chance": 0.0006
+    }
+   ],
+   "description": "Variété fictive légendaire : une couronne de filaments lumineux se dresse sur sa tête."
   }
  ]
 }

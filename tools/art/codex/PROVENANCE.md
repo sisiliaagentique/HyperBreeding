@@ -10,3 +10,13 @@ margins). The file was then reviewed by Claude Code: rendered at 8× via
 All icons are original pixel matrices; no external image was used.
 Every other sprite (animals, buildings, tiles, conveyors) is generated
 procedurally by `tools/art/*.ts`.
+
+## Batch 2 (0.2.0)
+
+`items2.ts` (8 icons: duck_egg, down, goat_milk, goat_cheese, alpaca_fiber,
+lumen_silk, lumen_cloth, quilt) was generated the same way by **OpenAI Codex
+CLI 0.179.0** in an isolated scratch folder, from a spec reusing the batch-1
+palette and rules (16×16, 1-px dark outline, readable at 1×; lumen items
+labelled fictional/phosphorescent). Codex reported its node validation passed.
+Claude Code rendered the sheet, reviewed every icon at 8× and imported the file
+unchanged; `build-sprites.ts` merges both batches.

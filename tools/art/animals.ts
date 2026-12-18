@@ -124,6 +124,70 @@ export const TEMPLATES: Record<string, string[]> = {
     "..ossssssssoo...",
     "...okk..okk.....",
   ],
+  // side-view duck: flat bill, upright neck, tail tip
+  duck: [
+    "..........ooo...",
+    ".........obbbo..",
+    ".........obebkkk",
+    ".........obbo...",
+    "..........obo...",
+    ".o.......obbo...",
+    "oloo....obbbo...",
+    "obllooooobbbbo..",
+    ".obbbbbbbbbbbo..",
+    ".osbbbbbbbbbbo..",
+    "..ossbbbbbbso...",
+    "...ossssssso....",
+    ".....k...k......",
+    "....kk..kk......",
+  ],
+  // goat: backward horns, beard (accent), short tail
+  caprine: [
+    "......hhh.......",
+    ".....h...hoo....",
+    "..........obboo.",
+    "..........obbebo",
+    "..o.......obbbbk",
+    ".oaoooooooobbboa",
+    ".obllbbbbbbbbo.a",
+    ".obbbbbbbbbbbo..",
+    ".obbbbbbbbbbbo..",
+    ".osbbbbbbbbbso..",
+    "..ossssssssso...",
+    "..ok.ok..ok.ok..",
+    "..ok.ok..ok.ok..",
+    "..kk.kk..kk.kk..",
+  ],
+  // alpaca: long fluffy neck, small head with ears
+  camelid: [
+    "..........oo.oo.",
+    "..........oaoao.",
+    "..........obbbo.",
+    "..........obebbk",
+    "..........obbbo.",
+    "..........olbo..",
+    "..........obbo..",
+    "..oooooooobbbo..",
+    ".olbllbllbbbbo..",
+    "obbbbbbbbbbbbo..",
+    "obbbbbbbbbbbo...",
+    "osbbbbbbbbbso...",
+    ".ossssssssso....",
+    "..oa.oa.oa.oa...",
+    "..oa.oa.oa.oa...",
+    "..kk.kk.kk.kk...",
+  ],
+  // lumen grub: segmented larva with glowing accent rings
+  larva: [
+    "...........ooo..",
+    "..oooooooooblbo.",
+    ".oblblblbllbbbeo",
+    "obbabbabbabbbbbo",
+    "obbabbabbabbbbko",
+    "osbasbasbasbbbo.",
+    ".ossssssssssso..",
+    "..k.k.k.k.k.....",
+  ],
 };
 
 const KERATIN: Record<string, string> = {
@@ -135,6 +199,10 @@ const KERATIN: Record<string, string> = {
   rodent: "#3b2a1e",
   bovine_large: "#1c140e",
   lagomorph: "#3a3440",
+  duck: "#e8902e",
+  caprine: "#2b2420",
+  camelid: "#2b2420",
+  larva: "#3a2a1e",
 };
 
 export interface Look {
@@ -180,6 +248,10 @@ const LEG_ROWS: Record<string, number> = {
   rodent: 2,
   bovine_large: 3,
   lagomorph: 1,
+  duck: 2,
+  caprine: 3,
+  camelid: 3,
+  larva: 1,
 };
 
 export function renderAnimalFrame(family: string, look: Look, frame: 0 | 1, seed: number): PixelCanvas {

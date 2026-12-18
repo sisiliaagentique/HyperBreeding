@@ -13,6 +13,7 @@ import { t } from "../i18n/i18n";
 import { TIER_STYLES } from "../core/rarity";
 import { hash2 } from "../core/rng";
 import manifest from "../../public/assets/manifest.json";
+import { itemIcon as itemIconHTML } from "../ui/widgets";
 
 const T = 16;
 const ZOOMS = [1, 2, 3, 4, 5];
@@ -39,6 +40,7 @@ interface AnimalView {
   wait: number;
   enclosureId: string | null;
   frameT: number;
+  hop: number;
 }
 
 export class FarmScene extends Phaser.Scene {
@@ -58,6 +60,8 @@ export class FarmScene extends Phaser.Scene {
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
   private animT = 0;
   private bubbleClicked = false;
+  private fxStagger = 0;
+  private shipAgg = new Map<string, { amount: number; timer: Phaser.Time.TimerEvent }>();
   /** exposed for the smoke test & perf overlay */
   stats = { fps: 0, visibleAnimals: 0, sprites: 0 };
 
@@ -110,10 +114,20 @@ export class FarmScene extends Phaser.Scene {
     this.ghost = this.add.image(0, 0, "b_coop").setOrigin(0, 0).setDepth(200).setVisible(false).setAlpha(0.75);
 
     for (const b of Object.values(sim.state.buildings)) this.addBuilding(b);
-    sim.events.on("built", (b) => this.addBuilding(b));
+    sim.events.on("built", (b) => {
+      this.addBuilding(b);
+      this.onBuilt(b);
+    });
     sim.events.on("removed", (id) => this.removeBuilding(id));
     sim.events.on("animalRemoved", (id) => this.removeAnimal(id));
-    sim.events.on("parcel", () => (this.parcelsDirty = true));
+    sim.events.on("parcel", (key) => {
+      this.parcelsDirty = true;
+      this.onParcel(key);
+    });
+    sim.events.on("collected", (e) => this.onCollected(e.buildingId, e.items));
+    sim.events.on("earned", (e) => this.onEarned(e));
+    sim.events.on("crafted", (e) => this.onCrafted(e.buildingId, e.items));
+    sim.events.on("born", (e) => this.onBorn(e.animalId, e.mutation));
     store.events.on("tool", () => (this.parcelsDirty = true));
     store.events.on("settings", () => this.drawGrid());
     store.events.on("focus", ({ x, y }) => this.cameras.main.centerOn(x * T, y * T));
@@ -150,6 +164,15 @@ export class FarmScene extends Phaser.Scene {
     g.clear();
     g.fillStyle(0x8a929b, 1).fillRect(0, 0, 3, 3);
     g.generateTexture("smoke", 3, 3);
+    g.clear();
+    g.fillStyle(0xffffff, 1).fillRect(0, 0, 2, 2);
+    g.generateTexture("spark", 2, 2);
+    g.clear();
+    g.fillStyle(0xffffff, 1).fillRect(1, 0, 1, 3).fillRect(0, 1, 3, 1);
+    g.generateTexture("twinkle", 3, 3);
+    g.clear();
+    g.fillStyle(0x9a8c78, 1).fillRect(0, 0, 3, 3).fillStyle(0xc4b8a4, 1).fillRect(0, 0, 2, 2);
+    g.generateTexture("dust", 3, 3);
     g.destroy();
   }
 
@@ -212,6 +235,7 @@ export class FarmScene extends Phaser.Scene {
     const margin = 32;
     const inView = (x: number, y: number) => x > view.x - margin && x < view.right + margin && y > view.y - margin && y < view.bottom + margin;
     this.animT += delta;
+    this.fxStagger = 0;
     this.moveCameraKeys(delta);
     if (this.parcelsDirty) this.drawParcels();
 
@@ -261,6 +285,11 @@ export class FarmScene extends Phaser.Scene {
         animated++;
         this.stepAnimal(v, enc, delta);
       }
+      if (v.hop > 0) {
+        v.hop = Math.max(0, v.hop - delta);
+        const k = v.hop / 360; // 1 → 0
+        v.sprite.setOrigin(0.5, 1 + Math.sin(k * Math.PI) * 0.28);
+      }
       v.sprite.setDepth(20 + v.sprite.y * 0.01);
       if (v.marker) v.marker.setPosition(v.sprite.x, v.sprite.y - (adult ? 17 : 12)).setDepth(v.sprite.depth + 0.001);
     }
@@ -286,7 +315,7 @@ export class FarmScene extends Phaser.Scene {
         .setOrigin(0.5, 1)
         .setResolution(4);
     }
-    const view: AnimalView = { sprite, marker, tx: p.x, ty: p.y, wait: Math.random() * 2000, enclosureId: enc.id, frameT: Math.random() * 500 };
+    const view: AnimalView = { sprite, marker, tx: p.x, ty: p.y, wait: Math.random() * 2000, enclosureId: enc.id, frameT: Math.random() * 500, hop: 0 };
     this.aviews.set(id, view);
     return view;
   }
@@ -357,8 +386,7 @@ export class FarmScene extends Phaser.Scene {
         if (p.button !== 0 || store.tool !== "select") return;
         this.bubbleClicked = true;
         const r = this.sim.collect(b.id);
-        if (r.ok) uiApi.sfx("coin");
-        else uiApi.error(r.error, r.params);
+        if (!r.ok) uiApi.error(r.error, r.params);
       });
     }
     v.bubble.setVisible(true).setPosition(bx, by);
@@ -623,7 +651,7 @@ export class FarmScene extends Phaser.Scene {
       return;
     }
     const r = this.sim.build(type, x, y, dir);
-    if (r.ok) uiApi.sfx("build");
+    if (r.ok) uiApi.sfx(type === "conveyor" ? "land" : "build");
     else if (!silent || r.error === "err.noMoney") uiApi.error(r.error, r.params);
   }
 
@@ -636,9 +664,17 @@ export class FarmScene extends Phaser.Scene {
       uiApi.confirm(
         t("demolish.confirm", { name: def.name, refund: Math.floor(def.cost / 2) }),
         () => {
+          const def2 = sim.def(b);
+          const cx = (b.x + def2.w / 2) * T;
+          const cy = (b.y + def2.h / 2) * T;
           const r = sim.demolish(b.id);
           if (!r.ok) uiApi.error(r.error, r.params);
-          else uiApi.sfx("coin");
+          else {
+            uiApi.sfx("demolish");
+            this.dustBurst(cx, cy + def2.h * T * 0.3, def2.w * T, 26);
+            const sp = this.toScreen(cx, cy);
+            uiApi.floatText(sp.x, sp.y, `+${r.value} ¢`, "gain");
+          }
         },
         true,
       );
@@ -656,7 +692,6 @@ export class FarmScene extends Phaser.Scene {
       uiApi.confirm(t("parcel.buy", { price: can.value.toLocaleString("fr-FR") }), () => {
         const r = sim.buyParcel(px, py);
         if (r.ok) {
-          uiApi.sfx("coin");
           store.setTool("select");
         } else uiApi.error(r.error, r.params);
       });
@@ -684,6 +719,210 @@ export class FarmScene extends Phaser.Scene {
     const b = sim.buildingAt(x, y);
     store.select(b ? { kind: "building", id: b.id } : null);
     if (b) uiApi.sfx("click");
+  }
+
+  // ───────────────────────────── juice (feedback only) ─────────────────────────────
+
+  private get motion() {
+    return !store.settings.reducedMotion;
+  }
+
+  /** World coordinates → page (CSS pixel) coordinates. */
+  toScreen(wx: number, wy: number) {
+    const cam = this.cameras.main;
+    const r = this.game.canvas.getBoundingClientRect();
+    return { x: r.left + (wx - cam.worldView.x) * cam.zoom, y: r.top + (wy - cam.worldView.y) * cam.zoom };
+  }
+
+  private onScreen(wx: number, wy: number) {
+    return this.cameras.main.worldView.contains(wx, wy);
+  }
+
+  private burst(x: number, y: number, tint: number[], n: number, opts: { speed?: number; gravity?: number; texture?: string; life?: number } = {}) {
+    if (!this.motion) return;
+    const em = this.add
+      .particles(x, y, opts.texture ?? "spark", {
+        speed: { min: (opts.speed ?? 60) * 0.4, max: opts.speed ?? 60 },
+        angle: { min: 200, max: 340 },
+        gravityY: opts.gravity ?? 160,
+        lifespan: { min: (opts.life ?? 600) * 0.6, max: opts.life ?? 600 },
+        scale: { start: 1, end: 0.2 },
+        alpha: { start: 1, end: 0 },
+        tint,
+        emitting: false,
+      })
+      .setDepth(160);
+    em.explode(n);
+    this.time.delayedCall((opts.life ?? 600) + 100, () => em.destroy());
+  }
+
+  private ring(x: number, y: number, color: number, radius = 14) {
+    if (!this.motion) return;
+    const g = this.add.graphics().setDepth(159);
+    const st = { r: 2, a: 1 };
+    this.tweens.add({
+      targets: st,
+      r: radius,
+      a: 0,
+      duration: 320,
+      ease: "Cubic.easeOut",
+      onUpdate: () => g.clear().lineStyle(1.5, color, st.a).strokeCircle(x, y, st.r),
+      onComplete: () => g.destroy(),
+    });
+  }
+
+  private dustBurst(x: number, y: number, width: number, n: number) {
+    if (!this.motion) return;
+    const em = this.add
+      .particles(x, y, "dust", {
+        x: { min: -width / 2, max: width / 2 },
+        speedX: { min: -30, max: 30 },
+        speedY: { min: -26, max: -6 },
+        gravityY: 40,
+        lifespan: { min: 400, max: 900 },
+        scale: { start: 1.2, end: 0.3 },
+        alpha: { start: 0.9, end: 0 },
+        emitting: false,
+      })
+      .setDepth(158);
+    em.explode(n);
+    this.time.delayedCall(1000, () => em.destroy());
+  }
+
+  private hopAnimals(enclosureId: string) {
+    for (const v of this.aviews.values()) if (v.enclosureId === enclosureId && v.sprite.visible) v.hop = 360 + Math.random() * 60;
+  }
+
+  private onCollected(buildingId: string, items: Record<string, number>) {
+    const b = this.sim.state.buildings[buildingId];
+    const v = this.bviews.get(buildingId);
+    if (!b) return;
+    const def = this.sim.def(b);
+    const bx = (b.x + def.w / 2) * T;
+    const by = b.y * T - 10;
+    if (!this.onScreen(bx, by + 10)) return;
+    const delay = this.fxStagger++ * 0.075;
+    const run = () => {
+      uiApi.sfx("pop");
+      // a ghost of the bubble pops while the real one hides (buffer is now empty)
+      if (v?.bubble && this.motion) {
+        const ghost = this.add.image(bx, by + 8, "bubble").setOrigin(0.5, 1).setDepth(161);
+        this.tweens.add({ targets: ghost, scale: 1.7, alpha: 0, duration: 180, ease: "Quad.easeOut", onComplete: () => ghost.destroy() });
+      }
+      this.ring(bx, by, 0xfff2c0, 16);
+      this.burst(bx, by, [0xffffff, 0xffe08a, 0xe9c34a], 12, { speed: 80 });
+      if (def.kind === "enclosure") this.hopAnimals(b.id);
+      const sp = this.toScreen(bx, by);
+      const parts = Object.entries(items);
+      uiApi.floatText(sp.x, sp.y - 6, parts.map(([it, n]) => `+${n} ${itemIconHTML(it, 1.5)}`).join(" "), "gain");
+      for (const [it, n] of parts) uiApi.itemsToStock(it, n, sp.x, sp.y);
+    };
+    if (delay === 0) run();
+    else this.time.delayedCall(delay * 1000, run);
+  }
+
+  private onEarned(e: { amount: number; source: string; buildingId?: string }) {
+    if (e.source !== "ship" || !e.buildingId) return;
+    // aggregate per dock so a busy belt shows one ticking number, not a flood
+    const agg = this.shipAgg.get(e.buildingId);
+    if (agg) {
+      agg.amount += e.amount;
+      return;
+    }
+    const entry = {
+      amount: e.amount,
+      timer: this.time.delayedCall(700, () => {
+        this.shipAgg.delete(e.buildingId!);
+        const b = this.sim.state.buildings[e.buildingId!];
+        if (!b) return;
+        const def = this.sim.def(b);
+        const x = (b.x + def.w / 2) * T;
+        const y = b.y * T + 4;
+        if (!this.onScreen(x, y)) return;
+        uiApi.sfx("ship");
+        this.burst(x, y, [0xe9c34a, 0xfff2c0], 6, { speed: 50 });
+        const sp = this.toScreen(x, y);
+        uiApi.floatText(sp.x, sp.y, `+${entry.amount} ¢`, "gain");
+        uiApi.coinsToMoney(entry.amount, sp.x, sp.y);
+      }),
+    };
+    this.shipAgg.set(e.buildingId, entry);
+  }
+
+  private onCrafted(buildingId: string, _items: Record<string, number>) {
+    const b = this.sim.state.buildings[buildingId];
+    const v = this.bviews.get(buildingId);
+    if (!b || !v) return;
+    const def = this.sim.def(b);
+    const x = (b.x + def.w / 2) * T;
+    const y = (b.y + def.h / 2) * T;
+    if (!this.onScreen(x, y)) return;
+    uiApi.sfx("craft");
+    this.burst(x, b.y * T + 4, [0xd9d4c8, 0x8a929b], 5, { speed: 30, gravity: -20, texture: "smoke", life: 700 });
+    if (this.motion && v.sprite instanceof Phaser.GameObjects.Image) {
+      // machine "thunk": a quick squash on the sprite
+      const s = v.sprite;
+      this.tweens.add({ targets: s, scaleY: 0.94, y: s.y + def.h * T * 0.06, duration: 70, yoyo: true, ease: "Quad.easeOut" });
+    }
+  }
+
+  private onBuilt(b: BuildingInstance) {
+    const def = this.sim.def(b);
+    const v = this.bviews.get(b.id);
+    if (!v || def.kind === "conveyor") return;
+    const x = (b.x + def.w / 2) * T;
+    const y = (b.y + def.h) * T;
+    this.dustBurst(x, y - 2, def.w * T, 10 + def.w * 6);
+    if (this.motion) {
+      const s = v.sprite;
+      const y0 = s.y;
+      s.setY(y0 - 10).setAlpha(0.4);
+      this.tweens.add({ targets: s, y: y0, alpha: 1, duration: 240, ease: "Bounce.easeOut" });
+      this.cameras.main.shake(90, 0.0025);
+    }
+  }
+
+  private onBorn(animalId: string, mutation: boolean) {
+    const a = this.sim.state.animals[animalId];
+    if (!a || !a.enclosureId) return;
+    const enc = this.sim.state.buildings[a.enclosureId];
+    if (!enc) return;
+    const def = this.sim.def(enc);
+    const x = (enc.x + def.w / 2) * T;
+    const y = (enc.y + def.h / 2) * T;
+    if (!this.onScreen(x, y)) return;
+    const v = this.sim.cat.variety(a.varietyId);
+    const col = Phaser.Display.Color.HexStringToColor(TIER_STYLES[v.tier].color).color;
+    if (mutation) {
+      // the UI plays the fanfare + banner; the scene adds a big burst and a flash
+      this.ring(x, y, col, 40);
+      this.time.delayedCall(120, () => this.ring(x, y, 0xffffff, 28));
+      this.burst(x, y, [col, 0xffffff], 40, { speed: 140, gravity: 60, texture: "twinkle", life: 1200 });
+      if (this.motion) this.cameras.main.flash(180, 255, 255, 255, false);
+    } else {
+      uiApi.sfx("birth");
+      this.burst(x, y, [0xff9db0, 0xffffff, col], 10, { speed: 50, gravity: -30, texture: "twinkle", life: 900 });
+    }
+    this.hopAnimals(enc.id);
+  }
+
+  private onParcel(key: string) {
+    const [px, py] = key.split(",").map(Number);
+    const S = this.sim.map.parcelSize * T;
+    const x = px * S + S / 2;
+    const y = py * S + S / 2;
+    uiApi.sfx("research");
+    if (!this.motion) return;
+    const g = this.add.graphics().setDepth(61);
+    const st = { a: 0.6 };
+    this.tweens.add({
+      targets: st,
+      a: 0,
+      duration: 900,
+      onUpdate: () => g.clear().fillStyle(0xe9c34a, st.a * 0.35).fillRect(px * S, py * S, S, S).lineStyle(2, 0xe9c34a, st.a).strokeRect(px * S, py * S, S, S),
+      onComplete: () => g.destroy(),
+    });
+    this.burst(x, y, [0xe9c34a, 0xffffff], 30, { speed: 120, gravity: 80, texture: "twinkle", life: 1000 });
   }
 
   private moveCameraKeys(delta: number) {

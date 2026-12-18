@@ -52,8 +52,13 @@ Every sprite is **generated from code** in `tools/art/` and written to
 - `pixel.ts` — canvas, palette helpers, matrix drawing, outline, scaling.
 - `animals.ts` — family templates, patterns, glow halo, idle bob.
 - `world.ts` — ground tiles (8 types × 4 variants), decor, buildings, belts.
-- `codex/items.ts` — the 14 item icons, produced by **OpenAI Codex CLI** from a
-  written spec and reviewed before import (see `tools/art/codex/PROVENANCE.md`).
+- `codex/items.ts`, `codex/items2.ts` — the 22 item icons (14 + 8), produced by
+  **OpenAI Codex CLI** in two batches from a written spec and reviewed before
+  import (see `tools/art/codex/PROVENANCE.md`).
+- 0.2 added four animal families to `animals.ts`: duck (orange bill and feet),
+  caprine (backward horns, beard), camelid (long neck, fleece), larva
+  (segmented body for the fictional Lumen; glows like other fictional rarities).
+  `tools/art/preview/new-animals.ts` renders a review sheet of those rows.
 
 No external image, font sprite or asset pack is used. `screenshots/sprite-sheet.png`
 is a 3× preview of the generated sheets.

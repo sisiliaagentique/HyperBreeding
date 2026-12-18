@@ -12,8 +12,42 @@ Machine: Apple M2, macOS, Node 26.8.1, npm. Engine: TypeScript + Phaser 3.90.0
 | M2 — breeding & collection | ✓ | Breeding with odds/pity/cooldowns, mutations, encyclopedia, rarity guide, merchant, auctions |
 | M3 — industry | ✓ | Research tree, collectors, belts moving items, machines with statuses, warehouse, shipping dock, processing unit, production dashboard |
 | M4 — polish & proof | ✓ | Codex item icons, balance bots (120 days × 4 strategies × 4 seeds), perf benchmark, Playwright screenshots + smoke test, docs, CI, Pages |
+| 0.2 — content & juice | ✓ | +4 species / +20 varieties / +8 items / +5 recipes / down workshop / 2 research nodes, Codex icon batch 2, 4 sprite families; SFX + particles + flying items/coins + money ticker + daily report; collector filter + jam hints; 7 new tests |
 
-## Commands run and observed results (latest)
+## Commands run and observed results — 0.2.0
+
+| Command | Result |
+|---|---|
+| `npx tsc --noEmit` | no errors |
+| `npx vitest run` | **5 files, 61 tests passed** (54 previous + `tests/content.test.ts`: new species/products/recipes catalog checks, ducks in the coop, goat cheese, down workshop gating, lumen gating, secret variety never sold, collector filter) |
+| `npx tsx tools/art/build-sprites.ts` | `56 varieties, 13 buildings, 22 icons (22 from Codex batch)` |
+| `npm run build` | OK (JS 1.36 MB, 371 KB gzip) |
+| `npm run screenshots` | 9 screenshots, UI smoke test passed, **no console errors** |
+| `npm run balance -- --days 120 --seeds 4` | `docs/balance-report.md`; 120-day net worth idle 10.6 k / casual 293 k / breeder 70 k / industrial 44 k |
+| `npx tsx tools/balance-sim.ts --days 120 --seeds 12 --only breeder` | first red day 31–62, first blue on 6/12 seeds (67–119) — see BALANCING.md iteration 9 |
+| `npm run perf` | 100 / 500 / 1000 animals: 0.28 / 1.11 / 2.12 ms per simulated second (p99 2.40), saves 35 / 152 / 297 KiB |
+
+Manual playtest 0.2 (in-app browser, real clicks + accelerated time between
+actions): new game → bought a Pékin duck (lands in the coop) → built a pen
+(drop + dust) → bought an Alpine goat → clicked the coop bubble (pop, “+11 / +2”,
+eggs flying to the stock gauge) → sold all milk (cash sound, coins to the
+money counter, “+257 ¢”) → researched automation (float text) → collector with
+the new filter set to “Œuf” in the inspector (duck eggs stayed in the coop) →
+picked two ducks and bred them (odds shown, duckling born) → daily report toast
+→ showcase farm with goats, alpacas and lumen larvae in their enclosures,
+encyclopedia lists 12 species / 56 cards. Found and fixed: “undefined” error
+toast after silent successes; research float text at the screen corner; the
+showcase egg line jammed by duck eggs (→ collector filter + hints); duck/goat
+too profitable.
+
+Frame timing at 1000 animals (`?bench=1000`, zoom 1×): “Collect all” costs
+≈4–8 ms of script. Occasional ≈0.9 s frames were seen around day changes even
+with no collect; the Long Animation Frame API reported **0 ms blocking and no
+script** for them, i.e. the delay is outside the page's JS (embedded pane,
+with a balance run loading the CPU at the time). Not reproduced in a normal
+browser tab — not measured there.
+
+## Commands run and observed results — 0.1.0
 
 | Command | Result |
 |---|---|
@@ -64,7 +98,15 @@ A regular browser tab was not benchmarked.
 - Balance targets not met: first red ~15 days late; raw goods outscale
   processing (BALANCING.md → Known imbalances).
 
-## Next tasks
+## Next tasks (after 0.2)
+
+1. Human playtest of the breeding pace (BALANCING iteration 9) and the mid-game
+   plateau now visible in the daily report.
+2. Belt splitters, a multi-input machine UI, and an industrial bot that runs
+   the dairy/textile/down lines.
+3. English strings for the 0.2 content, touch controls, Electron build.
+
+## Next tasks (0.1, kept for history)
 
 1. Human playtest and mid-game re-tune (storage upkeep or deeper processed markets).
 2. Belt splitters/filters and a multi-input machine UI (neon textile line).

@@ -38,7 +38,27 @@
    "bison_blanc": 32,
    "neolapin_cendre": 33,
    "neolapin_cyan": 34,
-   "neolapin_spectre": 35
+   "neolapin_spectre": 35,
+   "pekin": 36,
+   "coureur_indien": 37,
+   "rouen": 38,
+   "cayuga": 39,
+   "canard_mercure": 40,
+   "alpine": 41,
+   "saanen": 42,
+   "anglo_nubienne": 43,
+   "angora": 44,
+   "valais_col_noir": 45,
+   "chevre_basalte": 46,
+   "chevre_eclipse": 47,
+   "huacaya": 48,
+   "suri": 49,
+   "alpaga_gris_rose": 50,
+   "alpaga_givre": 51,
+   "lumen_ambre": 52,
+   "lumen_azur": 53,
+   "lumen_nacre": 54,
+   "lumen_diademe": 55
   }
  },
  "buildings": {
@@ -78,6 +98,10 @@
    "w": 3,
    "h": 3
   },
+  "down_workshop": {
+   "w": 2,
+   "h": 2
+  },
   "slaughterhouse": {
    "w": 3,
    "h": 3
@@ -105,7 +129,15 @@
   "textile": 10,
   "premium_textile": 11,
   "fertilizer": 12,
-  "meat_crate": 13
+  "meat_crate": 13,
+  "duck_egg": 14,
+  "down": 15,
+  "goat_milk": 16,
+  "alpaca_fiber": 17,
+  "lumen_silk": 18,
+  "goat_cheese": 19,
+  "quilt": 20,
+  "lumen_cloth": 21
  },
  "decorCount": 7
 }

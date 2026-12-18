@@ -12,7 +12,12 @@ for 120 in-game days (1 day = 120 s) on 4 seeds. The latest full output is in
 | idle | Collects and sells once per day; never buys anything. Checks the passive floor and that nothing soft-locks. |
 | casual | Collects/sells every minute, buys the best income-per-price animal, builds enclosures and warehouses, buys parcels, researches capacity/storage/productivity. |
 | breeder | Casual + keeps a 2-slot nursery, breeds the pair with the best `chance × value`, culls duplicates, buys non-yellow merchant offers, researches genetics/exotics/biolab. |
-| industrial | Researches automation then shipping; lays a fixed line coop → collector → belt → egg packer → belt → warehouse (later shipping dock); collects every 90 s. |
+| industrial | Researches automation then shipping; lays a fixed line coop → collector (filtered to hen eggs) → belt → egg packer → belt → warehouse (later shipping dock); builds storage first when the shed is > 80 % full; collects every 90 s. |
+
+Since 0.2 every buying bot skips an animal whose output no longer pays its
+upkeep at today's (saturated) price. Experiment flags: `--only breeder`,
+`--seeds 12`, `--coop leghorn,holstein,…` (override the coop stock), `--diag`
+(dump end-state buildings/animals/sales to stderr).
 
 The bots are deliberately simple and only use the public commands the UI calls.
 
@@ -23,10 +28,10 @@ The bots are deliberately simple and only use the public commands the UI calls.
 | First animal pays for itself | 2–3 days | hen 60 ¢, nets ≈34 ¢/day before saturation | ✓ |
 | First parcel | day 15–25 for an active player | casual 21–23, industrial 17–20, breeder 17–22 | ✓ |
 | Idle never soft-locks, earns a floor | > 0, no aid needed | ≈90 ¢/day, 0 aid | ✓ |
-| First red variety (active breeder) | day 25–35 | day 36–56 | ✗ slightly slow |
-| First blue variety (active breeder) | day 60–110 | day 99–104 on 4/4 seeds | ✓ |
+| First red variety (active breeder) | day 25–35 | 0.2: day 31–62 (median ≈45, 12 seeds) | ✗ slow |
+| First blue variety (active breeder) | day 60–110 | 0.2: day 67–119 on 6/12 seeds, none by day 120 on 6/12 | ✗ only half the runs |
 | First purple | not within 120 days by breeding (endgame / auction) | none | ✓ by design |
-| Automation worth building | industrial ≥ casual by day 120 | 175 k vs 238 k net worth | ✗ raw-goods spam still wins |
+| Automation worth building | industrial ≥ casual by day 120 | 0.2: 44 k vs 293 k net worth | ✗ raw-goods spam still wins |
 
 ## Iterations (evidence → change)
 
@@ -37,6 +42,15 @@ The bots are deliberately simple and only use the public commands the UI calls.
 | 3 | Casual net worth plateaued at ≈28 k from day 75: enclosure buffers were full because the 150–300 stock filled up — storage, not production, was the wall. | Bot builds warehouses when stock > 80 %. Kept as a real game lesson (the production dashboard flags full buffers). |
 | 4 | Breeder: first red day 48–81, no blue in 120 days. | Red- and blue-target mutation chances ×1.5, then red ×1.3 more; yellow-target chances ×1.25; breeding cooldowns −35 % (chicken 120 → 80 s…). |
 | 5 | Tried a lower price floor (`minFactor` 0.45 → 0.30) to weaken raw-goods dumping. | It hurt the industrial line more than the casual spam (industrial 175 k → 52 k, casual 238 k → 196 k), so it was **reverted** to 0.45. |
+
+### 0.2.0 — new species (12 species, 56 varieties)
+
+| # | Observation | Change |
+|---|---|---|
+| 6 | Ducks (Pékin) and goats (Alpine) paid back in ≈1.6 days vs 1.8 for the hen: the coop's new stock would have replaced hens. | Duck egg 11 → 9, down 34 → 26, cycles 30/95 s → 40/150 s, upkeep 3 → 5; goat milk 19 → 16. Hen stays the fastest payback (≈1.8 d), duck/goat ≈1.9 d. |
+| 7 | Industrial net worth fell from 175 k to 41 k. `--diag` showed ducks bought into line coops: the collector put duck eggs and down on the egg belt and the packer refused them (belt jammed). A human hits the same wall. | Game: collector **item filter** + jam hints in the inspector. Bot: filters line collectors to hen eggs. |
+| 8 | Comparing with 0.1 via `--diag`: the 0.1 industrial “175 k” was mostly 2 000+ eggs/wool/milk hoarded in 27 warehouses, valued in net worth (it had 19.7 k cash). In 0.2 the bot sells across more markets and holds little stock; at ≈645 animals upkeep (≈3–4 k/day) eats what saturated markets pay. | No rule change; documented. The game now shows a **daily sales vs upkeep toast** so a player sees this plateau. Bot rules (skip unprofitable animals, storage first) produced identical numbers on these seeds — the plateau is market saturation, not bot waste. |
+| 9 | Breeder bot, 12 seeds: first red ≈ day 45, first blue on 6/12 seeds by day 120 (0.1 had 4/4 at day 99–104 on 4 seeds). With the 0.1 coop stock (no ducks/goats) the 4-seed run reached blue on 2/4 — part dilution over more species, part seed noise. | Tried red → blue ×1.2, then yellow → red ×1.25 + red → blue ×1.5, on the same 12 seeds: no measurable gain (still ≈6/12 blue; ×1.2 was byte-identical). **Reverted** to the 0.1 odds: the bot's pairing, not the odds, is the bottleneck. Needs a human playtest. |
 
 ## Rarity odds (current catalog)
 
@@ -62,5 +76,8 @@ genetics II ×1.5). Full table: `docs/balance-report.md`.
    playtest is needed before touching the odds again.
 3. **Parcel price growth (×1.45)** becomes the main money sink after 10 parcels
    (≈25 k each); fine as a sink, but late parcels feel punitive.
-4. Industrial bot only uses the egg line; dairy/textile/biogas chains are covered
-   by unit tests, not by the balance bots.
+4. Industrial bot only uses the egg line; dairy/textile/biogas/down/lumen chains
+   are covered by unit tests, not by the balance bots.
+5. **Breeding pace regressed with more species** (iteration 9). A focused human
+   should beat the bot; if not, the lever is probably the merchant (more red
+   offers of the species you already breed) rather than raw odds.

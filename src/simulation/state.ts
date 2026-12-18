@@ -25,6 +25,8 @@ export interface BuildingInstance {
   input: Record<string, number>;
   output: Record<string, number>;
   recipeId: string | null;
+  /** collector item filter (null/absent = take everything) */
+  filter?: string | null;
   progress: number; // seconds into current craft
   crafting: boolean;
   /** conveyor slot */

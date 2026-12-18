@@ -14,38 +14,38 @@ One in-game day = 120 s. Seeds: 1000, 8919, 16838, 24757. Tutorial rewards disab
 
 | day | idle | casual | breeder | industrial |
 |---:|---:|---:|---:|---:|
-| 1 | 661 | 635 | 590 | 580 |
-| 5 | 1,006 | 1,142 | 904 | 882 |
-| 10 | 1,436 | 2,665 | 1,515 | 2,098 |
-| 20 | 2,273 | 6,703 | 2,820 | 4,871 |
-| 30 | 3,097 | 17,454 | 5,125 | 8,465 |
-| 50 | 4,762 | 68,489 | 10,895 | 13,619 |
-| 75 | 6,886 | 167,489 | 22,031 | 33,957 |
-| 100 | 8,930 | 238,239 | 43,599 | 96,215 |
-| 120 | 10,565 | 238,100 | 72,473 | 175,265 |
+| 1 | 661 | 618 | 599 | 568 |
+| 5 | 1,010 | 1,136 | 988 | 888 |
+| 10 | 1,429 | 2,926 | 1,724 | 2,186 |
+| 20 | 2,278 | 8,266 | 3,721 | 6,702 |
+| 30 | 3,113 | 17,064 | 6,239 | 11,719 |
+| 50 | 4,763 | 61,908 | 16,128 | 21,528 |
+| 75 | 6,873 | 161,308 | 31,278 | 36,934 |
+| 100 | 8,935 | 255,321 | 52,218 | 39,850 |
+| 120 | 10,593 | 293,247 | 69,819 | 43,727 |
 
 ## Earnings per day (mean)
 
 | day | idle | casual | breeder | industrial |
 |---:|---:|---:|---:|---:|
-| 1 | 102 | 172 | 184 | 117 |
-| 5 | 83 | 408 | 266 | 249 |
-| 10 | 93 | 804 | 326 | 566 |
-| 20 | 89 | 757 | 585 | 675 |
-| 30 | 87 | 1,490 | 747 | 948 |
-| 50 | 94 | 631 | 1,263 | 586 |
-| 75 | 88 | 1,226 | 1,719 | 4,928 |
-| 100 | 91 | 2,357 | 2,807 | 12,141 |
-| 120 | 90 | 33,477 | 10,634 | 3,787 |
+| 1 | 102 | 167 | 163 | 116 |
+| 5 | 90 | 460 | 288 | 280 |
+| 10 | 94 | 873 | 380 | 750 |
+| 20 | 96 | 1,736 | 849 | 836 |
+| 30 | 88 | 2,302 | 1,362 | 1,998 |
+| 50 | 86 | 4,724 | 1,754 | 1,538 |
+| 75 | 86 | 1,371 | 2,712 | 2,716 |
+| 100 | 92 | 1,126 | 4,048 | 1,431 |
+| 120 | 86 | 38,605 | 3,794 | 3,333 |
 
 ## End state (day 120, mean)
 
-| strategy | money | animals | buildings | parcels | discovered /36 | research | breedings | mutations | aid | ms/day |
+| strategy | money | animals | buildings | parcels | discovered /56 | research | breedings | mutations | aid | ms/day |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| idle | 10,400 | 3 | 1 | 1 | 1.0 | 0 | 0 | 0.0 | 0.0 | 0.56 |
-| casual | 26,836 | 587 | 293 | 15 | 4.0 | 3 | 0 | 0.0 | 0.0 | 117.47 |
-| breeder | 5,953 | 132 | 178 | 11 | 19.5 | 7 | 1,100 | 119.3 | 0.0 | 55.01 |
-| industrial | 27,725 | 747 | 286 | 12 | 4.0 | 6 | 0 | 0.0 | 0.0 | 126.06 |
+| idle | 10,428 | 3 | 1 | 1 | 1.0 | 0 | 0 | 0.0 | 0.0 | 2.53 |
+| casual | 53,038 | 601 | 294 | 15 | 6.0 | 3 | 0 | 0.0 | 0.0 | 156.71 |
+| breeder | 16,645 | 173 | 147 | 9 | 25.3 | 7 | 1,146 | 130.3 | 0.0 | 84.85 |
+| industrial | 3,528 | 645 | 140 | 7 | 6.0 | 6 | 0 | 0.0 | 0.0 | 189.07 |
 
 ## Unlock / milestone days (per seed)
 
@@ -62,28 +62,28 @@ One in-game day = 120 s. Seeds: 1000, 8919, 16838, 24757. Tutorial rewards disab
 
 | seed | first red | first blue | first purple | first parcel | research done (in order) | rarest owned |
 |---|---:|---:|---:|---:|---|---|
-| 1000 | — | — | — | 21 | husbandry, storage_2, productivity | leghorn |
-| 8919 | — | — | — | 21.5 | husbandry, storage_2, productivity | leghorn |
-| 16838 | — | — | — | 21 | husbandry, storage_2, productivity | leghorn |
-| 24757 | — | — | — | 21.1 | husbandry, storage_2, productivity | leghorn |
+| 1000 | — | — | — | 16.8 | husbandry, storage_2, productivity | leghorn |
+| 8919 | — | — | — | 16.9 | husbandry, storage_2, productivity | leghorn |
+| 16838 | — | — | — | 19.5 | husbandry, storage_2, productivity | leghorn |
+| 24757 | — | — | — | 19 | husbandry, storage_2, productivity | leghorn |
 
 **breeder**
 
 | seed | first red | first blue | first purple | first parcel | research done (in order) | rarest owned |
 |---|---:|---:|---:|---:|---|---|
-| 1000 | 56.1 | 99.3 | — | 18.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | mouton_cuivre |
-| 8919 | 36.2 | 102.6 | — | 22.2 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | poule_neon |
-| 16838 | 50.5 | 103.1 | — | 17.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | mouton_cuivre |
-| 24757 | 51.7 | 104 | — | 19.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | poule_neon |
+| 1000 | 43.6 | — | — | 15.2 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | ayam_cemani |
+| 8919 | 42.3 | — | — | 16.7 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | valais_col_noir |
+| 16838 | 46.5 | — | — | 18.2 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | valais_blacknose |
+| 24757 | 30.9 | 68.1 | — | 16.5 | genetics_1, husbandry, merchant_network, exotic_fauna, genetics_2, productivity, biolab | canard_mercure |
 
 **industrial**
 
 | seed | first red | first blue | first purple | first parcel | research done (in order) | rarest owned |
 |---|---:|---:|---:|---:|---|---|
-| 1000 | — | — | — | 19.5 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 8919 | — | — | — | 17.3 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 16838 | — | — | — | 20.3 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
-| 24757 | — | — | — | 18.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 1000 | — | — | — | 15.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 8919 | — | — | — | 15 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 16838 | — | — | — | 15.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
+| 24757 | — | — | — | 15.8 | automation_1, auto_shipping, husbandry, storage_2, logistics_2, productivity | leghorn |
 
 ## Mutation odds (catalog, research ×1, pity applied)
 
@@ -94,32 +94,48 @@ Expected breedings = mean number of breedings of that exact pair until the first
 | rhode_island | yellow ★★ (rank 2) | leghorn × leghorn | 7.50 % | 10 | 8 |
 | charolaise | yellow ★★ (rank 2) | holstein × holstein | 7.50 % | 10 | 8 |
 | duroc | yellow ★★ (rank 2) | large_white × large_white | 7.50 % | 10 | 8 |
+| saanen | yellow ★★ (rank 2) | alpine × alpine | 7.50 % | 10 | 8 |
 | marans | yellow ★★★ (rank 3) | rhode_island × rhode_island | 6.25 % | 12 | 10 |
 | marans | yellow ★★★ (rank 3) | leghorn × rhode_island | 3.75 % | 18 | 15 |
 | jacob | yellow ★★★ (rank 3) | merinos × merinos | 6.25 % | 12 | 10 |
+| coureur_indien | yellow ★★★ (rank 3) | pekin × pekin | 6.25 % | 12 | 10 |
 | highland | yellow ★★★★ (rank 4) | charolaise × charolaise | 5.00 % | 14 | 12 |
 | kunekune | yellow ★★★★ (rank 4) | duroc × duroc | 5.00 % | 14 | 12 |
+| rouen | yellow ★★★★ (rank 4) | coureur_indien × coureur_indien | 5.00 % | 14 | 12 |
+| anglo_nubienne | yellow ★★★★ (rank 4) | saanen × saanen | 5.00 % | 14 | 12 |
 | silkie | yellow ★★★★★ (rank 5) | marans × marans | 5.00 % | 14 | 12 |
 | mangalica | red ★ (rank 6) | kunekune × kunekune | 3.90 % | 17 | 14 |
+| angora | red ★ (rank 6) | anglo_nubienne × anglo_nubienne | 3.90 % | 17 | 14 |
 | white_park | red ★★ (rank 7) | highland × highland | 2.93 % | 21 | 18 |
 | ouessant | red ★★ (rank 7) | jacob × jacob | 3.90 % | 17 | 14 |
+| cayuga | red ★★ (rank 7) | rouen × rouen | 3.90 % | 17 | 14 |
 | ayam_cemani | red ★★★ (rank 8) | marans × silkie | 2.93 % | 21 | 18 |
 | ayam_cemani | red ★★★ (rank 8) | silkie × silkie | 1.95 % | 28 | 24 |
 | autruche_masai | red ★★★ (rank 8) | autruche_noire × autruche_noire | 3.90 % | 17 | 14 |
+| valais_col_noir | red ★★★ (rank 8) | angora × angora | 2.34 % | 25 | 21 |
+| suri | red ★★★ (rank 8) | huacaya × huacaya | 3.90 % | 17 | 14 |
 | valais_blacknose | red ★★★★ (rank 9) | ouessant × ouessant | 2.34 % | 25 | 21 |
 | bison_bois | red ★★★★ (rank 9) | bison_plaines × bison_plaines | 3.90 % | 17 | 14 |
 | autruche_leucique | red ★★★★★ (rank 10) | autruche_masai × autruche_masai | 1.95 % | 28 | 24 |
+| alpaga_gris_rose | red ★★★★★ (rank 10) | suri × suri | 1.95 % | 28 | 24 |
 | poule_neon | blue ★ (rank 11) | ayam_cemani × ayam_cemani | 0.60 % | 70 | 56 |
+| lumen_azur | blue ★ (rank 11) | lumen_ambre × lumen_ambre | 0.75 % | 59 | 48 |
 | vache_chromee | blue ★★ (rank 12) | white_park × white_park | 0.53 % | 79 | 61 |
 | neolapin_cyan | blue ★★ (rank 12) | neolapin_cendre × neolapin_cendre | 0.75 % | 59 | 48 |
 | porc_phosphore | blue ★★★ (rank 13) | mangalica × mangalica | 0.45 % | 89 | 69 |
 | bison_blanc | blue ★★★ (rank 13) | bison_bois × bison_bois | 0.60 % | 70 | 56 |
+| canard_mercure | blue ★★★ (rank 13) | cayuga × cayuga | 0.60 % | 70 | 56 |
 | mouton_cuivre | blue ★★★★ (rank 14) | valais_blacknose × valais_blacknose | 0.38 % | 104 | 79 |
+| chevre_basalte | blue ★★★★ (rank 14) | valais_col_noir × valais_col_noir | 0.38 % | 104 | 79 |
+| alpaga_givre | blue ★★★★ (rank 14) | alpaga_gris_rose × alpaga_gris_rose | 0.38 % | 104 | 79 |
 | capybara_dore | blue ★★★★★ (rank 15) | capybara × capybara | 0.45 % | 89 | 69 |
+| lumen_nacre | blue ★★★★★ (rank 15) | lumen_azur × lumen_azur | 0.45 % | 89 | 69 |
 | mouton_stellaire | purple ★ (rank 16) | mouton_cuivre × mouton_cuivre | 0.07 % | 493 | 347 |
 | capybara_lunaire | purple ★★ (rank 17) | capybara_dore × capybara_dore | 0.06 % | 572 | 402 |
+| lumen_diademe | purple ★★ (rank 17) | lumen_nacre × lumen_nacre | 0.06 % | 572 | 402 |
 | poule_prismatique | purple ★★★ (rank 18) | poule_neon × poule_neon | 0.08 % | 433 | 306 |
 | poule_prismatique | purple ★★★ (rank 18) | poule_neon × ayam_cemani | 0.03 % | 1128 | 787 |
+| chevre_eclipse | purple ★★★ (rank 18) | chevre_basalte × chevre_basalte | 0.06 % | 572 | 402 |
 | vache_aurore | purple ★★★★ (rank 19) | vache_chromee × vache_chromee | 0.06 % | 572 | 402 |
 | neolapin_spectre | purple ★★★★★ (rank 20) | neolapin_cyan × neolapin_cyan | 0.05 % | 683 | 479 |
 

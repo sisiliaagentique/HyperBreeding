@@ -11,7 +11,8 @@ import { fmtMoney, fmtNum, fmtPct, setLang, t, tLog } from "../i18n/i18n";
 import { store } from "./store";
 import { morph } from "./morph";
 import { uiApi } from "./api";
-import { sfx } from "./audio";
+import { sfx, type SfxName } from "./audio";
+import { MoneyTicker, coinsToMoney, floatText, itemsToStock } from "./fx";
 import { bar, esc, itemIcon, rarityBadge, secs, sparkline, spriteHTML, starsHTML, varietyName } from "./widgets";
 
 type PanelId = "market" | "animals" | "research" | "encyclopedia" | "production" | "settings" | "rarity" | "build" | null;
@@ -34,6 +35,9 @@ export class UI {
   private buildCat: "enclosure" | "industry" | "logistics" = "enclosure";
   private lastLog = 0;
   private dirty = true;
+  private money = new MoneyTicker(0);
+  private lastActionAt: { x: number; y: number } | null = null;
+  private earnedAtDayStart = 0;
   private el = (id: string) => document.getElementById(id)!;
 
   constructor(private sim: Sim, private host: UiHost) {
@@ -45,6 +49,19 @@ export class UI {
       this.toast(t(key, params), "error");
     };
     uiApi.sfx = sfx;
+    uiApi.itemsToStock = itemsToStock;
+    uiApi.coinsToMoney = coinsToMoney;
+    uiApi.floatText = floatText;
+    this.money = new MoneyTicker(Math.floor(sim.state.money));
+    this.earnedAtDayStart = sim.state.stats.totalEarned;
+    sim.events.on("earned", (e) => {
+      if (e.source !== "sale" && e.source !== "animal") return;
+      // market / animal sales are triggered from the DOM: burst from the clicked control
+      const from = this.lastActionAt ?? { x: innerWidth / 2, y: innerHeight / 2 };
+      sfx("cash", { amount: e.amount });
+      floatText(from.x, from.y - 10, `+${fmtNum(e.amount)} ¢`, "gain big");
+      coinsToMoney(e.amount, from.x, from.y);
+    });
     this.lastLog = sim.state.log.length ? sim.state.log[sim.state.log.length - 1].tick : 0;
     sim.events.on("log", (e) => this.onLog(e.text, e.kind, e.rank));
     sim.events.on("tutorial", () => (this.dirty = true));
@@ -56,6 +73,12 @@ export class UI {
     this.renderInspector(true);
     let last = 0;
     const loop = (now: number) => {
+      const shown = this.money.shown;
+      this.money.update(Math.floor(this.sim.state.money), now);
+      if (this.money.shown !== shown) {
+        const m = document.querySelector("#hud [data-hud=money]");
+        if (m) m.textContent = fmtMoney(this.money.shown);
+      }
       if (now - last > 250) {
         last = now;
         this.renderHUD();
@@ -82,9 +105,10 @@ export class UI {
     return !!a && this.el(id).contains(a) && (a.tagName === "INPUT" || a.tagName === "SELECT" || a.tagName === "TEXTAREA");
   }
 
-  private result(r: { ok: boolean; error?: string; params?: Record<string, string | number> }, okSfx: Parameters<typeof sfx>[0] = "click") {
-    if (r.ok) sfx(okSfx);
-    else uiApi.error(r.error!, r.params);
+  private result(r: { ok: boolean; error?: string; params?: Record<string, string | number> }, okSfx: SfxName | null = "click") {
+    if (r.ok) {
+      if (okSfx) sfx(okSfx);
+    } else uiApi.error(r.error!, r.params);
     this.dirty = true;
     this.renderInspector(true);
     this.renderPanel(true);
@@ -152,6 +176,10 @@ export class UI {
 
   private act(act: string, d: DOMStringMap, el: HTMLElement) {
     const sim = this.sim;
+    if (el !== document.body) {
+      const r = el.getBoundingClientRect();
+      this.lastActionAt = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    } else this.lastActionAt = null;
     switch (act) {
       case "panel":
         this.openPanel(this.panel === d.id ? null : (d.id as PanelId));
@@ -182,16 +210,16 @@ export class UI {
         this.toast(t("set.saved"), "info");
         break;
       case "collectAll": {
-        const r = sim.collectAll();
-        if (r.ok && r.value > 0) sfx("coin");
+        const r = sim.collectAll(); // the scene animates each "collected" event
+        if (r.ok && r.value === 0) sfx("click");
         else if (!r.ok) uiApi.error(r.error, r.params);
         break;
       }
       case "collect":
-        this.result(sim.collect(d.id!), "coin");
+        this.result(sim.collect(d.id!), null);
         break;
       case "sell":
-        this.result(sim.sellItem(d.item!, Math.min(Number(d.qty), sim.state.inventory[d.item!] ?? 0) || Number(d.qty)), "coin");
+        this.result(sim.sellItem(d.item!, Math.min(Number(d.qty), sim.state.inventory[d.item!] ?? 0) || Number(d.qty)), null);
         break;
       case "deselect":
         store.select(null);
@@ -226,7 +254,7 @@ export class UI {
         if (!a) break;
         const v = sim.cat.variety(a.varietyId);
         this.confirm(`${esc(a.name)} (${esc(v.displayName)}) → ${fmtMoney(sim.animalSellPrice(a))} ?`, () => {
-          if (this.result(sim.sellAnimal(a.id), "coin")) store.select(a.enclosureId ? { kind: "building", id: a.enclosureId } : null);
+          if (this.result(sim.sellAnimal(a.id), null)) store.select(a.enclosureId ? { kind: "building", id: a.enclosureId } : null);
         });
         break;
       }
@@ -263,7 +291,7 @@ export class UI {
         const b = sim.state.buildings[d.id!];
         if (!b) break;
         const def = sim.def(b);
-        this.confirm(t("demolish.confirm", { name: def.name, refund: Math.floor(def.cost / 2) }), () => this.result(sim.demolish(b.id), "coin"), true);
+        this.confirm(t("demolish.confirm", { name: def.name, refund: Math.floor(def.cost / 2) }), () => this.result(sim.demolish(b.id), "demolish"), true);
         break;
       }
       case "buyCoop":
@@ -280,7 +308,9 @@ export class UI {
         this.renderPanel(true);
         break;
       case "research":
-        this.result(sim.doResearch(d.id!), "discover");
+        if (this.result(sim.doResearch(d.id!), "research") && this.lastActionAt) {
+          floatText(this.lastActionAt.x, this.lastActionAt.y - 12, t("fx.researched"), "research");
+        }
         break;
       case "encDetail":
         this.encDetail = d.id ?? null;
@@ -346,6 +376,9 @@ export class UI {
         this.result(r);
         break;
       }
+      case "filter":
+        this.result(sim.setFilter(el.dataset.id!, el.value || null));
+        break;
       case "volume": s.volume = Number(el.value); break;
       case "uiScale": s.uiScale = Number(el.value); break;
       case "lang": s.lang = el.value as "fr" | "en"; setLang(s.lang); break;
@@ -414,7 +447,16 @@ export class UI {
   };
 
   private onLog(text: string, kind: string, rank?: number) {
-    if (kind === "info" && text.startsWith("log.upkeepPaid")) return; // too chatty
+    if (text.startsWith("log.upkeepPaid") || text.startsWith("log.upkeepFailed")) {
+      // daily report: what the farm earned vs what the animals cost (saturation shows up here first)
+      const earned = Math.round(this.sim.state.stats.totalEarned - this.earnedAtDayStart);
+      this.earnedAtDayStart = this.sim.state.stats.totalEarned;
+      const cost = Number(/"cost":(\d+)/.exec(text)?.[1] ?? 0);
+      const paid = text.startsWith("log.upkeepPaid");
+      const net = earned - (paid ? cost : 0);
+      this.toast(t("day.report", { earned: fmtNum(earned), cost: fmtNum(cost), net: `${net >= 0 ? "+" : "−"}${fmtNum(Math.abs(net))}` }), net >= 0 ? "sale" : "error");
+      if (paid) return;
+    }
     const html = tLog(text, this.resolveLogParam);
     if (kind === "mutation") {
       sfx("mutation");
@@ -448,9 +490,9 @@ export class UI {
       .join("");
     morph(this.el("hud"), `
       <div class="brand">HYPER<span>BREEDING</span></div>
-      <div class="stat money" title="Crédits">${fmtMoney(s.money)}</div>
+      <div class="stat money" data-hud="money" title="Crédits">${fmtMoney(this.money.shown)}</div>
       <div class="stat">${t("hud.day", { day: sim.day })} · ${String(hour).padStart(2, "0")}:${String(min).padStart(2, "0")}</div>
-      <div class="stat ${used >= cap ? "bad" : ""}" title="Stock global">${t("hud.storage", { used, cap })} ${bar(used / cap, used >= cap ? "bad" : "")}</div>
+      <div class="stat ${used >= cap ? "bad" : ""}" data-hud="stock" title="Stock global">${t("hud.storage", { used, cap })} ${bar(used / cap, used >= cap ? "bad" : "")}</div>
       <div class="stat" title="${t("enc.title")}">📖 ${prog.found}/${prog.total}</div>
       ${dock ? `<button class="stat warn" data-act="focusDock">${t("hud.dock", { n: dock })}</button>` : ""}
       <div class="grow"></div>
@@ -570,16 +612,22 @@ export class UI {
         <label>${t("insp.recipe")} <select data-change="recipe" data-id="${b.id}">${opts}</select></label>
         <div class="io">${io}</div>
         <div>${t("insp.status")} : ${this.statusLabel(b.status)} · ${t("insp.rate", { n: sim.ratePerMinute(b) })}</div>
+        ${b.status === "wrongInput" ? `<div class="hint warn">${t("hint.wrongInput")}</div>` : ""}
         ${recipe ? bar(b.crafting ? b.progress / recipe.seconds : 0) : ""}
         <div class="kv"><span>${t("insp.input")} (${Object.values(b.input).reduce((a, c) => a + c, 0)}/${def.inputBuffer})</span><span>${this.bufferList(b.input)}</span></div>
         <div class="kv"><span>${t("insp.output")} (${Object.values(b.output).reduce((a, c) => a + c, 0)}/${def.outputBuffer})</span><span>${this.bufferList(b.output)}</span></div>
         <div class="row"><button data-act="load" data-id="${b.id}">${t("insp.load")}</button><button data-act="collect" data-id="${b.id}">${t("insp.collect")}</button></div>`;
     } else if (def.kind === "collector") {
-      body = `<div>${t("insp.status")} : ${this.statusLabel(b.status)} · ${t("insp.rate", { n: sim.ratePerMinute(b) })}</div>
+      const srcs = sim.collectorSources(b);
+      if (b.filter && !srcs.includes(b.filter)) srcs.push(b.filter);
+      const fopts = [`<option value="">${t("insp.filterAll")}</option>`, ...srcs.map((it) => `<option value="${it}" ${it === b.filter ? "selected" : ""}>${esc(sim.cat.item(it).name)}</option>`)].join("");
+      body = `<label title="${t("insp.filterHint")}">${t("insp.filter")} <select data-change="filter" data-id="${b.id}">${fopts}</select></label>
+        <div>${t("insp.status")} : ${this.statusLabel(b.status)} · ${t("insp.rate", { n: sim.ratePerMinute(b) })}</div>
         <div class="kv"><span>${t("insp.buffer")}</span><span>${this.bufferList(b.buffer)}</span></div>
         <div class="row"><button data-act="collect" data-id="${b.id}">${t("insp.collect")}</button></div>`;
     } else if (def.kind === "conveyor") {
       body = `<div>${t("insp.status")} : ${b.item ? this.statusLabel(b.status) : `<span class="muted">${t("insp.empty")}</span>`} · ${"→↓←↑"[b.dir]} · ${t("insp.rate", { n: sim.ratePerMinute(b) })}</div>
+        ${b.item && b.status === "blocked" ? `<div class="hint warn">${t("hint.beltBlocked")}</div>` : ""}
         ${b.item ? `<div>${itemIcon(b.item.itemId, 1)} ${esc(sim.cat.item(b.item.itemId).name)}</div>` : ""}
         <div class="row"><button data-act="rotate" data-id="${b.id}">${t("insp.rotate")} (R)</button></div>`;
     } else if (def.kind === "storage" || def.kind === "shipping") {

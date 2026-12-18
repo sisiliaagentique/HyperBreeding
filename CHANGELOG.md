@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.2.0 — 2026-12-18
+
+### Added
+- 4 species, 20 varieties: canard (Pékin, Coureur indien, Rouen, Cayuga,
+  fictional Mercure), chèvre (Alpine, Saanen, Anglo-nubienne, Angora, Col noir
+  du Valais, fictional Basalte and secret Éclipse), alpaga (Huacaya, Suri, gris
+  rosé, fictional Givre), and the fictional Lumen silk larva (ambré, azur,
+  nacré, Diadème). 56 varieties / 12 species in total, all 20 ranks covered.
+- 8 items (œuf de cane, duvet, lait de chèvre, fromage de chèvre, fibre
+  d'alpaga, soie lumen, tissu lumen, couette) with Codex-made icons (batch 2,
+  reviewed), 5 recipes, the down workshop, research “Plumasserie” and
+  “Sériciculture lumen”; alpacas join “Faune exotique”. Ducks and goats are
+  sold by the coop.
+- Four new procedural sprite families (duck, caprine, camelid, larva).
+- Collector item filter (inspector menu) for mixed enclosures; jam hints on
+  machines and belts that refuse a product.
+- Feedback: synthesised SFX (combo pops, cash register, dock deliveries,
+  machine thunks, births, research, parcels, demolition), particles, items and
+  coins flying to the HUD, rolling money counter, build drop + dust, animal
+  hops, mutation flash, parcel glow, daily sales/upkeep report.
+- Tests for the new content and the collector filter (61 tests).
+
+### Changed
+- Duck and goat products priced so a common hen still pays back fastest
+  (duck egg 9, down 26, goat milk 16; duck cycle 40 s / 150 s).
+- Balance bots: skip animals whose output no longer pays its upkeep; the
+  industrial bot filters its line collectors and builds storage first;
+  `--coop` and `--diag` flags for experiments.
+
+### Fixed
+- “Recherche terminée” float appeared at the screen corner (button re-rendered
+  before its position was read).
+- A successful action with no sound showed an “undefined” error toast.
+
 ## 0.1.0 — 2026-12-18
 
 First public version.

@@ -40,19 +40,26 @@ Base value rises strictly with rank across the whole catalogue (tested).
 
 ## Content
 
-- **Species (8):** poule, vache, cochon, mouton (conventional, pens/coop);
-  autruche, capybara, bison (exotic enclosure, research “Faune exotique”);
-  Néolapin (fictional, Biolab). Real breeds keep factual descriptions; every
+- **Species (12):** poule, canard, vache, chèvre, cochon, mouton (conventional,
+  coop/pens); autruche, capybara, alpaga, bison (exotic enclosure, research
+  “Faune exotique”); Néolapin (fictional, Biolab) and Lumen (fictional silk
+  larva, research “Sériciculture lumen” after Biolab). Real breeds keep factual descriptions; every
   fictional variety is labelled as such in data and UI.
-- **Varieties (36):** every one of the 20 ranks is represented. Three purple
+- **Varieties (56):** every one of the 20 ranks is represented. Four purple
   varieties are *secret* (hidden name until discovered).
-- **Items (14):** raw (œuf, lait, laine, lisier, œuf d'autruche, plumes, duvet de
-  bison, fibre néon) and processed (boîte d'œufs, produits laitiers, textile,
-  textile premium, engrais, caisse de viande).
-- **Buildings (13 + belt):** poulailler, enclos, enclos exotique, clapier-labo,
-  entrepôt, emballeuse, laiterie, filature, méthaniseur, unité de transformation,
-  station de collecte, convoyeur, quai d'expédition.
-- **Research (15 nodes)** unlocking machines, species, capacity, storage,
+- **Items (22):** raw (œuf, œuf de cane, duvet, lait, lait de chèvre, laine,
+  lisier, œuf d'autruche, plumes, duvet de bison, fibre d'alpaga, fibre néon,
+  soie lumen) and processed (boîte d'œufs, produits laitiers, fromage de
+  chèvre, textile, textile premium, couette, tissu lumen, engrais, caisse de
+  viande).
+- **Chains added in 0.2:** duck eggs → egg packer; goat milk → dairy (fromage
+  de chèvre); alpaca fibre → textile mill (premium); down + textile → down
+  workshop (couette); lumen silk → textile mill (tissu lumen, the most
+  valuable good).
+- **Buildings (14, belt included):** poulailler, enclos, enclos exotique, clapier-labo,
+  entrepôt, emballeuse, laiterie, filature, atelier de duvet, méthaniseur,
+  unité de transformation, station de collecte, convoyeur, quai d'expédition.
+- **Research (17 nodes)** unlocking machines, species, capacity, storage,
   production, mutation multipliers, merchant offers + auctions, belt speed.
 
 ## Breeding
@@ -92,12 +99,29 @@ encyclopedia discovery.
 ## Automation
 
 Collector (1 tile, must touch an enclosure) pulls from it every 2 s into a
-20-unit buffer and pushes onto any adjacent belt pointing away. Belts move
+20-unit buffer and pushes onto any adjacent belt pointing away. An optional
+**filter** makes it take a single product (mixed coops: hens' eggs go down the
+belt, duck eggs and down wait in the coop for a manual harvest); a machine or
+belt jammed by a refused product says so and points to the filter. Belts move
 one item per tile at 2 tiles/s (×2 with research). Machines accept only their
 recipe's inputs, show *waiting input / output full / no recipe / working*, and
 push output onto outgoing belts. Belts can end in a machine, a warehouse
 (→ global stock), or a shipping dock (sells automatically, 8 % fee). Items are
 conserved (tested: 40 eggs in, 40 eggs accounted for).
+
+## Feedback (“juice”)
+
+Every gain is seen and heard, so the loop feels rewarding without reading
+numbers: harvest = bubble pop + sparkle ring + floating “+N” + icons flying to
+the stock gauge, with a pentatonic pitch that climbs for quick successive
+harvests; market sales = cash-register sound scaled to the amount + coins
+flying into a rolling money counter; belt deliveries to the shipping dock are
+aggregated per dock (one sound + “+X ¢” per ~0.7 s, never a flood); machines
+puff and squash on each craft; buildings drop in with dust and a tiny camera
+shake; births sparkle in the tier colour, mutations add a flash and a burst;
+a new parcel glows gold. A daily toast reports sales vs upkeep, which is where
+market saturation becomes visible. Effects are culled off-screen, capped
+(90 DOM effects), and reduced-motion turns them off (sounds stay).
 
 ## Tutorial (7 objectives, skippable, rewarded)
 

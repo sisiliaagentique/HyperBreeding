@@ -26,6 +26,8 @@ const argNum = (k: string, d: number) => {
   return i >= 0 ? Number(args[i + 1]) : d;
 };
 const DAYS = argNum("--days", 120);
+// experiment knob: override the coop stock (e.g. --coop leghorn,holstein)
+if (args.includes("--coop")) (cat.balance.coop as { stock: string[] }).stock = args[args.indexOf("--coop") + 1].split(",");
 const SEEDS = argNum("--seeds", 4);
 
 // ───────────────────────────── strategy knobs ─────────────────────────────
@@ -168,6 +170,8 @@ class Bot {
     const stock = s.cat.balance.coop.stock;
     const ranked = [...stock].sort((a, b) => this.incomeRate(b) / s.coopPrice(b) - this.incomeRate(a) / s.coopPrice(a));
     for (const v of ranked) {
+      // a sensible player stops buying an animal whose output no longer pays its upkeep at today's prices
+      if (this.incomeRate(v) <= 0) continue;
       if (s.state.money < s.coopPrice(v) + reserve) continue;
       const home = s.findHome(v);
       if (!home) continue;
@@ -177,6 +181,7 @@ class Bot {
     }
     // no room: build the enclosure for the best variety
     const best = ranked[0];
+    if (this.incomeRate(best) <= 0) return false;
     const hab = s.cat.speciesOf(best).habitat;
     const type = ENCLOSURE_FOR[hab];
     const def = s.cat.building(type);
@@ -276,6 +281,9 @@ class Bot {
             if (!this.note(r)) throw new Error(`line build failed at ${p.type}: ${!r.ok && r.error}`);
           }
           const coop = s.buildingAt(x, y)!;
+          // mixed coops (ducks) would jam the egg packer: filter the collector to hen eggs
+          const col = s.buildingAt(x + 3, y + 1)!;
+          s.setFilter(col.id, "egg");
           for (let i = 0; i < 6; i++) s.buyFromCoop("leghorn", coop.id);
           this.lines++;
           return true;
@@ -305,6 +313,12 @@ class Bot {
     if (sec % 10 !== 0) return;
     this.research();
     if (this.st.industry) {
+      // storage first: a full shed stops manual collection of every non-line enclosure
+      const s = this.sim;
+      if (s.inventoryUsed() > s.inventoryCapacity() * 0.8 && s.state.money > s.cat.building("warehouse").cost + 120) {
+        const spot = this.findSpot("warehouse");
+        if (spot) this.note(s.build("warehouse", spot.x, spot.y));
+      }
       this.upgradeSinks();
       if (this.lines < 1 + Math.floor(this.sim.state.ownedParcels.length * 1.5)) this.buildLine();
     }
@@ -363,6 +377,13 @@ function runOne(st: Strategy, seed: number) {
     }
   }
   const ms = performance.now() - t0;
+  if (args.includes("--diag")) {
+    const byType: Record<string, Record<string, number>> = {};
+    for (const b of Object.values(sim.state.buildings)) ((byType[b.type] ??= {})[b.status] = (byType[b.type]?.[b.status] ?? 0) + 1);
+    const byVar: Record<string, number> = {};
+    for (const a of Object.values(sim.state.animals)) byVar[a.varietyId] = (byVar[a.varietyId] ?? 0) + 1;
+    console.error(JSON.stringify({ strategy: st.id, seed, money: Math.round(sim.state.money), parcels: sim.state.ownedParcels.length, lines: bot.lines, byType, byVar, inv: sim.state.inventory, fails: bot.failures, sold: sim.state.stats.itemsSold }, null, 1));
+  }
   const firstTier: Record<string, number | null> = {};
   for (const tier of RARITY_TIERS) {
     let best: number | null = null;

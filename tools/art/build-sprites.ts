@@ -53,6 +53,8 @@ async function main() {
   const iconFile = join(ROOT, "tools", "art", "codex", "items.ts");
   let icons: Record<string, { palette: Record<string, string>; rows: string[] }> = {};
   if (existsSync(iconFile)) icons = (await import(iconFile)).ITEM_ICONS;
+  const iconFile2 = join(ROOT, "tools", "art", "codex", "items2.ts");
+  if (existsSync(iconFile2)) icons = { ...icons, ...(await import(iconFile2)).ITEM_ICONS_2 };
   const itemList = items.items.map((i) => i.id);
   const sheet = new PixelCanvas(T * itemList.length, T);
   const iconIndex: Record<string, number> = {};

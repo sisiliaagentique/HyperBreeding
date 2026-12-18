@@ -1,6 +1,6 @@
 import json
 VAL={r: round(50*1.52**(r-1)/5)*5 for r in range(1,21)}
-M=dict(chicken=1.0,pig=1.15,sheep=1.2,cow=1.35,ostrich=1.4,capybara=1.3,bison=1.45,neolapin=1.45)  # < 1.52 so value stays monotonic in global rank across species
+M=dict(chicken=1.0,pig=1.15,sheep=1.2,cow=1.35,ostrich=1.4,capybara=1.3,bison=1.45,neolapin=1.45,duck=1.4,goat=1.3,alpaca=1.4,lumen=1.48)  # < 1.52 so value stays monotonic in global rank across species
 T=["yellow","red","blue","purple"]
 def rk(t,s): return T.index(t)*5+s
 V=[]
@@ -57,5 +57,29 @@ v("bison_blanc","bison","Bison blanc",False,"blue",3,"Individus leucistiques ou 
 v("neolapin_cendre","neolapin","Néolapin cendré",True,"red",5,"Espèce fictive issue d'un biolab : lagomorphe trapu dont le pelage pousse en fibre conductrice.",L("#8d8f99","#5d5f69","#b6b8c2","#ff6a8a","none"),merchant=True)
 v("neolapin_cyan","neolapin","Néolapin cyan",True,"blue",2,"Variété fictive : fibre bleue électrique, oreilles translucides.",L("#3fb6d8","#1f7c9a","#8ee6ff","#ffffff","glow",glow="#8ee6ff"),[dict(a="neolapin_cendre",b="neolapin_cendre",chance=0.0075)],merchant=False)
 v("neolapin_spectre","neolapin","Néolapin Spectre",True,"purple",5,"Variété fictive ultime : un corps presque immatériel qui scintille. Personne n'en a vu deux.",L("#e8e0ff","#a898e0","#ffffff","#ad72f8","spectral",glow="#d6c8ff"),[dict(a="neolapin_cyan",b="neolapin_cyan",chance=0.0005)],secret=True,merchant=False,auction=False)
+# duck
+v("pekin","duck","Canard de Pékin",False,"yellow",1,"Race chinoise au plumage blanc crème et au bec orange, très répandue en élevage.",L("#f1ead6","#c4b99c","#fffaf0","#e8902e"))
+v("coureur_indien","duck","Coureur indien",False,"yellow",3,"Canard au port vertical presque comme une bouteille ; il court au lieu de se dandiner.",L("#b8875a","#7f5a39","#d9ad80","#4a5a2a","speckle",extra="#8f6644"),[dict(a="pekin",b="pekin",chance=0.0625)])
+v("rouen","duck","Canard de Rouen",False,"yellow",4,"Grande race normande au plumage de type colvert, tête verte chez le mâle.",L("#7a6a58","#4e4236","#a08c74","#2f7a4a","patch",extra="#3a6a4a"),[dict(a="coureur_indien",b="coureur_indien",chance=0.05)])
+v("cayuga","duck","Cayuga",False,"red",2,"Race américaine au plumage noir à reflets vert scarabée.",L("#1e2420","#101411","#2f4a3a","#1f1f1f","glow",glow="#3fae6a"),[dict(a="rouen",b="rouen",chance=0.039)])
+v("canard_mercure","duck","Canard Mercure",True,"blue",3,"Variété fictive : plumage de métal liquide qui reflète le ciel comme un miroir.",L("#c8d0d8","#7c8692","#f4f8fc","#4d91ff","glow",glow="#bcd6ff"),[dict(a="cayuga",b="cayuga",chance=0.006)],merchant=False)
+# goat
+v("alpine","goat","Chèvre alpine",False,"yellow",1,"Race laitière française des Alpes, robe chamoisée à raie dorsale noire.",L("#a87a4e","#7a5434","#c89a6a","#2a1e16","points",extra="#2a1e16"))
+v("saanen","goat","Saanen",False,"yellow",2,"Race laitière suisse entièrement blanche, très productive.",L("#f2eee4","#c8c0ae","#ffffff","#e3b0a0"),[dict(a="alpine",b="alpine",chance=0.075)])
+v("anglo_nubienne","goat","Anglo-nubienne",False,"yellow",4,"Race aux longues oreilles tombantes et au profil busqué, lait riche.",L("#8a5a3a","#5e3c26","#b07a52","#e8d8c0","spots",extra="#e8d8c0"),[dict(a="saanen",b="saanen",chance=0.05)])
+v("angora","goat","Chèvre angora",False,"red",1,"Race d'Anatolie dont la toison bouclée donne le mohair.",L("#eeeae0","#c4bcaa","#ffffff","#d8c8a8","curly"),[dict(a="anglo_nubienne",b="anglo_nubienne",chance=0.039)])
+v("valais_col_noir","goat","Col noir du Valais",False,"red",3,"Race suisse de montagne : avant du corps noir, arrière blanc, longs poils.",L("#f0ece2","#c8c0b0","#ffffff","#141210","shaggy",extra="#141210"),[dict(a="angora",b="angora",chance=0.0234)])
+v("chevre_basalte","goat","Chèvre Basalte",True,"blue",4,"Variété fictive : pelage noir minéral strié de veines de magma orangé.",L("#2a2624","#161412","#4a4440","#ff7a2a","aurora",glow="#ff9a4a"),[dict(a="valais_col_noir",b="valais_col_noir",chance=0.00375)],merchant=False)
+v("chevre_eclipse","goat","Chèvre Éclipse",True,"purple",3,"Variété fictive : un disque d'ombre cerclé de lumière glisse lentement sur son flanc.",L("#1a1830","#0e0d1c","#2e2c50","#ffe6a0","crescent",glow="#ffe6a0"),[dict(a="chevre_basalte",b="chevre_basalte",chance=0.0006)],secret=True,merchant=False)
+# alpaca
+v("huacaya","alpaca","Alpaga Huacaya",False,"red",1,"Type d'alpaga le plus courant, toison dense et frisée comme une peluche.",L("#d8c0a0","#a88e6e","#f0dcc0","#3a2a1e","fluffy"))
+v("suri","alpaca","Alpaga Suri",False,"red",3,"Type rare d'alpaga dont la fibre pend en longues mèches soyeuses.",L("#efe4d0","#c0b29a","#fffaf0","#3a2a1e","wool"),[dict(a="huacaya",b="huacaya",chance=0.039)])
+v("alpaga_gris_rose","alpaca","Alpaga gris rosé",False,"red",5,"Couleur de toison rare et recherchée, mélange de fibres grises et fauves.",L("#a8959a","#7a6a70","#c8b8bc","#3a2a2e","speckle",extra="#c08a8a"),[dict(a="suri",b="suri",chance=0.0195)])
+v("alpaga_givre","alpaca","Alpaga Givre",True,"blue",4,"Variété fictive : chaque fibre se termine par un cristal de givre qui ne fond jamais.",L("#dff2ff","#9cc4dc","#ffffff","#4d91ff","stars",glow="#bfe6ff"),[dict(a="alpaga_gris_rose",b="alpaga_gris_rose",chance=0.00375)],merchant=False)
+# lumen (fictional)
+v("lumen_ambre","lumen","Lumen ambré",True,"red",4,"Espèce fictive de biolab : larve séricigène géante qui file une soie phosphorescente.",L("#e0a850","#a8742a","#ffd890","#6a3a10","glow",glow="#ffd27a"))
+v("lumen_azur","lumen","Lumen azur",True,"blue",1,"Variété fictive : sa soie bleutée éclaire faiblement le labo la nuit.",L("#6ab0ff","#3a74c0","#bfe0ff","#1a2a6a","glow",glow="#9ccfff"),[dict(a="lumen_ambre",b="lumen_ambre",chance=0.0075)],merchant=False)
+v("lumen_nacre","lumen","Lumen nacré",True,"blue",5,"Variété fictive aux anneaux irisés comme l'intérieur d'un coquillage.",L("#f0e8f8","#b8a8d0","#ffffff","#ad72f8","prism",glow="#f0d8ff"),[dict(a="lumen_azur",b="lumen_azur",chance=0.0045)],merchant=False)
+v("lumen_diademe","lumen","Lumen Diadème",True,"purple",2,"Variété fictive légendaire : une couronne de filaments lumineux se dresse sur sa tête.",L("#2a1840","#160c24","#4a2e70","#ad72f8","spectral",glow="#d6b8ff"),[dict(a="lumen_nacre",b="lumen_nacre",chance=0.0006)],merchant=False)
 json.dump(dict(schemaVersion=1,varieties=V),open("data/varieties/varieties.json","w"),ensure_ascii=False,indent=1)
 ranks=sorted(set(rk(x["tier"],x["stars"]) for x in V)); print(len(V), ranks==list(range(1,21)))

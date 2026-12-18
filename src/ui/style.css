@@ -205,3 +205,14 @@ ul.bn { margin: 0; padding-left: 18px; }
 #dialog { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: grid; place-items: center; z-index: 40; }
 #dialog .box { background: var(--bg2); border: 2px solid #000; box-shadow: inset 0 0 0 1px var(--hazard), 6px 6px 0 rgba(0,0,0,.5); padding: 14px 16px; max-width: 440px; }
 #dialog p { margin: 0 0 10px; }
+
+/* ── juice layer ── */
+#fx { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+.fx-float { position: absolute; white-space: nowrap; font: bold 15px var(--mono); color: #fff2c0; text-shadow: 0 2px 0 #16130f, 1px 0 0 #16130f, -1px 0 0 #16130f, 0 -1px 0 #16130f; display: flex; align-items: center; gap: 2px; will-change: transform, opacity; }
+.fx-float.gain { color: #ffe08a; }
+.fx-float.big { font-size: 20px; color: #ffd24a; }
+.fx-float.research { color: #9ccfff; font-size: 16px; }
+.fx-fly { position: absolute; will-change: transform, opacity; filter: drop-shadow(0 2px 0 rgba(0,0,0,.6)); }
+.fx-fly .sprite.icon { display: block; image-rendering: pixelated; }
+.fx-coin { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff2b0, #e9c34a 45%, #a8781a); border: 2px solid #5a3a0a; font: bold 10px var(--mono); color: #5a3a0a; box-shadow: 0 0 6px rgba(233,195,74,.7); }
+.hint.warn { margin: 4px 0; padding: 4px 6px; border-left: 3px solid var(--hazard); background: rgba(217,166,50,.08); font-size: .9em; }

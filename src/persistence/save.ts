@@ -94,7 +94,10 @@ export function validateState(s: any, cat: Catalog): GameState {
   need(s.rng && Number.isInteger(s.rng.s), "rng");
   need(Array.isArray(s.ownedParcels) && s.ownedParcels.length > 0, "parcels");
   need(typeof s.buildings === "object", "buildings");
-  for (const b of Object.values<any>(s.buildings)) need(cat.buildings.has(b.type), `building type ${b.type}`);
+  for (const b of Object.values<any>(s.buildings)) {
+    need(cat.buildings.has(b.type), `building type ${b.type}`);
+    need(b.filter == null || cat.items.has(b.filter), `filter ${b.filter}`);
+  }
   need(typeof s.animals === "object", "animals");
   for (const a of Object.values<any>(s.animals)) {
     need(cat.varieties.has(a.varietyId), `variety ${a.varietyId}`);

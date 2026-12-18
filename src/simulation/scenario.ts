@@ -62,7 +62,8 @@ export function showcaseFarm(cat: Catalog, seed = 7): Sim {
     return r.value;
   };
   // egg line: coop → collector → belt → packer → belt → warehouse
-  place("collector", 53, 55);
+  const col = place("collector", 53, 55);
+  sim.setFilter(col.id, "egg"); // ducks share this coop: keep their eggs/down off the egg line
   place("conveyor", 52, 55, 2);
   place("egg_packer", 50, 55);
   place("conveyor", 50, 57, 1);
@@ -95,6 +96,17 @@ export function showcaseFarm(cat: Catalog, seed = 7): Sim {
   add("neolapin_cendre", lab.id, 2);
   add("neolapin_cyan", lab.id);
   add("mouton_stellaire", sheep.id);
+  // 0.2 content: ducks with the hens, goats next to the pigs, alpacas and lumen larvae
+  add("pekin", coop.id);
+  add("cayuga", coop.id);
+  const goats = place("pen", 58, 59);
+  add("alpine", goats.id, 2);
+  add("saanen", goats.id);
+  add("valais_col_noir", goats.id);
+  add("huacaya", exotic.id);
+  add("alpaga_givre", exotic.id);
+  add("lumen_ambre", lab.id);
+  add("lumen_azur", lab.id);
   sim.tick(sim.tps * 150);
   sim.state.money = 12_480;
   return sim;

@@ -42,6 +42,11 @@ export interface SimEvents extends Record<string, unknown> {
   discovery: { varietyId: string; mutation: boolean };
   money: number;
   tutorial: number;
+  /** feedback-only events (rendering/audio); never needed to reproduce the state */
+  collected: { buildingId: string; items: Record<string, number> };
+  earned: { amount: number; source: "sale" | "ship" | "animal" | "refund"; buildingId?: string; itemId?: string; qty?: number };
+  crafted: { buildingId: string; items: Record<string, number> };
+  born: { animalId: string; enclosureId: string; mutation: boolean };
 }
 
 export interface Effects {
@@ -268,11 +273,12 @@ export class Sim {
     this.events.emit("log", entry);
   }
 
-  private earn(amount: number) {
+  private earn(amount: number, info?: Omit<SimEvents["earned"], "amount">) {
     const a = Math.floor(amount);
     this.state.money += a;
     this.state.stats.totalEarned += a;
     this.events.emit("money", this.state.money);
+    if (info && a > 0) this.events.emit("earned", { amount: a, ...info });
   }
 
   private spend(amount: number) {
@@ -485,7 +491,7 @@ export class Sim {
     const refund = Math.floor(def.cost / 2);
     this.occupy(b, undefined);
     delete this.state.buildings[id];
-    this.earn(refund);
+    this.earn(refund, { source: "refund", buildingId: id });
     this.events.emit("removed", id);
     return ok(refund);
   }
@@ -615,7 +621,7 @@ export class Sim {
     if (this.isBreeding(id)) return fail("err.animalBusy");
     const price = this.animalSellPrice(a);
     this.removeAnimal(id);
-    this.earn(price);
+    this.earn(price, { source: "animal" });
     this.log("sale", "log.animalSold", { name: a.name, price });
     return ok(price);
   }
@@ -765,6 +771,7 @@ export class Sim {
         s.pity[sp.id] = (s.pity[sp.id] ?? 0) + 1;
       }
       const baby = this.addAnimal(res.varietyId, br.enclosureId, res.mutation ? "mutation" : "breeding", [a.id, b.id], false);
+      this.events.emit("born", { animalId: baby.id, enclosureId: br.enclosureId, mutation: res.mutation });
       const v = this.cat.variety(res.varietyId);
       if (res.mutation) this.log("mutation", "log.mutation", { name: baby.name, variety: v.id }, v.rank);
       else this.log("info", "log.birth", { name: baby.name, variety: v.id }, v.rank);
@@ -831,6 +838,7 @@ export class Sim {
     const kind = this.def(b).kind;
     const buf = kind === "machine" ? b.output : b.buffer;
     let moved = 0;
+    const got: Record<string, number> = {};
     for (const item of Object.keys(buf)) {
       const n = Math.min(buf[item], this.inventoryFree());
       if (n <= 0) continue;
@@ -838,7 +846,9 @@ export class Sim {
       if (buf[item] === 0) delete buf[item];
       this.addInv(item, n);
       moved += n;
+      got[item] = n;
     }
+    if (moved > 0) this.events.emit("collected", { buildingId: id, items: got });
     const left = Object.values(buf).reduce((a, c) => a + c, 0);
     if (moved === 0 && left > 0) return fail("err.inventoryFull");
     if (moved > 0) this.milestone("firstCollect");
@@ -874,7 +884,7 @@ export class Sim {
     const revenue = Math.floor(applySale(this.cat.item(itemId), this.state.market[itemId], this.cat.balance.market, qty));
     this.state.inventory[itemId] = have - qty;
     if (this.state.inventory[itemId] === 0) delete this.state.inventory[itemId];
-    this.earn(revenue);
+    this.earn(revenue, { source: "sale", itemId, qty });
     this.state.stats.itemsSold[itemId] = (this.state.stats.itemsSold[itemId] ?? 0) + qty;
     this.milestone("firstSale");
     return ok(revenue);
@@ -1075,6 +1085,27 @@ export class Sim {
     return ok(undefined);
   }
 
+  /** Collector filter: only pull `itemId` from adjacent enclosures (null = everything). */
+  setFilter(id: string, itemId: string | null): Result {
+    const b = this.state.buildings[id];
+    if (!b || this.def(b).kind !== "collector") return fail("err.unknown");
+    if (itemId !== null && !this.cat.items.has(itemId)) return fail("err.unknown");
+    b.filter = itemId;
+    return ok(undefined);
+  }
+
+  /** Items the enclosures next to a collector can produce (for its filter menu). */
+  collectorSources(b: BuildingInstance): string[] {
+    const out = new Set<string>();
+    for (const [dx, dy] of DIRS) {
+      const enc = this.buildingAt(b.x + dx, b.y + dy);
+      if (!enc || this.def(enc).kind !== "enclosure") continue;
+      for (const a of this.animalsIn(enc.id)) for (const p of this.cat.speciesOf(a.varietyId).products) out.add(p.itemId);
+      for (const k of Object.keys(enc.buffer)) out.add(k);
+    }
+    return [...out].sort();
+  }
+
   private machineAccepts(b: BuildingInstance, itemId: string): boolean {
     const def = this.def(b);
     if (!b.recipeId) return false;
@@ -1138,6 +1169,7 @@ export class Sim {
         b.progress += dt;
         if (b.progress >= recipe.seconds) {
           for (const o of recipe.outputs) b.output[o.itemId] = (b.output[o.itemId] ?? 0) + o.qty;
+          this.events.emit("crafted", { buildingId: b.id, items: Object.fromEntries(recipe.outputs.map((o) => [o.itemId, o.qty])) });
           b.crafting = false;
           b.progress = 0;
           this.bump(b, recipe.outputs.reduce((a, o) => a + o.qty, 0));
@@ -1161,6 +1193,7 @@ export class Sim {
         if (!enc || this.def(enc).kind !== "enclosure") continue;
         found = true;
         for (const item of Object.keys(enc.buffer).sort()) {
+          if (b.filter && item !== b.filter) continue;
           const n = Math.min(enc.buffer[item], 6, cap - used);
           if (n <= 0) continue;
           enc.buffer[item] -= n;
@@ -1240,7 +1273,7 @@ export class Sim {
       case "shipping": {
         const fee = this.cat.balance.shipping.fee;
         const rev = applySale(this.cat.item(itemId), this.state.market[itemId], this.cat.balance.market, 1, fee);
-        this.earn(rev);
+        this.earn(rev, { source: "ship", buildingId: target.id, itemId, qty: 1 });
         this.state.stats.itemsSold[itemId] = (this.state.stats.itemsSold[itemId] ?? 0) + 1;
         this.milestone("firstSale");
         target.status = "working";
