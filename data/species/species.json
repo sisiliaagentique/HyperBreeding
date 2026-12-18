@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "species": [
+    { "id": "chicken", "commonName": "Poule", "commonNameEn": "Chicken", "scientificName": "Gallus gallus domesticus", "category": "conventional", "isFictional": false,
+      "habitat": "coop", "products": [{ "itemId": "egg", "seconds": 20, "qty": 1 }], "baseUpkeep": 2, "growSeconds": 90, "breedSeconds": 45, "breedCooldown": 120, "meatYield": 1, "visualFamily": "bird_small" },
+    { "id": "cow", "commonName": "Vache", "commonNameEn": "Cattle", "scientificName": "Bos taurus", "category": "conventional", "isFictional": false,
+      "habitat": "pen", "products": [{ "itemId": "milk", "seconds": 35, "qty": 1 }], "baseUpkeep": 10, "growSeconds": 180, "breedSeconds": 90, "breedCooldown": 240, "meatYield": 6, "visualFamily": "bovine" },
+    { "id": "pig", "commonName": "Cochon", "commonNameEn": "Pig", "scientificName": "Sus scrofa domesticus", "category": "conventional", "isFictional": false,
+      "habitat": "pen", "products": [{ "itemId": "manure", "seconds": 25, "qty": 2 }], "baseUpkeep": 6, "growSeconds": 120, "breedSeconds": 60, "breedCooldown": 150, "meatYield": 4, "visualFamily": "porcine" },
+    { "id": "sheep", "commonName": "Mouton", "commonNameEn": "Sheep", "scientificName": "Ovis aries", "category": "conventional", "isFictional": false,
+      "habitat": "pen", "products": [{ "itemId": "wool", "seconds": 60, "qty": 1 }], "baseUpkeep": 6, "growSeconds": 150, "breedSeconds": 75, "breedCooldown": 200, "meatYield": 3, "visualFamily": "ovine" },
+    { "id": "ostrich", "commonName": "Autruche", "commonNameEn": "Ostrich", "scientificName": "Struthio camelus", "category": "exotic", "isFictional": false,
+      "habitat": "exotic", "products": [{ "itemId": "ostrich_egg", "seconds": 90, "qty": 1 }, { "itemId": "feather", "seconds": 70, "qty": 1 }], "baseUpkeep": 18, "growSeconds": 240, "breedSeconds": 120, "breedCooldown": 300, "meatYield": 5, "visualFamily": "bird_large" },
+    { "id": "capybara", "commonName": "Capybara", "commonNameEn": "Capybara", "scientificName": "Hydrochoerus hydrochaeris", "category": "exotic", "isFictional": false,
+      "habitat": "exotic", "products": [{ "itemId": "manure", "seconds": 40, "qty": 2 }], "baseUpkeep": 12, "growSeconds": 200, "breedSeconds": 110, "breedCooldown": 280, "meatYield": 3, "visualFamily": "rodent" },
+    { "id": "bison", "commonName": "Bison d'Amérique", "commonNameEn": "American bison", "scientificName": "Bison bison", "category": "exotic", "isFictional": false,
+      "habitat": "pen", "products": [{ "itemId": "bison_fiber", "seconds": 100, "qty": 1 }], "baseUpkeep": 22, "growSeconds": 300, "breedSeconds": 140, "breedCooldown": 360, "meatYield": 8, "visualFamily": "bovine_large" },
+    { "id": "neolapin", "commonName": "Néolapin", "commonNameEn": "Neohare", "scientificName": null, "category": "fictional", "isFictional": true,
+      "habitat": "lab", "products": [{ "itemId": "neon_fiber", "seconds": 120, "qty": 1 }], "baseUpkeep": 30, "growSeconds": 160, "breedSeconds": 100, "breedCooldown": 260, "meatYield": 1, "visualFamily": "lagomorph" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "ticksPerSecond": 10,
+  "dayLengthSeconds": 120,
+  "startMoney": 400,
+  "map": { "parcelsX": 8, "parcelsY": 8, "parcelSize": 16, "startParcel": [3, 3] },
+  "parcels": { "basePrice": 900, "growth": 1.45, "distancePremium": 0.08 },
+  "inventory": { "baseCapacity": 150 },
+  "upkeep": { "hungryProductionMult": 0.5 },
+  "breeding": { "baseFee": 15, "feeValueRatio": 0.04, "pityPerFail": 0.04, "pityCap": 3, "babyGrowthMult": 1 },
+  "market": { "driftSd": 0.035, "driftMin": 0.8, "driftMax": 1.25, "driftReversion": 0.08, "saturationHalfLifeSeconds": 90, "minFactor": 0.45, "maxFactor": 1.4, "historyLength": 24 },
+  "merchant": { "offers": 3, "markup": 1.35, "refreshDays": 1, "tierWeights": { "yellow": 70, "red": 26, "blue": 3.5, "purple": 0 }, "sellRatio": 0.6 },
+  "coop": { "stock": ["leghorn", "holstein", "large_white", "merinos"], "markup": 1.2 },
+  "auction": { "everyDays": 2, "durationSeconds": 150, "tierWeights": { "yellow": 0, "red": 60, "blue": 34, "purple": 6 }, "startRatio": 0.55, "minIncrementRatio": 0.05, "npcMaxMin": 0.85, "npcMaxMax": 1.35 },
+  "shipping": { "fee": 0.08 },
+  "conveyor": { "tilesPerSecond": 2 },
+  "autosaveSeconds": 60,
+  "start": { "buildings": [{ "type": "coop", "x": 54, "y": 54 }], "animals": [{ "varietyId": "leghorn", "count": 3 }] }
+}

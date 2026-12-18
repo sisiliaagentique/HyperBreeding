@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "recipes": [
+    { "id": "pack_eggs", "name": "Emballage d'œufs", "inputs": [{ "itemId": "egg", "qty": 6 }], "outputs": [{ "itemId": "egg_box", "qty": 1 }], "seconds": 8 },
+    { "id": "dairy_pack", "name": "Conditionnement laitier", "inputs": [{ "itemId": "milk", "qty": 3 }], "outputs": [{ "itemId": "dairy_pack", "qty": 1 }], "seconds": 12 },
+    { "id": "spin_wool", "name": "Filage de laine", "inputs": [{ "itemId": "wool", "qty": 2 }], "outputs": [{ "itemId": "textile", "qty": 1 }], "seconds": 14 },
+    { "id": "spin_bison", "name": "Filage de duvet de bison", "inputs": [{ "itemId": "bison_fiber", "qty": 2 }], "outputs": [{ "itemId": "premium_textile", "qty": 1 }], "seconds": 18 },
+    { "id": "spin_neon", "name": "Filage néon", "inputs": [{ "itemId": "neon_fiber", "qty": 1 }, { "itemId": "wool", "qty": 1 }], "outputs": [{ "itemId": "premium_textile", "qty": 1 }], "seconds": 16 },
+    { "id": "compost", "name": "Méthanisation", "inputs": [{ "itemId": "manure", "qty": 6 }], "outputs": [{ "itemId": "fertilizer", "qty": 1 }], "seconds": 10 }
+  ]
+}

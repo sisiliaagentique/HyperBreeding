@@ -1,0 +1,36 @@
+{
+  "name": "hyperbreeding",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Industrial pixel-art farming tycoon and creature-collection game",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite --open",
+    "build": "npm run sprites && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "sprites": "tsx tools/art/build-sprites.ts",
+    "balance": "tsx tools/balance-sim.ts",
+    "smoke": "tsx tools/smoke.ts"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/pngjs": "6.0.5",
+    "playwright": "1.66.0",
+    "pngjs": "7.0.0",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

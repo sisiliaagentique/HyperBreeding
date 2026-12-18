@@ -1,0 +1,274 @@
+/**
+ * Animal sprites: one hand-authored 16×16 side-view template per visual family
+ * (facing right), recoloured per variety from data/varieties `look`, with a
+ * deterministic pattern pass. Frame B (idle) is a 1px "breathing" bob.
+ *
+ * Template chars: o outline · b body · s shade · l light · a accent · e eye ·
+ *                 k keratin (beak/hooves) · h horn · x extra (pattern colour)
+ */
+import { PixelCanvas, darken, hash, lighten, mix } from "./pixel";
+
+export const TEMPLATES: Record<string, string[]> = {
+  bird_small: [
+    "..........aa....",
+    ".........oaao...",
+    "........obbbbo..",
+    "........obebbkk.",
+    "..oo....obbbbo..",
+    ".olbo...oabbo...",
+    ".obllo.obbbbo...",
+    ".obbbbobbbbbbo..",
+    "..osbbbbbbbbbo..",
+    "...osbbbbbbbo...",
+    "....ossssso.....",
+    ".....k..k.......",
+    ".....kk.kk......",
+  ],
+  bovine: [
+    "...........h..h.",
+    "..........ahhha.",
+    ".oooooooooobbbbo",
+    "ollbbbbbbbbbbebo",
+    "obbbbbbbbbbbbbbo",
+    "obbbbbbbbbbbbaao",
+    "obbbbbbbbbbbbaao",
+    "osbbbbbbbbbbbbo.",
+    ".osbbbbbbbbbbo..",
+    ".ossssssssssso..",
+    ".ok.ok....ok.ok.",
+    ".ok.ok....ok.ok.",
+    ".kk.kk....kk.kk.",
+  ],
+  porcine: [
+    "...........oo...",
+    "..........oaao..",
+    "..oooooooobbbbo.",
+    ".obllllbbbbbbebo",
+    "aobbbbbbbbbbbbaa",
+    ".obbbbbbbbbbbbaa",
+    ".osbbbbbbbbbbbo.",
+    "..osssssssssso..",
+    "..ok.ok..ok.ok..",
+    "..kk.kk..kk.kk..",
+  ],
+  ovine: [
+    "..oooooooooo....",
+    ".olblbllblblo...",
+    "oblbbbbbbbbbbooo",
+    "obbbbbbbbbbbaaao",
+    "obbbbbbbbbbbaeao",
+    "obbbbbbbbbbboaao",
+    "osbbbbbbbbbbo.o.",
+    ".osbsbsbsbsbo...",
+    "..ossssssssso...",
+    "..oa.oa..oa.oa..",
+    "..oa.oa..oa.oa..",
+    "..aa.aa..aa.aa..",
+  ],
+  bird_large: [
+    "...........oo...",
+    "..........oaeo..",
+    "..........oaaokk",
+    "...........oao..",
+    "...........oao..",
+    "...........oao..",
+    "..xx......oao...",
+    ".oxxoooooooao...",
+    "oxbbbbbbbbbbo...",
+    "obbblbbbbbbbo...",
+    ".osbbbbbbbbso...",
+    "..ossssssso.....",
+    "......oa.oa.....",
+    "......oa.oa.....",
+    "......oa..oa....",
+    ".....kak..kak...",
+  ],
+  rodent: [
+    "...........oo...",
+    "..oooooooooaoo..",
+    ".obllbbbbbbbbbo.",
+    "obbbbbbbbbbbebbo",
+    "obbbbbbbbbbbbbao",
+    "osbbbbbbbbbbbbo.",
+    "osbbbbbbbbbbbso.",
+    ".ossssssssssso..",
+    "..ok.ok...ok.ok.",
+    "..kk.kk...kk.kk.",
+  ],
+  bovine_large: [
+    "........ooo.....",
+    "......ooxxxoo...",
+    "....ooxxxxxxxo..",
+    "..oobbbxxxxxxxoh",
+    ".obbbbbbxxxxxxoh",
+    "obbbbbbbbxxxxxeo",
+    "obbbbbbbbbxxxxxo",
+    "osbbbbbbbbxxxxxo",
+    "osbbbbbbbbxxxaxo",
+    ".ossssssssoxxxo.",
+    "..ok.ok..okxxo..",
+    "..ok.ok..ok.....",
+    "..kk.kk..kk.....",
+  ],
+  lagomorph: [
+    ".........oo.oo..",
+    ".........oaooao.",
+    ".........oaooao.",
+    ".........oaoao..",
+    "..........obbbo.",
+    "...ooooooobbebo.",
+    "..obllbbbbbbbbao",
+    ".obbbbbbbbbbbbo.",
+    ".obbbbbbbbbbbo..",
+    ".osbbbbbbbbbso..",
+    "..ossssssssoo...",
+    "...okk..okk.....",
+  ],
+};
+
+const KERATIN: Record<string, string> = {
+  bird_small: "#d9a032",
+  bovine: "#2b2420",
+  porcine: "#5a3a2e",
+  ovine: "#2b2420",
+  bird_large: "#b88a64",
+  rodent: "#3b2a1e",
+  bovine_large: "#1c140e",
+  lagomorph: "#3a3440",
+};
+
+export interface Look {
+  body: string;
+  shade: string;
+  light: string;
+  accent: string;
+  pattern: string;
+  extra?: string;
+  glow?: string;
+}
+
+const FRAME = 16;
+
+function bottomAlign(rows: string[]): string[] {
+  const padded = rows.map((r) => r.padEnd(FRAME, "."));
+  while (padded.length < FRAME) padded.unshift(".".repeat(FRAME));
+  return padded.slice(-FRAME);
+}
+
+/** Frame B: everything above the legs moves down one pixel (idle breathing / pecking). */
+function bob(rows: string[], legRows: number): string[] {
+  const top = rows.slice(0, FRAME - legRows);
+  const legs = rows.slice(FRAME - legRows);
+  const shifted = [".".repeat(FRAME), ...top.slice(0, top.length - 1)];
+  // keep the last body row so the body "squashes" onto the legs
+  shifted[shifted.length - 1] = mergeRow(shifted[shifted.length - 1], top[top.length - 1]);
+  return [...shifted, ...legs];
+}
+
+function mergeRow(a: string, b: string): string {
+  let out = "";
+  for (let i = 0; i < FRAME; i++) out += b[i] !== "." ? b[i] : a[i];
+  return out;
+}
+
+const LEG_ROWS: Record<string, number> = {
+  bird_small: 2,
+  bovine: 3,
+  porcine: 2,
+  ovine: 3,
+  bird_large: 4,
+  rodent: 2,
+  bovine_large: 3,
+  lagomorph: 1,
+};
+
+export function renderAnimalFrame(family: string, look: Look, frame: 0 | 1, seed: number): PixelCanvas {
+  const tpl = TEMPLATES[family];
+  if (!tpl) throw new Error(`No template for ${family}`);
+  let rows = bottomAlign(tpl);
+  if (frame === 1) rows = bob(rows, LEG_ROWS[family] ?? 2);
+  const c = new PixelCanvas(FRAME, FRAME);
+  const outline = darken(look.shade, 0.6);
+  const extra = look.extra ?? look.shade;
+  const k = look.pattern === "points" || look.pattern === "woolface" ? extra : KERATIN[family];
+  for (let y = 0; y < FRAME; y++) {
+    for (let x = 0; x < FRAME; x++) {
+      const ch = rows[y][x];
+      if (ch === ".") continue;
+      let col: string;
+      switch (ch) {
+        case "o": col = outline; break;
+        case "b": col = look.body; break;
+        case "s": col = look.shade; break;
+        case "l": col = look.light; break;
+        case "a": col = look.accent; break;
+        case "e": col = "#120f0d"; break;
+        case "k": col = k; break;
+        case "h": col = "#d9cfb5"; break;
+        case "x": col = extra; break;
+        default: throw new Error(`bad char ${ch}`);
+      }
+      if (ch === "b" || ch === "l") col = applyPattern(look, x, y, col, seed, family);
+      c.set(x, y, col);
+    }
+  }
+  if (look.pattern === "spectral") {
+    for (let i = 3; i < c.data.length; i += 4) if (c.data[i] > 0) c.data[i] = 190;
+  }
+  if (look.glow) {
+    // 1px soft halo around the silhouette (semi-transparent), pulses between frames
+    const halo = new PixelCanvas(FRAME, FRAME);
+    for (let y = 0; y < FRAME; y++)
+      for (let x = 0; x < FRAME; x++) {
+        if (c.alpha(x, y) > 0) continue;
+        const near = c.alpha(x + 1, y) || c.alpha(x - 1, y) || c.alpha(x, y + 1) || c.alpha(x, y - 1);
+        if (near) halo.set(x, y, look.glow, frame === 0 ? 110 : 160);
+      }
+    c.blit(halo, 0, 0);
+  }
+  return c;
+}
+
+function applyPattern(look: Look, x: number, y: number, col: string, seed: number, family: string): string {
+  const h = hash(x, y, seed);
+  const extra = look.extra ?? look.shade;
+  switch (look.pattern) {
+    case "spots":
+      return h < 0.2 ? extra : col;
+    case "speckle":
+      return h < 0.28 ? extra : col;
+    case "patch":
+      return ((x >> 2) + (y >> 1) + (seed % 3)) % 3 === 0 ? extra : col;
+    case "woolpatch":
+      return ((x >> 2) + (y >> 1)) % 3 === 0 ? extra : h < 0.25 ? look.light : col;
+    case "wool":
+    case "woolface":
+    case "fluffy":
+      return h < 0.3 ? look.light : h > 0.86 ? look.shade : col;
+    case "curly":
+      return (x + y) % 3 === 0 ? look.light : (x + y * 2) % 5 === 0 ? look.shade : col;
+    case "shaggy":
+      return y % 2 === 0 && h < 0.5 ? look.light : h > 0.8 ? look.shade : col;
+    case "stars":
+      return h < 0.12 ? "#ffffff" : h < 0.2 ? look.light : col;
+    case "prism": {
+      const hues = ["#ff7a9a", "#ffc46b", "#f4f07a", "#7dffb0", "#7ac8ff", "#b08aff"];
+      return hues[(x + y) % hues.length];
+    }
+    case "aurora":
+      return Math.abs(Math.sin(x * 0.7) * 2 + 6 - y) < 1.1 ? look.accent : col;
+    case "crescent": {
+      const cx = family === "rodent" ? 6 : 7;
+      const cy = 9;
+      const d1 = (x - cx) ** 2 + (y - cy) ** 2;
+      const d2 = (x - cx - 1) ** 2 + (y - cy + 1) ** 2;
+      return d1 <= 4 && d2 > 3 ? look.accent : col;
+    }
+    case "glow":
+      return h < 0.1 ? lighten(look.glow ?? look.light, 0.2) : col;
+    case "spectral":
+      return h < 0.2 ? "#ffffff" : mix(col, look.accent, 0.15);
+    default:
+      return col;
+  }
+}

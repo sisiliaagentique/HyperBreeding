@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "buildings": [
+    { "id": "coop", "name": "Poulailler", "kind": "enclosure", "w": 3, "h": 3, "cost": 150, "habitat": "coop", "capacity": 6, "buffer": 40, "research": null,
+      "description": "Abri grillagé pour volailles. Les œufs s'accumulent jusqu'à la collecte." },
+    { "id": "pen", "name": "Enclos à bétail", "kind": "enclosure", "w": 4, "h": 4, "cost": 260, "habitat": "pen", "capacity": 4, "buffer": 40, "research": null,
+      "description": "Parc bétonné et clôturé pour bovins, porcins, ovins et bisons." },
+    { "id": "exotic", "name": "Enclos exotique", "kind": "enclosure", "w": 4, "h": 4, "cost": 900, "habitat": "exotic", "capacity": 3, "buffer": 30, "research": "exotic_fauna",
+      "description": "Enclos chauffé avec bassin, pour autruches et capybaras." },
+    { "id": "lab", "name": "Clapier-labo", "kind": "enclosure", "w": 3, "h": 3, "cost": 1800, "habitat": "lab", "capacity": 4, "buffer": 20, "research": "biolab",
+      "description": "Module biolab stérile pour espèces fictives génétiquement modifiées." },
+    { "id": "warehouse", "name": "Entrepôt", "kind": "storage", "w": 3, "h": 3, "cost": 350, "storage": 250, "research": null,
+      "description": "Augmente la capacité de stockage globale. Accepte les produits arrivant par convoyeur." },
+    { "id": "egg_packer", "name": "Emballeuse à œufs", "kind": "machine", "w": 2, "h": 2, "cost": 380, "recipes": ["pack_eggs"], "inputBuffer": 36, "outputBuffer": 10, "research": null,
+      "description": "Conditionne les œufs en boîtes, bien mieux payées que les œufs en vrac." },
+    { "id": "dairy", "name": "Laiterie", "kind": "machine", "w": 3, "h": 2, "cost": 650, "recipes": ["dairy_pack"], "inputBuffer": 30, "outputBuffer": 10, "research": "dairy_processing",
+      "description": "Transforme le lait en produits laitiers conditionnés." },
+    { "id": "textile_mill", "name": "Filature", "kind": "machine", "w": 3, "h": 3, "cost": 900, "recipes": ["spin_wool", "spin_bison", "spin_neon"], "inputBuffer": 20, "outputBuffer": 10, "research": "textile",
+      "description": "File laine et fibres en textiles." },
+    { "id": "biogas", "name": "Méthaniseur", "kind": "machine", "w": 3, "h": 3, "cost": 480, "recipes": ["compost"], "inputBuffer": 60, "outputBuffer": 10, "research": "biogas",
+      "description": "Digère le lisier pour produire de l'engrais." },
+    { "id": "slaughterhouse", "name": "Unité de transformation", "kind": "slaughter", "w": 3, "h": 3, "cost": 1200, "research": "meat_processing",
+      "description": "Convertit du bétail en caisses de viande. Représentation non graphique ; confirmation demandée." },
+    { "id": "collector", "name": "Station de collecte", "kind": "collector", "w": 1, "h": 1, "cost": 220, "buffer": 20, "intervalSeconds": 2, "research": "automation_1",
+      "description": "Aspire les produits des enclos adjacents et les pousse sur un convoyeur adjacent." },
+    { "id": "conveyor", "name": "Convoyeur", "kind": "conveyor", "w": 1, "h": 1, "cost": 12, "research": "automation_1",
+      "description": "Déplace un produit à la fois dans la direction de la flèche. Clic droit / R pour tourner." },
+    { "id": "shipping_dock", "name": "Quai d'expédition", "kind": "shipping", "w": 2, "h": 2, "cost": 800, "research": "auto_shipping",
+      "description": "Vend automatiquement tout ce qui arrive par convoyeur, au prix du marché moins 8 %." }
+  ]
+}

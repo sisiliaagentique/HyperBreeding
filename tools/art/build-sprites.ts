@@ -1,0 +1,96 @@
+/**
+ * Builds every sprite sheet into public/assets from code + data.
+ *   npm run sprites
+ * Deterministic: same input → byte-identical PNGs.
+ */
+import { existsSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { PixelCanvas, drawMatrix } from "./pixel";
+import { renderAnimalFrame } from "./animals";
+import { buildingSprite, conveyorFrame, decorTile, groundTile, T } from "./world";
+import varieties from "../../data/varieties/varieties.json";
+import species from "../../data/species/species.json";
+import buildings from "../../data/buildings/buildings.json";
+import items from "../../data/items/items.json";
+
+const ROOT = join(import.meta.dirname, "..", "..");
+const OUT = join(ROOT, "public", "assets");
+
+async function main() {
+  const fam: Record<string, string> = Object.fromEntries(species.species.map((s) => [s.id, s.visualFamily]));
+
+  // ── animals: one row per variety, 2 idle frames ──
+  const V = varieties.varieties;
+  const animals = new PixelCanvas(T * 2, T * V.length);
+  const rows: Record<string, number> = {};
+  V.forEach((v, i) => {
+    rows[v.id] = i;
+    for (const f of [0, 1] as const) animals.blit(renderAnimalFrame(fam[v.speciesId], v.look, f, i + 1), f * T, i * T);
+  });
+  animals.save(join(OUT, "sprites", "animals.png"));
+
+  // ── ground: 8 types × 4 variants ──
+  const ground = new PixelCanvas(T * 4, T * 8);
+  for (let type = 0; type < 8; type++) for (let v = 0; v < 4; v++) ground.blit(groundTile(type, v), v * T, type * T);
+  ground.save(join(OUT, "tiles", "ground.png"));
+
+  const decor = new PixelCanvas(T * 7, T);
+  for (let k = 1; k <= 6; k++) decor.blit(decorTile(k), k * T, 0);
+  decor.save(join(OUT, "tiles", "decor.png"));
+
+  // ── buildings ──
+  const bmeta: Record<string, { w: number; h: number }> = {};
+  for (const b of buildings.buildings) {
+    if (b.kind === "conveyor") continue;
+    buildingSprite(b.id, b.w, b.h).save(join(OUT, "sprites", "buildings", `${b.id}.png`));
+    bmeta[b.id] = { w: b.w, h: b.h };
+  }
+  const conv = new PixelCanvas(T * 4, T);
+  for (let f = 0; f < 4; f++) conv.blit(conveyorFrame(f), f * T, 0);
+  conv.save(join(OUT, "sprites", "conveyor.png"));
+
+  // ── item icons (Codex batch if present, reviewed; else built-in fallback) ──
+  const iconFile = join(ROOT, "tools", "art", "codex", "items.ts");
+  let icons: Record<string, { palette: Record<string, string>; rows: string[] }> = {};
+  if (existsSync(iconFile)) icons = (await import(iconFile)).ITEM_ICONS;
+  const itemList = items.items.map((i) => i.id);
+  const sheet = new PixelCanvas(T * itemList.length, T);
+  const iconIndex: Record<string, number> = {};
+  itemList.forEach((id, i) => {
+    iconIndex[id] = i;
+    const c = new PixelCanvas(T, T);
+    const icon = icons[id];
+    if (icon) drawMatrix(c, icon.rows, icon.palette);
+    else fallbackIcon(c, i);
+    sheet.blit(c, i * T, 0);
+  });
+  sheet.save(join(OUT, "ui", "items.png"));
+
+  writeFileSync(
+    join(OUT, "manifest.json"),
+    JSON.stringify({ tile: T, animals: { frames: 2, rows }, buildings: bmeta, items: iconIndex, decorCount: 7 }, null, 1),
+  );
+
+  // ── contact sheet for docs ──
+  const preview = new PixelCanvas(300, 150);
+  preview.rect(0, 0, 300, 150, "#2f3b24");
+  V.forEach((v, i) => preview.blit(renderAnimalFrame(fam[v.speciesId], v.look, 0, i + 1), 4 + (i % 12) * 18, 4 + Math.floor(i / 12) * 18));
+  preview.blit(sheet, 4, 64);
+  let x = 4;
+  for (const id of ["coop", "pen", "warehouse", "egg_packer", "textile_mill"]) {
+    const b = buildings.buildings.find((bb) => bb.id === id)!;
+    const s = buildingSprite(id, b.w, b.h);
+    if (x + s.w > 300) break;
+    preview.blit(s, x, 84);
+    x += s.w + 4;
+  }
+  preview.scaled(3).save(join(ROOT, "screenshots", "sprite-sheet.png"));
+  console.log(`sprites: ${V.length} varieties, ${Object.keys(bmeta).length} buildings, ${itemList.length} icons (${Object.keys(icons).length} from Codex batch)`);
+}
+
+function fallbackIcon(c: PixelCanvas, i: number) {
+  c.ellipse(8, 9, 5, 5, ["#e8e2d4", "#8a929b", "#d2b07a", "#5a4230"][i % 4]);
+  c.outline("#16130f");
+}
+
+main();

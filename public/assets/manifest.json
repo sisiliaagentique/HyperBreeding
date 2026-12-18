@@ -1,0 +1,111 @@
+{
+ "tile": 16,
+ "animals": {
+  "frames": 2,
+  "rows": {
+   "leghorn": 0,
+   "rhode_island": 1,
+   "marans": 2,
+   "silkie": 3,
+   "ayam_cemani": 4,
+   "poule_neon": 5,
+   "poule_prismatique": 6,
+   "holstein": 7,
+   "charolaise": 8,
+   "highland": 9,
+   "white_park": 10,
+   "vache_chromee": 11,
+   "vache_aurore": 12,
+   "large_white": 13,
+   "duroc": 14,
+   "kunekune": 15,
+   "mangalica": 16,
+   "porc_phosphore": 17,
+   "merinos": 18,
+   "jacob": 19,
+   "ouessant": 20,
+   "valais_blacknose": 21,
+   "mouton_cuivre": 22,
+   "mouton_stellaire": 23,
+   "autruche_noire": 24,
+   "autruche_masai": 25,
+   "autruche_leucique": 26,
+   "capybara": 27,
+   "capybara_dore": 28,
+   "capybara_lunaire": 29,
+   "bison_plaines": 30,
+   "bison_bois": 31,
+   "bison_blanc": 32,
+   "neolapin_cendre": 33,
+   "neolapin_cyan": 34,
+   "neolapin_spectre": 35
+  }
+ },
+ "buildings": {
+  "coop": {
+   "w": 3,
+   "h": 3
+  },
+  "pen": {
+   "w": 4,
+   "h": 4
+  },
+  "exotic": {
+   "w": 4,
+   "h": 4
+  },
+  "lab": {
+   "w": 3,
+   "h": 3
+  },
+  "warehouse": {
+   "w": 3,
+   "h": 3
+  },
+  "egg_packer": {
+   "w": 2,
+   "h": 2
+  },
+  "dairy": {
+   "w": 3,
+   "h": 2
+  },
+  "textile_mill": {
+   "w": 3,
+   "h": 3
+  },
+  "biogas": {
+   "w": 3,
+   "h": 3
+  },
+  "slaughterhouse": {
+   "w": 3,
+   "h": 3
+  },
+  "collector": {
+   "w": 1,
+   "h": 1
+  },
+  "shipping_dock": {
+   "w": 2,
+   "h": 2
+  }
+ },
+ "items": {
+  "egg": 0,
+  "milk": 1,
+  "wool": 2,
+  "manure": 3,
+  "ostrich_egg": 4,
+  "feather": 5,
+  "bison_fiber": 6,
+  "neon_fiber": 7,
+  "egg_box": 8,
+  "dairy_pack": 9,
+  "textile": 10,
+  "premium_textile": 11,
+  "fertilizer": 12,
+  "meat_crate": 13
+ },
+ "decorCount": 7
+}

@@ -1,0 +1,967 @@
+{
+ "schemaVersion": 1,
+ "varieties": [
+  {
+   "id": "leghorn",
+   "speciesId": "chicken",
+   "displayName": "Leghorn",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 1,
+   "baseValue": 50,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#e8e4d8",
+    "shade": "#b9b2a0",
+    "light": "#fbf9f1",
+    "accent": "#d2423c",
+    "pattern": "none"
+   },
+   "mutationSources": [],
+   "description": "Race italienne, grande pondeuse d'œufs blancs. Plumage blanc, crête rouge simple."
+  },
+  {
+   "id": "rhode_island",
+   "speciesId": "chicken",
+   "displayName": "Rhode Island Red",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 2,
+   "baseValue": 75,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#9c4a26",
+    "shade": "#6e2f17",
+    "light": "#c0693b",
+    "accent": "#d2423c",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "leghorn",
+     "b": "leghorn",
+     "chance": 0.06
+    }
+   ],
+   "description": "Race américaine rustique au plumage acajou profond, bonne pondeuse."
+  },
+  {
+   "id": "marans",
+   "speciesId": "chicken",
+   "displayName": "Marans",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 3,
+   "baseValue": 115,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#3b3530",
+    "shade": "#24201d",
+    "light": "#8a5a2f",
+    "accent": "#d2423c",
+    "pattern": "speckle",
+    "extra": "#b07a3a"
+   },
+   "mutationSources": [
+    {
+     "a": "rhode_island",
+     "b": "rhode_island",
+     "chance": 0.05
+    },
+    {
+     "a": "leghorn",
+     "b": "rhode_island",
+     "chance": 0.03
+    }
+   ],
+   "description": "Race française de Charente-Maritime, célèbre pour ses œufs brun chocolat. Plumage noir cuivré."
+  },
+  {
+   "id": "silkie",
+   "speciesId": "chicken",
+   "displayName": "Poule Soie (Silkie)",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 5,
+   "baseValue": 265,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f1efe9",
+    "shade": "#c9c5bb",
+    "light": "#ffffff",
+    "accent": "#5a3e57",
+    "pattern": "fluffy"
+   },
+   "mutationSources": [
+    {
+     "a": "marans",
+     "b": "marans",
+     "chance": 0.04
+    }
+   ],
+   "description": "Plumage duveteux semblable à de la fourrure, peau noire, cinq doigts. Origine asiatique."
+  },
+  {
+   "id": "ayam_cemani",
+   "speciesId": "chicken",
+   "displayName": "Ayam Cemani",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 3,
+   "baseValue": 935,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#1c1b22",
+    "shade": "#0d0c10",
+    "light": "#3a3850",
+    "accent": "#2a2633",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "marans",
+     "b": "silkie",
+     "chance": 0.015
+    },
+    {
+     "a": "silkie",
+     "b": "silkie",
+     "chance": 0.01
+    }
+   ],
+   "description": "Race indonésienne entièrement noire (fibromélanose) : plumage, peau, crête et même os."
+  },
+  {
+   "id": "poule_neon",
+   "speciesId": "chicken",
+   "displayName": "Poule Néon",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 1,
+   "baseValue": 3290,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#d8f3ef",
+    "shade": "#8cc8c0",
+    "light": "#ffffff",
+    "accent": "#2ff0e0",
+    "pattern": "glow",
+    "glow": "#2ff0e0"
+   },
+   "mutationSources": [
+    {
+     "a": "ayam_cemani",
+     "b": "ayam_cemani",
+     "chance": 0.004
+    }
+   ],
+   "description": "Lignée fictive génétiquement modifiée : crête et rémiges luminescentes cyan."
+  },
+  {
+   "id": "poule_prismatique",
+   "speciesId": "chicken",
+   "displayName": "Poule Prismatique",
+   "isFictional": true,
+   "tier": "purple",
+   "stars": 3,
+   "baseValue": 61705,
+   "secret": true,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#f0d0ff",
+    "shade": "#a070d0",
+    "light": "#ffffff",
+    "accent": "#ff5ad1",
+    "pattern": "prism",
+    "glow": "#ff9df0"
+   },
+   "mutationSources": [
+    {
+     "a": "poule_neon",
+     "b": "poule_neon",
+     "chance": 0.0008
+    },
+    {
+     "a": "poule_neon",
+     "b": "ayam_cemani",
+     "chance": 0.0003
+    }
+   ],
+   "description": "Variété fictive légendaire : chaque plume diffracte la lumière en arc-en-ciel."
+  },
+  {
+   "id": "holstein",
+   "speciesId": "cow",
+   "displayName": "Prim'Holstein",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 1,
+   "baseValue": 70,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#efece6",
+    "shade": "#bdb8ae",
+    "light": "#ffffff",
+    "accent": "#22201e",
+    "pattern": "patch",
+    "extra": "#22201e"
+   },
+   "mutationSources": [],
+   "description": "Race laitière la plus répandue au monde, robe pie noire."
+  },
+  {
+   "id": "charolaise",
+   "speciesId": "cow",
+   "displayName": "Charolaise",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 2,
+   "baseValue": 100,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#e9dcc0",
+    "shade": "#bca983",
+    "light": "#f8f0dc",
+    "accent": "#d8a7a0",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "holstein",
+     "b": "holstein",
+     "chance": 0.06
+    }
+   ],
+   "description": "Race bovine française de Bourgogne, robe blanc crème, très musclée."
+  },
+  {
+   "id": "highland",
+   "speciesId": "cow",
+   "displayName": "Highland",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 4,
+   "baseValue": 235,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#b5602c",
+    "shade": "#7d3d19",
+    "light": "#d88a4e",
+    "accent": "#efe3c4",
+    "pattern": "shaggy"
+   },
+   "mutationSources": [
+    {
+     "a": "charolaise",
+     "b": "charolaise",
+     "chance": 0.04
+    }
+   ],
+   "description": "Race écossaise rustique à longs poils roux et grandes cornes."
+  },
+  {
+   "id": "white_park",
+   "speciesId": "cow",
+   "displayName": "White Park",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 2,
+   "baseValue": 830,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f2f0ea",
+    "shade": "#c4c0b6",
+    "light": "#ffffff",
+    "accent": "#1d1b1a",
+    "pattern": "points",
+    "extra": "#1d1b1a"
+   },
+   "mutationSources": [
+    {
+     "a": "highland",
+     "b": "highland",
+     "chance": 0.015
+    }
+   ],
+   "description": "Race britannique ancienne et rare : robe blanche, oreilles, museau et pieds noirs."
+  },
+  {
+   "id": "vache_chromee",
+   "speciesId": "cow",
+   "displayName": "Vache Chromée",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 2,
+   "baseValue": 6755,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#a9b6c4",
+    "shade": "#5f6c7c",
+    "light": "#eef4fb",
+    "accent": "#4d91ff",
+    "pattern": "glow",
+    "glow": "#9ecbff"
+   },
+   "mutationSources": [
+    {
+     "a": "white_park",
+     "b": "white_park",
+     "chance": 0.0035
+    }
+   ],
+   "description": "Variété fictive : pelage métallique réfléchissant, produit un lait au reflet argenté."
+  },
+  {
+   "id": "vache_aurore",
+   "speciesId": "cow",
+   "displayName": "Vache Aurore",
+   "isFictional": true,
+   "tier": "purple",
+   "stars": 4,
+   "baseValue": 126615,
+   "secret": true,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#2b2f55",
+    "shade": "#171a33",
+    "light": "#5b63a8",
+    "accent": "#59ffb0",
+    "pattern": "aurora",
+    "glow": "#7dffc4"
+   },
+   "mutationSources": [
+    {
+     "a": "vache_chromee",
+     "b": "vache_chromee",
+     "chance": 0.0006
+    }
+   ],
+   "description": "Variété fictive mythique : des voiles lumineux ondulent sur son dos la nuit."
+  },
+  {
+   "id": "large_white",
+   "speciesId": "pig",
+   "displayName": "Large White",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 1,
+   "baseValue": 55,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f2c6c0",
+    "shade": "#c98f8a",
+    "light": "#ffe3df",
+    "accent": "#b86a6a",
+    "pattern": "none"
+   },
+   "mutationSources": [],
+   "description": "Race porcine d'origine anglaise (Yorkshire), peau rose et oreilles dressées."
+  },
+  {
+   "id": "duroc",
+   "speciesId": "pig",
+   "displayName": "Duroc",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 2,
+   "baseValue": 85,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#a0452a",
+    "shade": "#6e2b18",
+    "light": "#c76a48",
+    "accent": "#5a2414",
+    "pattern": "none"
+   },
+   "mutationSources": [
+    {
+     "a": "large_white",
+     "b": "large_white",
+     "chance": 0.06
+    }
+   ],
+   "description": "Race américaine à robe rousse, oreilles tombantes."
+  },
+  {
+   "id": "kunekune",
+   "speciesId": "pig",
+   "displayName": "Kunekune",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 4,
+   "baseValue": 200,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#c9a26a",
+    "shade": "#8f6d3e",
+    "light": "#e4c592",
+    "accent": "#3a2a1a",
+    "pattern": "spots",
+    "extra": "#3a2a1a"
+   },
+   "mutationSources": [
+    {
+     "a": "duroc",
+     "b": "duroc",
+     "chance": 0.04
+    }
+   ],
+   "description": "Petit porc de Nouvelle-Zélande élevé par les Maoris, avec des pampilles sous la mâchoire."
+  },
+  {
+   "id": "mangalica",
+   "speciesId": "pig",
+   "displayName": "Mangalica",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 1,
+   "baseValue": 465,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#d9cdb4",
+    "shade": "#a89a7c",
+    "light": "#f2e9d6",
+    "accent": "#3b2f25",
+    "pattern": "curly"
+   },
+   "mutationSources": [
+    {
+     "a": "kunekune",
+     "b": "kunekune",
+     "chance": 0.02
+    }
+   ],
+   "description": "Race hongroise à la toison bouclée comme celle d'un mouton."
+  },
+  {
+   "id": "porc_phosphore",
+   "speciesId": "pig",
+   "displayName": "Porc Phosphore",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 3,
+   "baseValue": 8745,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#cfe8a8",
+    "shade": "#8fb06a",
+    "light": "#f0ffd6",
+    "accent": "#7dff5a",
+    "pattern": "glow",
+    "glow": "#b6ff7a"
+   },
+   "mutationSources": [
+    {
+     "a": "mangalica",
+     "b": "mangalica",
+     "chance": 0.003
+    }
+   ],
+   "description": "Variété fictive : soies phosphorescentes vert pâle visibles dans l'obscurité."
+  },
+  {
+   "id": "merinos",
+   "speciesId": "sheep",
+   "displayName": "Mérinos",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 1,
+   "baseValue": 60,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#efe9d8",
+    "shade": "#c4bb9f",
+    "light": "#fffaee",
+    "accent": "#3a332b",
+    "pattern": "wool"
+   },
+   "mutationSources": [],
+   "description": "Race d'origine espagnole réputée pour sa laine très fine."
+  },
+  {
+   "id": "jacob",
+   "speciesId": "sheep",
+   "displayName": "Jacob",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 3,
+   "baseValue": 140,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f0ebe0",
+    "shade": "#c2baa8",
+    "light": "#fffaf0",
+    "accent": "#2a2522",
+    "pattern": "woolpatch",
+    "extra": "#2a2522"
+   },
+   "mutationSources": [
+    {
+     "a": "merinos",
+     "b": "merinos",
+     "chance": 0.05
+    }
+   ],
+   "description": "Race britannique pie, souvent dotée de quatre cornes (polycératie)."
+  },
+  {
+   "id": "ouessant",
+   "speciesId": "sheep",
+   "displayName": "Mouton d'Ouessant",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 2,
+   "baseValue": 740,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#3b3631",
+    "shade": "#25211e",
+    "light": "#5a524a",
+    "accent": "#c9b48a",
+    "pattern": "wool"
+   },
+   "mutationSources": [
+    {
+     "a": "jacob",
+     "b": "jacob",
+     "chance": 0.02
+    }
+   ],
+   "description": "Originaire de l'île bretonne d'Ouessant, l'une des plus petites races de moutons au monde."
+  },
+  {
+   "id": "valais_blacknose",
+   "speciesId": "sheep",
+   "displayName": "Nez noir du Valais",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 4,
+   "baseValue": 1710,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#f3efe6",
+    "shade": "#c9c1b0",
+    "light": "#ffffff",
+    "accent": "#141210",
+    "pattern": "woolface",
+    "extra": "#141210"
+   },
+   "mutationSources": [
+    {
+     "a": "ouessant",
+     "b": "ouessant",
+     "chance": 0.012
+    }
+   ],
+   "description": "Race suisse de montagne : laine longue et bouclée, face et genoux noirs."
+  },
+  {
+   "id": "mouton_cuivre",
+   "speciesId": "sheep",
+   "displayName": "Mouton Cuivre",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 4,
+   "baseValue": 13870,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#c87a3e",
+    "shade": "#8a4a1e",
+    "light": "#f0b07a",
+    "accent": "#4fd0c0",
+    "pattern": "wool",
+    "glow": "#ffb36b"
+   },
+   "mutationSources": [
+    {
+     "a": "valais_blacknose",
+     "b": "valais_blacknose",
+     "chance": 0.0025
+    }
+   ],
+   "description": "Variété fictive : toison aux reflets de cuivre poli, très recherchée des collectionneurs."
+  },
+  {
+   "id": "mouton_stellaire",
+   "speciesId": "sheep",
+   "displayName": "Mouton Stellaire",
+   "isFictional": true,
+   "tier": "purple",
+   "stars": 1,
+   "baseValue": 32045,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#1f2348",
+    "shade": "#11132b",
+    "light": "#3c4280",
+    "accent": "#ffffff",
+    "pattern": "stars",
+    "glow": "#c6d0ff"
+   },
+   "mutationSources": [
+    {
+     "a": "mouton_cuivre",
+     "b": "mouton_cuivre",
+     "chance": 0.0007
+    }
+   ],
+   "description": "Variété fictive : sa toison sombre est piquetée de points lumineux comme un ciel étoilé."
+  },
+  {
+   "id": "autruche_noire",
+   "speciesId": "ostrich",
+   "displayName": "Autruche noire d'élevage",
+   "isFictional": false,
+   "tier": "yellow",
+   "stars": 5,
+   "baseValue": 370,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#2a2725",
+    "shade": "#171513",
+    "light": "#4a4540",
+    "accent": "#e7b9a0",
+    "pattern": "none",
+    "extra": "#f3f0ea"
+   },
+   "mutationSources": [],
+   "description": "Lignée d'élevage sud-africaine (« African Black ») de l'autruche commune."
+  },
+  {
+   "id": "autruche_masai",
+   "speciesId": "ostrich",
+   "displayName": "Autruche masaï",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 3,
+   "baseValue": 1310,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#2d2826",
+    "shade": "#191513",
+    "light": "#4e4641",
+    "accent": "#e98a8a",
+    "pattern": "none",
+    "extra": "#f3f0ea"
+   },
+   "mutationSources": [
+    {
+     "a": "autruche_noire",
+     "b": "autruche_noire",
+     "chance": 0.02
+    }
+   ],
+   "description": "Sous-espèce d'Afrique de l'Est (Struthio camelus massaicus), cou et cuisses rosés chez le mâle."
+  },
+  {
+   "id": "autruche_leucique",
+   "speciesId": "ostrich",
+   "displayName": "Autruche leucique",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 5,
+   "baseValue": 3030,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#efebe3",
+    "shade": "#c4beb1",
+    "light": "#ffffff",
+    "accent": "#e7b9a0",
+    "pattern": "none",
+    "extra": "#ffffff"
+   },
+   "mutationSources": [
+    {
+     "a": "autruche_masai",
+     "b": "autruche_masai",
+     "chance": 0.01
+    }
+   ],
+   "description": "Variante de couleur rare (leucisme) : plumage presque entièrement blanc."
+  },
+  {
+   "id": "capybara",
+   "speciesId": "capybara",
+   "displayName": "Capybara",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 1,
+   "baseValue": 525,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#8a5d3b",
+    "shade": "#5e3d25",
+    "light": "#a97a54",
+    "accent": "#3b2718",
+    "pattern": "none"
+   },
+   "mutationSources": [],
+   "description": "Plus grand rongeur du monde, semi-aquatique, originaire d'Amérique du Sud."
+  },
+  {
+   "id": "capybara_dore",
+   "speciesId": "capybara",
+   "displayName": "Capybara Doré",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 5,
+   "baseValue": 22840,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#e2b64c",
+    "shade": "#a47a22",
+    "light": "#ffe08a",
+    "accent": "#7a5410",
+    "pattern": "glow",
+    "glow": "#ffe08a"
+   },
+   "mutationSources": [
+    {
+     "a": "capybara",
+     "b": "capybara",
+     "chance": 0.003
+    }
+   ],
+   "description": "Variété fictive au pelage d'or pâle, d'un calme absolu."
+  },
+  {
+   "id": "capybara_lunaire",
+   "speciesId": "capybara",
+   "displayName": "Capybara Lunaire",
+   "isFictional": true,
+   "tier": "purple",
+   "stars": 2,
+   "baseValue": 52775,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#c9ccd8",
+    "shade": "#8a8ea0",
+    "light": "#f2f4ff",
+    "accent": "#ad72f8",
+    "pattern": "crescent",
+    "glow": "#e2d4ff"
+   },
+   "mutationSources": [
+    {
+     "a": "capybara_dore",
+     "b": "capybara_dore",
+     "chance": 0.0006
+    }
+   ],
+   "description": "Variété fictive : pelage gris argent marqué d'un croissant lumineux."
+  },
+  {
+   "id": "bison_plaines",
+   "speciesId": "bison",
+   "displayName": "Bison des plaines",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 2,
+   "baseValue": 890,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#5a3a22",
+    "shade": "#3a2414",
+    "light": "#7a5232",
+    "accent": "#2a1a10",
+    "pattern": "mane",
+    "extra": "#3a2414"
+   },
+   "mutationSources": [],
+   "description": "Sous-espèce Bison bison bison des Grandes Plaines d'Amérique du Nord."
+  },
+  {
+   "id": "bison_bois",
+   "speciesId": "bison",
+   "displayName": "Bison des bois",
+   "isFictional": false,
+   "tier": "red",
+   "stars": 4,
+   "baseValue": 2065,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#4a2e1a",
+    "shade": "#2e1c0e",
+    "light": "#6a4528",
+    "accent": "#1e120a",
+    "pattern": "mane",
+    "extra": "#2e1c0e"
+   },
+   "mutationSources": [
+    {
+     "a": "bison_plaines",
+     "b": "bison_plaines",
+     "chance": 0.02
+    }
+   ],
+   "description": "Sous-espèce Bison bison athabascae, plus grande, des forêts boréales du Canada."
+  },
+  {
+   "id": "bison_blanc",
+   "speciesId": "bison",
+   "displayName": "Bison blanc",
+   "isFictional": false,
+   "tier": "blue",
+   "stars": 3,
+   "baseValue": 11025,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#ece6da",
+    "shade": "#bdb4a3",
+    "light": "#ffffff",
+    "accent": "#8a7f6c",
+    "pattern": "mane",
+    "extra": "#cfc6b4"
+   },
+   "mutationSources": [
+    {
+     "a": "bison_bois",
+     "b": "bison_bois",
+     "chance": 0.004
+    }
+   ],
+   "description": "Individus leucistiques ou albinos extrêmement rares, symboles sacrés pour plusieurs peuples autochtones."
+  },
+  {
+   "id": "neolapin_cendre",
+   "speciesId": "neolapin",
+   "displayName": "Néolapin cendré",
+   "isFictional": true,
+   "tier": "red",
+   "stars": 5,
+   "baseValue": 3140,
+   "secret": false,
+   "merchant": true,
+   "auction": true,
+   "look": {
+    "body": "#8d8f99",
+    "shade": "#5d5f69",
+    "light": "#b6b8c2",
+    "accent": "#ff6a8a",
+    "pattern": "none"
+   },
+   "mutationSources": [],
+   "description": "Espèce fictive issue d'un biolab : lagomorphe trapu dont le pelage pousse en fibre conductrice."
+  },
+  {
+   "id": "neolapin_cyan",
+   "speciesId": "neolapin",
+   "displayName": "Néolapin cyan",
+   "isFictional": true,
+   "tier": "blue",
+   "stars": 2,
+   "baseValue": 7255,
+   "secret": false,
+   "merchant": false,
+   "auction": true,
+   "look": {
+    "body": "#3fb6d8",
+    "shade": "#1f7c9a",
+    "light": "#8ee6ff",
+    "accent": "#ffffff",
+    "pattern": "glow",
+    "glow": "#8ee6ff"
+   },
+   "mutationSources": [
+    {
+     "a": "neolapin_cendre",
+     "b": "neolapin_cendre",
+     "chance": 0.005
+    }
+   ],
+   "description": "Variété fictive : fibre bleue électrique, oreilles translucides."
+  },
+  {
+   "id": "neolapin_spectre",
+   "speciesId": "neolapin",
+   "displayName": "Néolapin Spectre",
+   "isFictional": true,
+   "tier": "purple",
+   "stars": 5,
+   "baseValue": 206710,
+   "secret": true,
+   "merchant": false,
+   "auction": false,
+   "look": {
+    "body": "#e8e0ff",
+    "shade": "#a898e0",
+    "light": "#ffffff",
+    "accent": "#ad72f8",
+    "pattern": "spectral",
+    "glow": "#d6c8ff"
+   },
+   "mutationSources": [
+    {
+     "a": "neolapin_cyan",
+     "b": "neolapin_cyan",
+     "chance": 0.0005
+    }
+   ],
+   "description": "Variété fictive ultime : un corps presque immatériel qui scintille. Personne n'en a vu deux."
+  }
+ ]
+}

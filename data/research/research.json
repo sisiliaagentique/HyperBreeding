@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "research": [
+    { "id": "automation_1", "name": "Collecte automatisée", "cost": 600, "prerequisites": [], "effects": [{ "type": "unlockBuilding", "id": "collector" }, { "type": "unlockBuilding", "id": "conveyor" }],
+      "description": "Débloque stations de collecte et convoyeurs." },
+    { "id": "biogas", "name": "Méthanisation", "cost": 300, "prerequisites": [], "effects": [{ "type": "unlockBuilding", "id": "biogas" }], "description": "Débloque le méthaniseur (lisier → engrais)." },
+    { "id": "dairy_processing", "name": "Laiterie", "cost": 400, "prerequisites": [], "effects": [{ "type": "unlockBuilding", "id": "dairy" }], "description": "Débloque la laiterie (lait → produits laitiers)." },
+    { "id": "storage_2", "name": "Rayonnages", "cost": 450, "prerequisites": [], "effects": [{ "type": "storageBonus", "value": 150 }], "description": "+150 de capacité de stockage globale." },
+    { "id": "textile", "name": "Filature", "cost": 700, "prerequisites": [], "effects": [{ "type": "unlockBuilding", "id": "textile_mill" }], "description": "Débloque la filature (laine → textile)." },
+    { "id": "husbandry", "name": "Élevage intensif", "cost": 900, "prerequisites": [], "effects": [{ "type": "capacityBonus", "value": 2 }], "description": "+2 places dans chaque enclos." },
+    { "id": "genetics_1", "name": "Génétique appliquée I", "cost": 1000, "prerequisites": [], "effects": [{ "type": "mutationMult", "value": 1.25 }], "description": "Chances de mutation ×1,25." },
+    { "id": "merchant_network", "name": "Réseau marchand", "cost": 1200, "prerequisites": [], "effects": [{ "type": "merchantOffers", "value": 2 }, { "type": "unlockAuctions" }], "description": "+2 offres chez le marchand et accès à la salle des ventes." },
+    { "id": "meat_processing", "name": "Transformation carnée", "cost": 800, "prerequisites": [], "effects": [{ "type": "unlockBuilding", "id": "slaughterhouse" }], "description": "Débloque l'unité de transformation." },
+    { "id": "productivity", "name": "Rations optimisées", "cost": 1400, "prerequisites": ["husbandry"], "effects": [{ "type": "productionMult", "value": 1.2 }], "description": "Production animale +20 %." },
+    { "id": "logistics_2", "name": "Convoyeurs rapides", "cost": 1500, "prerequisites": ["automation_1"], "effects": [{ "type": "conveyorSpeedMult", "value": 2 }], "description": "Vitesse des convoyeurs ×2." },
+    { "id": "auto_shipping", "name": "Expédition automatique", "cost": 1800, "prerequisites": ["automation_1"], "effects": [{ "type": "unlockBuilding", "id": "shipping_dock" }], "description": "Débloque le quai d'expédition (vente automatique)." },
+    { "id": "exotic_fauna", "name": "Faune exotique", "cost": 1500, "prerequisites": [], "effects": [{ "type": "unlockBuilding", "id": "exotic" }, { "type": "unlockSpecies", "id": "ostrich" }, { "type": "unlockSpecies", "id": "capybara" }, { "type": "unlockSpecies", "id": "bison" }],
+      "description": "Débloque l'enclos exotique ; le marchand propose autruches, capybaras et bisons." },
+    { "id": "genetics_2", "name": "Génétique appliquée II", "cost": 5000, "prerequisites": ["genetics_1"], "effects": [{ "type": "mutationMult", "value": 1.5 }, { "type": "breedTimeMult", "value": 0.75 }], "description": "Chances de mutation ×1,5 et reproduction 25 % plus rapide." },
+    { "id": "biolab", "name": "Biolab", "cost": 6000, "prerequisites": ["genetics_1", "exotic_fauna"], "effects": [{ "type": "unlockBuilding", "id": "lab" }, { "type": "unlockSpecies", "id": "neolapin" }], "description": "Débloque le clapier-labo et l'espèce fictive Néolapin." }
+  ]
+}
