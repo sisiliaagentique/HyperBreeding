@@ -233,5 +233,10 @@
   "save": 16,
   "dock": 17
  },
- "decorCount": 7
+ "decorCount": 11,
+ "tree": {
+  "w": 32,
+  "h": 40,
+  "kinds": 4
+ }
 }

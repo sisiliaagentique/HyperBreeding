@@ -32,6 +32,15 @@ interface BuildingView {
   smoke?: Phaser.GameObjects.Particles.ParticleEmitter;
 }
 
+/** A breeding pair on the map: the two parents meet at a spot under a heart. */
+interface LoveView {
+  x: number;
+  y: number;
+  enclosureId: string;
+  parents: [string, string];
+  heart: Phaser.GameObjects.Image;
+}
+
 interface AnimalView {
   sprite: Phaser.GameObjects.Sprite;
   marker?: Phaser.GameObjects.Text;
@@ -47,6 +56,13 @@ export class FarmScene extends Phaser.Scene {
   sim!: Sim;
   private bviews = new Map<string, BuildingView>();
   private aviews = new Map<string, AnimalView>();
+  private loves = new Map<string, LoveView>();
+  /** where each parent stands while breeding: animalId → spot */
+  private loveSpot = new Map<string, { x: number; y: number; left: boolean }>();
+  /** last meeting point per enclosure, so the baby appears between its parents */
+  private lastLove = new Map<string, { x: number; y: number }>();
+  private loveGfx!: Phaser.GameObjects.Graphics;
+  private treeViews: { x: number; y: number; img: Phaser.GameObjects.Image }[] = [];
   private itemPool: Phaser.GameObjects.Image[] = [];
   private parcelGfx!: Phaser.GameObjects.Graphics;
   private gridGfx!: Phaser.GameObjects.Graphics;
@@ -76,6 +92,7 @@ export class FarmScene extends Phaser.Scene {
   preload() {
     this.load.spritesheet("ground", "assets/tiles/ground.png", { frameWidth: T, frameHeight: T });
     this.load.spritesheet("decor", "assets/tiles/decor.png", { frameWidth: T, frameHeight: T });
+    this.load.spritesheet("trees", "assets/tiles/trees.png", { frameWidth: manifest.tree.w, frameHeight: manifest.tree.h });
     this.load.spritesheet("animals", "assets/sprites/animals.png", { frameWidth: T, frameHeight: T });
     this.load.spritesheet("conveyor", "assets/sprites/conveyor.png", { frameWidth: T, frameHeight: T });
     this.load.spritesheet("items", "assets/ui/items.png", { frameWidth: T, frameHeight: T });
@@ -111,14 +128,30 @@ export class FarmScene extends Phaser.Scene {
     this.gridGfx = this.add.graphics().setDepth(2);
     this.parcelGfx = this.add.graphics().setDepth(60);
     this.selGfx = this.add.graphics().setDepth(150);
+    this.loveGfx = this.add.graphics().setDepth(119);
     this.ghost = this.add.image(0, 0, "b_coop").setOrigin(0, 0).setDepth(200).setVisible(false).setAlpha(0.75);
+
+    // trees: bottom-centre on their tile, sorted with buildings by their base row
+    for (const tr of map.trees) {
+      const img = this.add
+        .image(tr.x * T + T / 2, tr.y * T + T + 2, "trees", tr.kind)
+        .setOrigin(0.5, 1)
+        .setDepth(10 + (tr.y + 0.9) * 0.01)
+        .setFlipX(hash2(tr.x, tr.y, 99) < 0.5);
+      this.treeViews.push({ x: tr.x, y: tr.y, img });
+    }
+    this.refreshTrees(false);
 
     for (const b of Object.values(sim.state.buildings)) this.addBuilding(b);
     sim.events.on("built", (b) => {
       this.addBuilding(b);
       this.onBuilt(b);
+      this.refreshTrees(true);
     });
-    sim.events.on("removed", (id) => this.removeBuilding(id));
+    sim.events.on("removed", (id) => {
+      this.removeBuilding(id);
+      this.refreshTrees(false);
+    });
     sim.events.on("animalRemoved", (id) => this.removeAnimal(id));
     sim.events.on("parcel", (key) => {
       this.parcelsDirty = true;
@@ -173,6 +206,16 @@ export class FarmScene extends Phaser.Scene {
     g.clear();
     g.fillStyle(0x9a8c78, 1).fillRect(0, 0, 3, 3).fillStyle(0xc4b8a4, 1).fillRect(0, 0, 2, 2);
     g.generateTexture("dust", 3, 3);
+    g.clear();
+    // pixel heart 9×8 with ink outline
+    const heart = ["..oo.oo..", ".ohhohho.", "ohwhhhhho", "ohhhhhhho", ".ohhhhho.", "..ohhho..", "...oho...", "....o...."];
+    heart.forEach((row, y) =>
+      [...row].forEach((ch, x) => {
+        if (ch === ".") return;
+        g.fillStyle(ch === "o" ? 0x16130f : ch === "w" ? 0xffffff : 0xff5c8a, 1).fillRect(x, y, 1, 1);
+      }),
+    );
+    g.generateTexture("heart", 9, 8);
     g.destroy();
   }
 
@@ -256,6 +299,9 @@ export class FarmScene extends Phaser.Scene {
       this.syncStatus(b, v, visible);
     }
 
+    this.loveGfx.clear();
+    this.syncLoves(inView);
+
     // animals
     let animated = 0;
     const maxAnim = store.settings.maxAnimated;
@@ -281,10 +327,23 @@ export class FarmScene extends Phaser.Scene {
       if (!visible) continue;
       const adult = sim.isAdult(a);
       v.sprite.setScale(adult ? 1 : 0.7);
-      if (animated < maxAnim && !store.settings.reducedMotion) {
+      const spot = this.loveSpot.get(a.id);
+      if (spot) {
+        // breeding: walk to the meeting point and face the partner
+        v.tx = spot.x;
+        v.ty = spot.y;
+        v.wait = 0;
+        if (Math.hypot(spot.x - v.sprite.x, spot.y - v.sprite.y) < 1) {
+          v.sprite.setPosition(spot.x, spot.y).setFlipX(!spot.left);
+          v.frameT += delta;
+          const row = Math.floor(Number(v.sprite.frame.name) / 2);
+          v.sprite.setFrame(row * 2 + (Math.floor(v.frameT / 420) % 2));
+        } else this.stepAnimal(v, enc, delta, true);
+      } else if (animated < maxAnim && !store.settings.reducedMotion) {
         animated++;
         this.stepAnimal(v, enc, delta);
       }
+      if (!adult) this.drawGrowth(v, a.varietyId, a.adultAtTick);
       if (v.hop > 0) {
         v.hop = Math.max(0, v.hop - delta);
         const k = v.hop / 360; // 1 → 0
@@ -294,6 +353,7 @@ export class FarmScene extends Phaser.Scene {
       if (v.marker) v.marker.setPosition(v.sprite.x, v.sprite.y - (adult ? 17 : 12)).setDepth(v.sprite.depth + 0.001);
     }
     this.stats.visibleAnimals = animated;
+    this.drawLoveBars();
 
     this.drawConveyorItems(inView);
     this.updateGhost();
@@ -331,7 +391,85 @@ export class FarmScene extends Phaser.Scene {
     return { x: Math.round(r.x0 + Math.random() * (r.x1 - r.x0)), y: Math.round(r.y0 + Math.random() * (r.y1 - r.y0)) };
   }
 
-  private stepAnimal(v: AnimalView, enc: BuildingInstance, delta: number) {
+  /** Trees are decoration: a building placed on one clears it (with a puff of leaves). */
+  private refreshTrees(fx: boolean) {
+    for (const tv of this.treeViews) {
+      const covered = !!this.sim.buildingAt(tv.x, tv.y);
+      if (covered && tv.img.visible && fx && this.motion) {
+        this.burst(tv.x * T + T / 2, tv.y * T, [0x4f963c, 0x74b852, 0x7a4e2c], 14, { speed: 70, gravity: 120, life: 700 });
+      }
+      tv.img.setVisible(!covered);
+    }
+  }
+
+  /** Create / remove a heart for every running breeding and assign meeting spots. */
+  private syncLoves(inView: (x: number, y: number) => boolean) {
+    const sim = this.sim;
+    const live = new Set<string>();
+    for (const br of sim.state.breedings) {
+      live.add(br.id);
+      let lv = this.loves.get(br.id);
+      if (!lv) {
+        const enc = sim.state.buildings[br.enclosureId];
+        if (!enc) continue;
+        const r = this.area(enc);
+        const x = Phaser.Math.Clamp((r.x0 + r.x1) / 2 + (Math.random() - 0.5) * (r.x1 - r.x0) * 0.4, r.x0 + 8, r.x1 - 8);
+        const y = Phaser.Math.Clamp((r.y0 + r.y1) / 2 + (Math.random() - 0.5) * (r.y1 - r.y0) * 0.4, r.y0 + 4, r.y1);
+        const heart = this.add.image(x, y - 22, "heart").setDepth(119.5);
+        lv = { x, y, heart, enclosureId: br.enclosureId, parents: [br.parentA, br.parentB] };
+        this.loves.set(br.id, lv);
+        this.loveSpot.set(br.parentA, { x: x - 6, y, left: true });
+        this.loveSpot.set(br.parentB, { x: x + 6, y, left: false });
+      }
+      const vis = inView(lv.x, lv.y);
+      lv.heart.setVisible(vis);
+      if (vis) {
+        const beat = store.settings.reducedMotion ? 1 : 1 + Math.max(0, Math.sin(this.animT / 140)) * 0.25;
+        lv.heart.setScale(beat).setY(lv.y - 22 - (store.settings.reducedMotion ? 0 : Math.sin(this.animT / 400) * 1.5));
+      }
+    }
+    for (const [id, lv] of this.loves) {
+      if (live.has(id)) continue;
+      // finished: remember where the pair stood, release the parents
+      this.lastLove.set(lv.enclosureId, { x: lv.x, y: lv.y });
+      lv.heart.destroy();
+      this.loves.delete(id);
+      for (const aid of lv.parents) this.loveSpot.delete(aid);
+    }
+  }
+
+  /** Progress bar under each heart: pink fill = time until the baby arrives. */
+  private drawLoveBars() {
+    const sim = this.sim;
+    const g = this.loveGfx;
+    for (const br of sim.state.breedings) {
+      const lv = this.loves.get(br.id);
+      if (!lv || !lv.heart.visible) continue;
+      const frac = Phaser.Math.Clamp((sim.state.tick - br.startTick) / Math.max(1, br.endTick - br.startTick), 0, 1);
+      const w = 18;
+      const x = Math.round(lv.x - w / 2);
+      const y = Math.round(lv.y - 15);
+      g.fillStyle(0x16130f, 1).fillRect(x - 1, y - 1, w + 2, 4);
+      g.fillStyle(0x4a2030, 1).fillRect(x, y, w, 2);
+      g.fillStyle(0xff7aa2, 1).fillRect(x, y, Math.round(w * frac), 2);
+      g.fillStyle(0xffd0de, 1).fillRect(x, y, Math.round(w * frac), 1);
+    }
+  }
+
+  /** Babies: a small growth bar under their feet until they are adults. */
+  private drawGrowth(v: AnimalView, varietyId: string, adultAtTick: number) {
+    const sim = this.sim;
+    const total = Math.max(1, sim.cat.speciesOf(varietyId).growSeconds * sim.tps);
+    const frac = Phaser.Math.Clamp(1 - (adultAtTick - sim.state.tick) / total, 0, 1);
+    const g = this.loveGfx;
+    const w = 10;
+    const x = Math.round(v.sprite.x - w / 2);
+    const y = Math.round(v.sprite.y + 1);
+    g.fillStyle(0x16130f, 0.85).fillRect(x - 1, y - 1, w + 2, 3);
+    g.fillStyle(0x8fe063, 1).fillRect(x, y, Math.max(1, Math.round(w * frac)), 1);
+  }
+
+  private stepAnimal(v: AnimalView, enc: BuildingInstance, delta: number, keepTarget = false) {
     v.frameT += delta;
     const frame = Math.floor(v.frameT / 280) % 2;
     const row = Math.floor(Number(v.sprite.frame.name) / 2);
@@ -344,6 +482,7 @@ export class FarmScene extends Phaser.Scene {
     const dy = v.ty - v.sprite.y;
     const d = Math.hypot(dx, dy);
     if (d < 1) {
+      if (keepTarget) return;
       v.wait = 800 + Math.random() * 3500;
       const p = this.randomPoint(enc);
       v.tx = p.x;
@@ -888,10 +1027,23 @@ export class FarmScene extends Phaser.Scene {
     const enc = this.sim.state.buildings[a.enclosureId];
     if (!enc) return;
     const def = this.sim.def(enc);
-    const x = (enc.x + def.w / 2) * T;
-    const y = (enc.y + def.h / 2) * T;
+    // the baby appears where its parents met (between them), not at a random spot
+    const spot = this.lastLove.get(enc.id);
+    const x = spot?.x ?? (enc.x + def.w / 2) * T;
+    const y = spot?.y ?? (enc.y + def.h / 2) * T;
+    if (!this.aviews.has(animalId)) {
+      const view = this.createAnimalView(animalId, a.varietyId, enc);
+      view.sprite.setPosition(x, y);
+      view.tx = x;
+      view.ty = y;
+      view.wait = 1400;
+      view.hop = 360;
+    }
     if (!this.onScreen(x, y)) return;
     const v = this.sim.cat.variety(a.varietyId);
+    const sp = this.toScreen(x, y - 34);
+    const name = v.displayName.replace(/[<>&]/g, "");
+    uiApi.floatText(sp.x, sp.y, mutation ? `${t("born.mutation")} ${name}` : `${t("born.baby")} ${name}`, `baby tier-${v.tier}`);
     const col = Phaser.Display.Color.HexStringToColor(TIER_STYLES[v.tier].color).color;
     if (mutation) {
       // the UI plays the fanfare + banner; the scene adds a big burst and a flash

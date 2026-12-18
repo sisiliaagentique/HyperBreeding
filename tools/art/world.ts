@@ -26,6 +26,17 @@ export const P = {
 
 export const T = 16;
 
+/** 0.5 ground palette: a living countryside around the industrial yards. */
+const G = {
+  grass: ["#3d7a34", "#4b8f3a", "#5aa444", "#6fba4e", "#8fd05e", "#2f6429"],
+  meadow: ["#8a9a3a", "#a3ad44", "#bcbf55", "#7d8a34", "#d4cf6a"],
+  soil: ["#5e3d24", "#7a5030", "#93643c", "#a8784a"],
+  water: ["#1f5a86", "#2a6fa0", "#3a86b8", "#8fd0f0", "#5aa6d4"],
+  mud: ["#4a3a28", "#5c4830", "#6e5838"],
+  path: ["#b89a6a", "#a68858", "#c9ae7e", "#8f7448"],
+  flowers: ["#ff5a6a", "#ffd23a", "#ff9ad2", "#ffffff", "#9a7aff", "#ff8a3a"],
+};
+
 /** Ground types in the same order as the Ground enum (src/world/map.ts). */
 export function groundTile(type: number, variant: number): PixelCanvas {
   const c = new PixelCanvas(T, T);
@@ -40,25 +51,26 @@ export function groundTile(type: number, variant: number): PixelCanvas {
       }
   };
   switch (type) {
-    case 0: // grass (sickly)
-      fill([P.grass[2], P.grass[3], P.grass[1], P.grass[4]], [0.45, 0.15, 0.05]);
-      for (let i = 0; i < 5; i++) {
+    case 0: // grass
+      fill([G.grass[2], G.grass[1], G.grass[3], G.grass[0]], [0.45, 0.18, 0.05]);
+      for (let i = 0; i < 6; i++) {
         const x = Math.floor(hash(i, 1, s) * 15);
         const y = Math.floor(hash(i, 2, s) * 14) + 1;
-        c.set(x, y, P.grass[4]);
-        c.set(x, y - 1, P.grass[3]);
+        c.set(x, y, G.grass[4]);
+        c.set(x, y - 1, G.grass[3]);
       }
+      if (variant === 3) for (let i = 0; i < 3; i++) c.set(Math.floor(hash(i, 5, s) * 15), Math.floor(hash(i, 6, s) * 15), G.flowers[i % 3]);
       break;
     case 1: // dirt
-      fill([P.soil[2], P.soil[1], P.soil[3], P.soil[0]], [0.4, 0.12, 0.04]);
+      fill([G.soil[2], G.soil[1], G.soil[3], G.soil[0]], [0.4, 0.12, 0.04]);
       break;
     case 2: // mud
-      fill([P.mud[1], P.mud[0], P.mud[2]], [0.35, 0.1]);
+      fill([G.mud[1], G.mud[0], G.mud[2]], [0.35, 0.1]);
       for (let i = 0; i < 2; i++) {
         const x = Math.floor(hash(i, 7, s) * 12) + 2;
         const y = Math.floor(hash(i, 8, s) * 12) + 2;
-        c.rect(x, y, 3, 1, P.water[1]);
-        c.set(x + 1, y, P.water[2]);
+        c.rect(x, y, 3, 1, G.water[1]);
+        c.set(x + 1, y, G.water[3]);
       }
       break;
     case 3: // concrete slab
@@ -78,36 +90,84 @@ export function groundTile(type: number, variant: number): PixelCanvas {
     case 4: // gravel
       fill([P.concrete[2], P.concrete[1], P.concrete[3], P.soil[2]], [0.45, 0.2, 0.08]);
       break;
-    case 5: // murky water
-      fill([P.water[1], P.water[0], P.water[2]], [0.3, 0.08]);
+    case 5: // pond water
+      fill([G.water[1], G.water[2], G.water[0], G.water[4]], [0.35, 0.1, 0.04]);
       for (let i = 0; i < 2; i++) {
         const x = Math.floor(hash(i, variant + 3, s) * 11) + 2;
         const y = Math.floor(hash(i, variant + 9, s) * 13) + 1;
-        c.hline(x, y, 3, P.water[3]);
+        c.hline(x, y, 3, G.water[3]);
       }
       break;
-    case 6: // service path (packed gravel with tyre ruts)
-      fill([P.soil[3], P.soil[2], P.concrete[2]], [0.35, 0.1]);
-      c.hline(0, 4, T, P.soil[1]);
-      c.hline(0, 11, T, P.soil[1]);
+    case 6: // farm track (warm sand with ruts)
+      fill([G.path[0], G.path[1], G.path[2]], [0.35, 0.1]);
+      c.hline(0, 4, T, G.path[3]);
+      c.hline(0, 11, T, G.path[3]);
       break;
-    case 7: // dead grass
-      fill([P.dead[1], P.dead[0], P.dead[2], P.grass[2]], [0.4, 0.15, 0.06]);
+    case 7: // meadow (tall golden grass)
+      fill([G.meadow[1], G.meadow[0], G.meadow[2], G.meadow[3]], [0.4, 0.15, 0.06]);
+      for (let i = 0; i < 4; i++) {
+        const x = Math.floor(hash(i, 11, s) * 15);
+        const y = Math.floor(hash(i, 12, s) * 13) + 2;
+        c.vline(x, y - 2, 3, G.meadow[4]);
+      }
       break;
   }
   return c;
 }
 
-/** Decorations: 1 weeds, 2 dry tuft, 3 rusty can, 4 stone, 5 scrap, 6 tyre */
+export const DECOR_KINDS = 10;
+
+/** Decorations: 1 grass tuft, 2 red/yellow flowers, 3 rusty can, 4 stone, 5 scrap,
+ *  6 tyre, 7 pink/white flowers, 8 bush, 9 mushrooms, 10 water lily */
 export function decorTile(kind: number): PixelCanvas {
   const c = new PixelCanvas(T, T);
+  const flower = (x: number, y: number, petal: string, heart: string) => {
+    c.vline(x, y + 1, 3, G.grass[0]);
+    c.set(x - 1, y, petal);
+    c.set(x + 1, y, petal);
+    c.set(x, y - 1, petal);
+    c.set(x, y + 1, petal);
+    c.set(x, y, heart);
+  };
   switch (kind) {
     case 1:
-      for (const [x, h] of [[5, 4], [7, 6], [9, 5], [11, 3]]) c.vline(x, 14 - h, h, P.grass[4]);
-      c.set(7, 7, P.hazard);
+      for (const [x, h] of [[5, 4], [7, 6], [9, 5], [11, 3]]) c.vline(x, 14 - h, h, G.grass[4]);
+      for (const [x, h] of [[6, 3], [10, 4]]) c.vline(x, 14 - h, h, G.grass[3]);
       break;
     case 2:
-      for (const [x, h] of [[4, 3], [6, 5], [8, 4], [10, 5], [12, 2]]) c.vline(x, 14 - h, h, P.dead[2]);
+      flower(4, 8, G.flowers[0], G.flowers[1]);
+      flower(10, 6, G.flowers[1], G.flowers[5]);
+      flower(8, 11, G.flowers[0], G.flowers[3]);
+      break;
+    case 7:
+      flower(5, 7, G.flowers[2], G.flowers[1]);
+      flower(11, 9, G.flowers[3], G.flowers[1]);
+      flower(7, 12, G.flowers[4], G.flowers[3]);
+      break;
+    case 8: {
+      // round bush with berries
+      c.ellipse(8, 10, 6, 4, G.grass[0]);
+      c.ellipse(7, 9, 5, 3, G.grass[2]);
+      c.ellipse(6, 8, 2, 1, G.grass[4]);
+      for (const [x, y] of [[4, 10], [9, 8], [11, 11], [7, 12]]) c.set(x, y, G.flowers[0]);
+      c.outline(P.ink);
+      break;
+    }
+    case 9:
+      for (const [x, y, r] of [[6, 10, 2], [10, 12, 1]]) {
+        c.vline(x, y, 3, "#efe6d4");
+        c.ellipse(x, y, r + 1, 1, "#d23a32");
+        c.set(x - 1, y - 1, "#ffffff");
+      }
+      c.outline(P.ink);
+      break;
+    case 10:
+      c.ellipse(8, 9, 4, 2, "#3f9a4a");
+      c.set(8, 9, G.water[1]);
+      c.set(9, 9, G.water[1]);
+      c.set(6, 8, "#6fca6a");
+      c.rect(10, 7, 2, 2, G.flowers[2]);
+      c.set(10, 7, "#ffffff");
       break;
     case 3:
       c.rect(6, 9, 4, 5, P.rust[2]);
@@ -411,5 +471,60 @@ export function conveyorFrame(frame: number): PixelCanvas {
   }
   c.hline(0, 1, T, P.ink);
   c.hline(0, 14, T, P.ink);
+  return c;
+}
+
+// ───────────────────────────── trees (0.5) ─────────────────────────────
+
+export const TREE_W = 32;
+export const TREE_H = 40;
+export const TREE_KINDS = 4;
+
+/** Trees, bottom-centre anchored: 0 oak, 1 pine, 2 apple tree, 3 birch. */
+export function treeSprite(kind: number): PixelCanvas {
+  const c = new PixelCanvas(TREE_W, TREE_H);
+  // soft ground shadow
+  for (let y = 36; y < 40; y++) for (let x = 6; x < 26; x++) if (((x - 16) / 10) ** 2 + ((y - 38) / 2) ** 2 <= 1) c.set(x, y, "#000000", 60);
+  const trunk = kind === 3 ? ["#e8e4dc", "#b9b2a6", "#3a3430"] : ["#7a4e2c", "#5a3820", "#3e2616"];
+  c.rect(14, 24, 4, 14, trunk[0]);
+  c.vline(17, 24, 14, trunk[1]);
+  if (kind === 3) for (const y of [27, 31, 35]) c.hline(14, y, 2, trunk[2]);
+  c.set(13, 37, trunk[1]);
+  c.set(18, 37, trunk[1]);
+  const blob = (cx: number, cy: number, r: number, cols: string[], seed: number) => {
+    for (let y = -r; y <= r; y++)
+      for (let x = -r; x <= r; x++) {
+        const d = (x * x + y * y) / (r * r);
+        if (d > 1 + (hash(x + cx, y + cy, seed) - 0.5) * 0.25) continue;
+        // light from the top-left
+        const l = (-x - y) / (r * 1.6) + (hash(x, y, seed + 7) - 0.5) * 0.5;
+        c.set(cx + x, cy + y, l > 0.45 ? cols[3] : l > 0.05 ? cols[2] : l > -0.45 ? cols[1] : cols[0]);
+      }
+  };
+  if (kind === 1) {
+    // pine: stacked triangles
+    const cols = ["#1d4a2e", "#2a6a3c", "#3a8a4c", "#5aaa62"];
+    for (const [top, half, h] of [[2, 6, 10], [8, 9, 12], [15, 12, 13]]) {
+      for (let y = 0; y < h; y++) {
+        const w = Math.round((half * (y + 1)) / h);
+        for (let x = -w; x <= w; x++) {
+          const l = -x / (w + 1) + (hash(x, y + top, 3) - 0.5) * 0.4;
+          c.set(16 + x, top + y, l > 0.4 ? cols[3] : l > 0 ? cols[2] : l > -0.5 ? cols[1] : cols[0]);
+        }
+      }
+    }
+  } else {
+    const cols =
+      kind === 3 ? ["#4a7a2a", "#6a9a34", "#8aba44", "#b4d86a"] : kind === 2 ? ["#2f6a2c", "#3f8a36", "#56a842", "#7cc65a"] : ["#2a5a26", "#3a7a30", "#4f963c", "#74b852"];
+    blob(11, 16, 8, cols, kind * 11 + 1);
+    blob(21, 15, 8, cols, kind * 11 + 2);
+    blob(16, 10, 9, cols, kind * 11 + 3);
+    blob(16, 19, 7, cols, kind * 11 + 4);
+    if (kind === 2) for (const [x, y] of [[10, 14], [19, 9], [22, 18], [14, 20], [16, 6], [8, 19]]) {
+      c.rect(x, y, 2, 2, "#e0322e");
+      c.set(x, y, "#ff8a7a");
+    }
+  }
+  c.outline(P.ink);
   return c;
 }

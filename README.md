@@ -42,8 +42,12 @@ npm run dev        # http://localhost:5178
   rabbit; livestock pen: cow, pig, sheep, goat, bison, donkey, horse, water
   buffalo, yak; exotic pen: ostrich, capybara, alpaca, emu, peafowl, reindeer;
   bio-lab: Néolapin, Lumen, Voltortue, Méduson, Salamandre braise.
-- **Breeding with visible odds** — mutation table per pair, research
-  multipliers, a pity counter, cooldowns, babies that grow up.
+- **Breeding with visible odds** — pick a couple, see every baby it can give
+  with its odds, watch the parents meet under a heart, and the baby appear
+  between them and grow up (growth bar); pity counter, cooldowns, research
+  multipliers.
+- **One-tap economy** — round “Collecter” (C) and “Vendre” (V) buttons: collect
+  every building, then sell the whole stock with the estimated total shown.
 - **Economy** — dynamic market with saturation and drift, coop shop, daily
   merchant, timed auctions with NPC bidders (in-game currency only), daily
   upkeep, sell-back of animals, parcel purchases.

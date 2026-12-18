@@ -890,6 +890,35 @@ export class Sim {
     return ok(revenue);
   }
 
+  /** What selling every stored resource right now would pay (saturation included). */
+  sellAllQuote(): { items: number; revenue: number } {
+    let items = 0;
+    let revenue = 0;
+    for (const [id, qty] of Object.entries(this.state.inventory)) {
+      if (qty <= 0) continue;
+      items += qty;
+      revenue += this.quote(id, qty);
+    }
+    return { items, revenue };
+  }
+
+  /** Sell every stored resource at the market. Returns the total revenue. */
+  sellAll(): Result<{ items: number; revenue: number }> {
+    let items = 0;
+    let revenue = 0;
+    for (const id of Object.keys(this.state.inventory).sort()) {
+      const qty = this.state.inventory[id] ?? 0;
+      if (qty <= 0) continue;
+      const r = this.sellItem(id, qty);
+      if (r.ok) {
+        items += qty;
+        revenue += r.value;
+      }
+    }
+    if (items === 0) return fail("err.nothingToSell");
+    return ok({ items, revenue });
+  }
+
   private stepMarket(dt: number) {
     const s = this.state;
     const bal = this.cat.balance.market;

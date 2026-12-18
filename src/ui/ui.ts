@@ -17,6 +17,9 @@ import { bar, esc, itemIcon, rarityBadge, secs, sparkline, spriteHTML, starsHTML
 
 /** Lilita One has no narrow no-break space: group digits with a plain space instead. */
 const hudNum = (n: number) => fmtNum(Math.floor(n)).replace(/[\u202f\u00a0]/g, " ");
+/** 1234 → "1,2k" for small badges. */
+const shortMoney = (n: number) =>
+  (n < 1000 ? String(Math.round(n)) : n < 1_000_000 ? `${fmtNum(n / 1000, n < 10_000 ? 1 : 0)}k` : `${fmtNum(n / 1_000_000, 1)}M`).replace(/[\u202f\u00a0]/g, " ");
 
 type PanelId = "market" | "animals" | "research" | "encyclopedia" | "production" | "settings" | "rarity" | "build" | null;
 
@@ -164,6 +167,7 @@ export class UI {
       else if (ev.key === "m" || ev.key === "M") this.openPanel(this.panel === "market" ? null : "market");
       else if (ev.key === "e" || ev.key === "E") this.openPanel(this.panel === "encyclopedia" ? null : "encyclopedia");
       else if (ev.key === "c" || ev.key === "C") this.act("collectAll", {} as DOMStringMap, document.body);
+      else if (ev.key === "v" || ev.key === "V") this.act("sellAll", {} as DOMStringMap, document.body);
       else if (ev.key === "+" || ev.key === "=") this.host.zoom(1);
       else if (ev.key === "-") this.host.zoom(-1);
     });
@@ -221,6 +225,19 @@ export class UI {
       case "collect":
         this.result(sim.collect(d.id!), null);
         break;
+      case "sellAll": {
+        const q = sim.sellAllQuote();
+        if (q.items === 0) {
+          uiApi.error("err.nothingToSell");
+          break;
+        }
+        this.confirm(t("hud.sellAllConfirm", { n: fmtNum(q.items), money: fmtMoney(q.revenue) }), () => {
+          const r = sim.sellAll();
+          if (r.ok) this.toast(t("hud.sellAllDone", { n: fmtNum(r.value.items), money: fmtMoney(r.value.revenue) }), "sale");
+          else uiApi.error(r.error, r.params);
+        });
+        break;
+      }
       case "sell":
         this.result(sim.sellItem(d.item!, Math.min(Number(d.qty), sim.state.inventory[d.item!] ?? 0) || Number(d.qty)), null);
         break;
@@ -515,6 +532,7 @@ export class UI {
     const dock = sim.dockAnimals().length;
     const prog = sim.collectionProgress();
     const ready = this.readyCount();
+    const stockQ = sim.sellAllQuote();
     const isDay = hour >= 6 && hour < 20;
     const speeds = [0, 1, 2, 4]
       .map((v) => `<button class="spd${s.speed === v ? " on" : ""}" data-act="speed" data-v="${v}" title="${v === 0 ? `${t("hud.pause")} (Espace)` : `×${v}`}">${v === 0 ? "❚❚" : `×${v}`}</button>`)
@@ -544,6 +562,10 @@ export class UI {
       <button class="fab collect${ready ? "" : " idle"}" data-act="collectAll" title="${t("hud.collectAll")} (C)${ready ? ` · ${t("hud.ready", { n: ready })}` : ""}">
         ${uiIcon("collect", 3)}<span class="fab-label">${t("hud.collect")}</span>
         ${ready ? `<span class="badge num">${ready}</span>` : ""}
+      </button>
+      <button class="fab sell${stockQ.items ? "" : " idle"}" data-act="sellAll" title="${t("hud.sellAll")} (V)${stockQ.items ? ` · ≈ ${fmtMoney(stockQ.revenue)}` : ""}">
+        ${uiIcon("coin", 3)}<span class="fab-label">${t("hud.sell")}</span>
+        ${stockQ.items ? `<span class="badge gold num">${shortMoney(stockQ.revenue)}</span>` : ""}
       </button>
       <div class="zoom"><button class="round" data-act="zoom" data-v="1" title="Zoom + (+)">+</button><button class="round" data-act="zoom" data-v="-1" title="Zoom − (-)">−</button></div>`);
   }
@@ -700,9 +722,18 @@ export class UI {
         const picked = store.breedPick.includes(a.id);
         const adult = sim.isAdult(a);
         const busy = breedings.some((x) => x.parentA === a.id || x.parentB === a.id);
-        return `<li class="${picked ? "picked" : ""}">
-          ${adult && !busy ? `<button class="pick" data-act="pick" data-id="${a.id}" title="${t("insp.breed")}">${picked ? "☑" : "☐"}</button>` : `<span class="pick muted">${busy ? "♥" : "·"}</span>`}
-          <a data-act="selectAnimal" data-id="${a.id}">${spriteHTML(a.varietyId, 2)}<span><b>${esc(a.name)}</b><br><small>${esc(v.displayName)}${adult ? "" : " · jeune"}</small></span></a>
+        const resting = adult && !busy && a.breedCooldownUntil > sim.state.tick;
+        const grow = adult ? 1 : 1 - (a.adultAtTick - sim.state.tick) / Math.max(1, sim.cat.speciesOf(a.varietyId).growSeconds * sim.tps);
+        const tag = busy
+          ? `<span class="atag love">♥ ${t("insp.tagBreeding")}</span>`
+          : !adult
+            ? `<span class="atag baby">${t("insp.tagBaby")} ${bar(Math.max(0, Math.min(1, grow)), "grow")}</span>`
+            : resting
+              ? `<span class="atag rest">${t("insp.tagRest", { secs: secs(a.breedCooldownUntil - sim.state.tick, sim.tps) })}</span>`
+              : "";
+        return `<li class="${picked ? "picked" : ""}${adult ? "" : " young"}">
+          ${adult && !busy && !resting ? `<button class="pick" data-act="pick" data-id="${a.id}" title="${t("insp.breed")}">${picked ? "♥" : "♡"}</button>` : `<span class="pick muted">${busy ? "♥" : "·"}</span>`}
+          <a data-act="selectAnimal" data-id="${a.id}">${spriteHTML(a.varietyId, adult ? 2 : 1.5)}<span><b>${esc(a.name)}</b><br><small>${esc(v.displayName)}</small>${tag}</span></a>
           ${rarityBadge(v)}</li>`;
       })
       .join("");
@@ -720,20 +751,41 @@ export class UI {
           return `<li>${rarityBadge(o.variety)} ${varietyName(o.variety, found)} <b>${fmtPct(o.chance)}</b></li>`;
         })
         .join("");
+      const ay = sim.state.animals[y];
+      const parent = (an: typeof ax) =>
+        an ? `<div class="pcard">${spriteHTML(an.varietyId, 3)}<b>${esc(an.name)}</b>${rarityBadge(sim.cat.variety(an.varietyId))}</div>` : "";
+      // inherit outcome: the baby takes one parent's variety
+      const inheritCards = [...new Set([ax?.varietyId, ay?.varietyId].filter(Boolean) as string[])]
+        .map((vid) => `<div class="ocard">${spriteHTML(vid, 2)}<small>${fmtPct((1 - totalMut) / (ax?.varietyId === ay?.varietyId ? 1 : 2))}</small></div>`)
+        .join("");
+      const mutCards = odds
+        .map((o) => {
+          const found = !!sim.state.encyclopedia[o.variety.id]?.discovered;
+          return `<div class="ocard mut tier-${o.variety.tier}" title="${esc(found ? o.variety.displayName : "???")}">${spriteHTML(o.variety.id, 2, { silhouette: !found })}<small>${fmtPct(o.chance)}</small></div>`;
+        })
+        .join("");
       breedBox = `<div class="breed">
-        <div class="sub">${t("insp.breedOdds")}</div>
+        <div class="couple">${parent(ax)}<div class="bigheart">♥</div>${parent(ay)}</div>
+        <div class="arrow">▼ ${t("insp.babyCould")}</div>
+        <div class="outcomes">${inheritCards}${mutCards}</div>
         <ul class="odds">${oddsHtml}<li class="muted">${t("insp.inherit")} : ${fmtPct(1 - totalMut)}</li></ul>
-        ${can.ok ? `<button class="primary" data-act="breed">${t("insp.breedStart", { fee: can.value, secs: Math.round((sp?.breedSeconds ?? 0) * sim.effects.breedTimeMult) })}</button>` : `<div class="err">${t(can.error, can.params)}</div>`}
+        ${can.ok ? `<button class="primary" data-act="breed">♥ ${t("insp.breedStart", { fee: can.value, secs: Math.round((sp?.breedSeconds ?? 0) * sim.effects.breedTimeMult) })}</button>` : `<div class="err">${t(can.error, can.params)}</div>`}
       </div>`;
-    } else if (animals.filter((a) => sim.isAdult(a)).length >= 2) {
-      breedBox = `<div class="muted small">${t("insp.breedPick")}</div>`;
+    } else if (animals.filter((a) => sim.isAdult(a) && a.breedCooldownUntil <= sim.state.tick && !breedings.some((x) => x.parentA === a.id || x.parentB === a.id)).length >= 2) {
+      breedBox = `<div class="breed hint">
+        <div class="steps"><span><b>1</b> ${t("insp.step1")}</span><span><b>2</b> ${t("insp.step2")}</span><span><b>3</b> ${t("insp.step3")}</span></div>
+        ${store.breedPick.length === 1 ? `<div class="small">${t("insp.pickOneMore")}</div>` : ""}
+      </div>`;
     }
     const bl = breedings
       .map((br) => {
         const a = sim.state.animals[br.parentA];
         const c = sim.state.animals[br.parentB];
         const frac = (sim.state.tick - br.startTick) / (br.endTick - br.startTick);
-        return `<div class="breeding">♥ ${esc(a?.name ?? "?")} × ${esc(c?.name ?? "?")} ${bar(frac, "love")} ${secs(br.endTick - sim.state.tick, sim.tps)} s</div>`;
+        return `<div class="breeding">
+          ${a ? spriteHTML(a.varietyId, 2) : ""}<span class="bh">♥</span>${c ? spriteHTML(c.varietyId, 2) : ""}
+          <div class="bprog"><small>${esc(a?.name ?? "?")} × ${esc(c?.name ?? "?")}</small>${bar(frac, "love")}</div>
+          <b class="bsecs">${t("insp.babyIn", { secs: secs(br.endTick - sim.state.tick, sim.tps) })}</b></div>`;
       })
       .join("");
     return `<div>${t("insp.capacity", { used: sim.usedSlots(b.id), cap: sim.capacityOf(b) })} · ${t("insp.rate", { n: sim.ratePerMinute(b) })}</div>

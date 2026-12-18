@@ -145,3 +145,10 @@ Commands run and observed results:
 - `npm run screenshots` — 10 screenshots (new `10-new-species.png`), UI smoke test passed, no console errors.
 - `npm run balance -- --days 120 --seeds 12` — casual 310 k, breeder 66 k (blue on 11/12 seeds), industrial 65 k; see BALANCING.md iterations 10–12.
 - Played in the browser pane with real clicks: bought a quail and a turkey at the coop shop, collected 10 quail eggs + feathers after 2 in-game minutes, sold 11 quail eggs (+36 ¢). Showcase farm, research panel (3 new nodes) and encyclopedia (115 entries) checked, no console errors.
+
+## 0.5 — map colours, readable breeding, sell all (2026-12-18)
+
+- `npx tsc --noEmit` clean; `npm test` 68 passed (new: sell all matches its quote); `npm run build` OK; `npm run screenshots` 10 screenshots, smoke test passed, no console errors.
+- Played with real clicks: picked two hens in the coop window (couple card, baby odds with a silhouette for the undiscovered mutation), started breeding (parents met under the heart, "en amour" tags, progress bar), saw the birth ("Bébé ! Leghorn" label, chick between the parents with its growth bar). Collected, then Vendre → confirmation "21 ressources … environ 127 ¢" → money 394 → 521 (+127, as quoted), stock 0.
+- Checked a building placed on a tree hides it. Map change is visual only: ground buildability and the balance numbers are unchanged.
+- Bugs found while playing and fixed: the Vendre button covered the bottom of the inspector (inspector now stops above the round buttons); the 3-step breeding guide showed while only one adult was free.

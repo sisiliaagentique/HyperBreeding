@@ -89,6 +89,8 @@ Every sprite is **generated from code** in `tools/art/` and written to
   tools/art/preview/new-animals.ts out.png <firstSpeciesId>` and
   `tools/art/preview/items.png`.
 
+- 0.5: ground palette `G` in `world.ts` (brighter grass, meadow, ponds, tracks), decor kinds 7–10 (flowers, bush, mushrooms, water lily) and `treeSprite()` (oak, pine, apple, birch, 32×40, bottom-anchored; preview `tools/art/preview/trees.png`).
+
 - `ui-icons.ts` — the 18 HUD/dock icons (coin, crate, book, sun, moon, tools…),
   drawn by hand as flat colour regions and shaded by code.
 

@@ -36,6 +36,8 @@ export interface MapInfo {
   ground: Uint8Array;
   /** decoration index per tile (0 = none), purely visual */
   decor: Uint8Array;
+  /** trees, purely visual (hidden under buildings), sorted top to bottom */
+  trees: { x: number; y: number; kind: number }[];
 }
 
 function smoothNoise(x: number, y: number, seed: number, scale: number): number {
@@ -59,6 +61,7 @@ export function generateMap(seed: number, parcelsX: number, parcelsY: number, pa
   const height = parcelsY * parcelSize;
   const ground = new Uint8Array(width * height);
   const decor = new Uint8Array(width * height);
+  const trees: { x: number; y: number; kind: number }[] = [];
   const [spx, spy] = startParcel;
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
@@ -71,8 +74,8 @@ export function generateMap(seed: number, parcelsX: number, parcelsY: number, pa
       let g: Ground;
       if (!inStart && wet > 0.78) g = Ground.Water;
       else if (!inStart && wet > 0.72) g = Ground.Mud;
-      else if (n < 0.3) g = Ground.Dirt;
-      else if (n < 0.42) g = Ground.DeadGrass;
+      else if (n < 0.2) g = Ground.Dirt;
+      else if (n < 0.34) g = Ground.DeadGrass;
       else if (n > 0.8) g = Ground.Gravel;
       else g = Ground.Grass;
       // service roads along parcel borders
@@ -83,11 +86,22 @@ export function generateMap(seed: number, parcelsX: number, parcelsY: number, pa
       if (inStart && lx >= 3 && lx <= 12 && ly >= 3 && ly <= 12) g = Ground.Concrete;
       ground[i] = g;
       const h = hash2(x, y, seed ^ 0x1234567);
-      if (g === Ground.Grass || g === Ground.DeadGrass) decor[i] = h < 0.06 ? 1 + Math.floor(h * 1000) % 4 : 0;
-      else if (g === Ground.Dirt || g === Ground.Gravel) decor[i] = h < 0.03 ? 5 + Math.floor(h * 1000) % 2 : 0;
+      // decor kinds: 1 tuft, 2 red/yellow flowers, 3 can, 4 stone, 5 scrap, 6 tyre, 7 pink flowers, 8 bush, 9 mushrooms, 10 lily
+      const GRASS_DECOR = [1, 1, 2, 2, 7, 7, 8, 4, 9, 1, 2, 7];
+      if (g === Ground.Grass || g === Ground.DeadGrass) decor[i] = h < 0.11 ? GRASS_DECOR[Math.floor(h * 10007) % GRASS_DECOR.length] : 0;
+      else if (g === Ground.Dirt || g === Ground.Gravel) decor[i] = h < 0.03 ? [5, 6, 4, 3][Math.floor(h * 1000) % 4] : 0;
+      else if (g === Ground.Water) decor[i] = h < 0.07 ? 10 : 0;
+      // trees: groves from low-frequency noise, never on tracks or the start yard
+      const grove = smoothNoise(x, y, seed ^ 0x7f4a7c15, 7);
+      const th = hash2(x, y, seed ^ 0x3c6ef372);
+      const yard = inStart && lx >= 2 && lx <= 13 && ly >= 2 && ly <= 13;
+      if ((g === Ground.Grass || g === Ground.DeadGrass) && !yard && lx > 0 && ly > 0 && (grove > 0.62 ? th < 0.22 : th < 0.012)) {
+        trees.push({ x, y, kind: Math.floor(hash2(x, y, seed ^ 0x2b) * 4) });
+        decor[i] = 0;
+      }
     }
   }
-  return { width, height, parcelSize, parcelsX, parcelsY, startParcel, ground, decor };
+  return { width, height, parcelSize, parcelsX, parcelsY, startParcel, ground, decor, trees };
 }
 
 export const parcelKey = (px: number, py: number) => `${px},${py}`;

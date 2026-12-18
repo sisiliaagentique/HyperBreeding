@@ -7,7 +7,7 @@ import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { PixelCanvas, drawMatrix } from "./pixel";
 import { renderAnimalFrame } from "./animals";
-import { buildingSprite, conveyorFrame, decorTile, groundTile, T } from "./world";
+import { DECOR_KINDS, TREE_H, TREE_KINDS, TREE_W, buildingSprite, conveyorFrame, decorTile, groundTile, treeSprite, T } from "./world";
 import { UI_ICONS, shadeIcon } from "./ui-icons";
 import varieties from "../../data/varieties/varieties.json";
 import species from "../../data/species/species.json";
@@ -35,9 +35,13 @@ async function main() {
   for (let type = 0; type < 8; type++) for (let v = 0; v < 4; v++) ground.blit(groundTile(type, v), v * T, type * T);
   ground.save(join(OUT, "tiles", "ground.png"));
 
-  const decor = new PixelCanvas(T * 7, T);
-  for (let k = 1; k <= 6; k++) decor.blit(decorTile(k), k * T, 0);
+  const decor = new PixelCanvas(T * (DECOR_KINDS + 1), T);
+  for (let k = 1; k <= DECOR_KINDS; k++) decor.blit(decorTile(k), k * T, 0);
   decor.save(join(OUT, "tiles", "decor.png"));
+  const trees = new PixelCanvas(TREE_W * TREE_KINDS, TREE_H);
+  for (let k = 0; k < TREE_KINDS; k++) trees.blit(treeSprite(k), k * TREE_W, 0);
+  trees.save(join(OUT, "tiles", "trees.png"));
+  trees.scaled(4).save(join(ROOT, "tools", "art", "preview", "trees.png"));
 
   // ── buildings ──
   const bmeta: Record<string, { w: number; h: number }> = {};
@@ -86,7 +90,7 @@ async function main() {
 
   writeFileSync(
     join(OUT, "manifest.json"),
-    JSON.stringify({ tile: T, animals: { frames: 2, rows }, buildings: bmeta, items: iconIndex, ui: uiIndex, decorCount: 7 }, null, 1),
+    JSON.stringify({ tile: T, animals: { frames: 2, rows }, buildings: bmeta, items: iconIndex, ui: uiIndex, decorCount: DECOR_KINDS + 1, tree: { w: TREE_W, h: TREE_H, kinds: TREE_KINDS } }, null, 1),
   );
 
   // ── contact sheet for docs ──

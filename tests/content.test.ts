@@ -196,3 +196,22 @@ describe("content 0.4", () => {
     expect(chicken / total).toBeLessThan(0.8);
   });
 });
+
+describe("sell all (0.5)", () => {
+  it("sells every stored resource and matches the quote", () => {
+    const sim = newSim();
+    sim.state.inventory.egg = 30;
+    sim.state.inventory.wool = 4;
+    const q = sim.sellAllQuote();
+    expect(q.items).toBe(34);
+    const before = sim.state.money;
+    const r = sim.sellAll();
+    if (!r.ok) throw new Error(r.error);
+    expect(r.value.items).toBe(34);
+    expect(r.value.revenue).toBeGreaterThan(0);
+    expect(Math.abs(r.value.revenue - q.revenue)).toBeLessThanOrEqual(2);
+    expect(sim.state.money - before).toBe(r.value.revenue);
+    expect(Object.keys(sim.state.inventory).length).toBe(0);
+    expect(sim.sellAll().ok).toBe(false);
+  });
+});

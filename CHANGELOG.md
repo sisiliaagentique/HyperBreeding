@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.5.0 — 2026-12-18
+
+### Changed
+- Map: brighter countryside around the yards — green grass with flowers,
+  golden meadows, warm farm tracks, blue ponds with water lilies, less bare
+  dirt; new decor (flower patches, berry bushes, mushrooms).
+- Breeding is now readable on the farm and in the enclosure window:
+  - the two parents walk to each other and wait side by side under a beating
+    heart with a pink progress bar;
+  - the baby appears between its parents with a "Bébé !" (or "Mutation !")
+    label in its rarity colour, and carries a green growth bar until adult;
+  - the enclosure window shows the couple as two cards joined by a heart,
+    then the babies it can give (inherited variety and every mutation, with
+    odds, undiscovered ones as silhouettes); a 3-step guide when two adults
+    are free; tags on each animal (in love, Baby + growth, Resting).
+
+### Added
+- Trees (oak, pine, apple tree, birch) in groves; purely decorative, a
+  building placed on one clears it with a puff of leaves.
+- "Vendre" round button above "Collecter" (shortcut V): sells every stored
+  resource at the market after a confirmation showing the estimated total;
+  its badge shows that estimate.
+
 ## 0.4.0 — 2026-12-18
 
 ### Added
