@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.0 — 2026-12-18
+
+### Changed
+- Research is now a tree instead of a flat grid: five branches (Husbandry,
+  Genetics and lab, Fauna, Processing, Logistics and trade), read left to
+  right by prerequisite depth, with curved links between each research and
+  what it unlocks. Links are grey and dotted while locked, gold when the
+  next step is available, green once bought. Each branch shows how much of
+  it is done, and the panel header shows the total (for example 11/24).
+
 ## 0.8.1 — 2026-12-18
 
 ### Changed

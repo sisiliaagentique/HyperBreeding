@@ -184,3 +184,9 @@ Commands run and observed results:
 - 7 hand-drawn UI icons added to `tools/art/ui-icons.ts`; `npm run sprites` → 54 item icons, UI sheet rebuilt.
 - `npx tsc --noEmit` clean; `npm test` 80 passed; `npm run build` OK; `npm run screenshots` OK, no console errors.
 - Browser pane: Research panel, 24 cards, 0 without a picture, 0 broken images; bought "Rayonnages" by a real click (5000 → 4550), card turned green with a check.
+
+## 0.9 — research tree (2026-12-18)
+
+- `npx tsc --noEmit` clean; `npm test` 80 passed; `npm run build` OK; `npm run screenshots` OK, no console errors.
+- Browser pane (showcase farm, never saved): 24 nodes, 0 overlapping, 0 overflowing; links 8 open / 5 done / 1 locked match the research state. Bought "Génétique appliquée II" by a real click (12 480 → 7 480), node and link turned green, header 10/24 → 11/24. At 420 px wide the tree scrolls sideways.
+- Found while checking: long descriptions ran under the buy button; clamped to two lines (full text in the tooltip).

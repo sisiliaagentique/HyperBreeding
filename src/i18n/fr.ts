@@ -340,4 +340,10 @@ export const fr: Record<string, string> = {
   "market.emptyStock": "Entrepôt vide : collectez vos enclos pour avoir quelque chose à vendre.",
   "market.board": "Cours du marché",
   "rg.found": "{n}/{total} découvertes",
+  "research.treeHelp": "Chaque branche se lit de gauche à droite : une recherche se débloque quand celles qui y mènent sont acquises.",
+  "research.branch.husbandry": "Élevage",
+  "research.branch.genetics": "Génétique et labo",
+  "research.branch.fauna": "Faune",
+  "research.branch.processing": "Transformation",
+  "research.branch.logistics": "Logistique et commerce",
 };

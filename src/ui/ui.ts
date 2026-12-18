@@ -41,6 +41,18 @@ function gameDuration(ticks: number, ticksPerDay: number): string {
   return d > 0 ? `${d} j ${h} h` : `${h} h`;
 }
 
+
+/** research tree branches (rows of the tree), top to bottom */
+const RESEARCH_BRANCHES = ["husbandry", "genetics", "fauna", "processing", "logistics"] as const;
+const RESEARCH_BRANCH: Record<string, (typeof RESEARCH_BRANCHES)[number]> = {
+  husbandry: "husbandry", productivity: "husbandry", microlivestock: "husbandry",
+  genetics_1: "genetics", genetics_2: "genetics", biolab: "genetics", sericulture: "genetics", bioengineering: "genetics", bioengineering_2: "genetics",
+  exotic_fauna: "fauna", aviary: "fauna", tundra: "fauna", andes: "fauna", tropics: "fauna",
+  dairy_processing: "processing", meat_processing: "processing", textile: "processing", down_processing: "processing", biogas: "processing",
+  automation_1: "logistics", logistics_2: "logistics", auto_shipping: "logistics", storage_2: "logistics", merchant_network: "logistics",
+};
+const RESEARCH_BRANCH_ICON: Record<string, string> = { husbandry: "animals", genetics: "dna", fauna: "parcel", processing: "production", logistics: "crate" };
+
 export class UI {
   private panel: PanelId = null;
   private shopTab: "coop" | "merchant" | "auction" | "dock" = "coop";
@@ -1065,23 +1077,88 @@ export class UI {
 
   private researchPanel(): string {
     const sim = this.sim;
-    const cards = [...sim.cat.research.values()]
-      .sort((a, b) => a.prerequisites.length - b.prerequisites.length || a.cost - b.cost)
+    const all = [...sim.cat.research.values()];
+    const byId = new Map(all.map((r) => [r.id, r]));
+    // depth = longest prerequisite chain → column of the tree
+    const depthMemo = new Map<string, number>();
+    const depth = (id: string): number => {
+      if (depthMemo.has(id)) return depthMemo.get(id)!;
+      const r = byId.get(id)!;
+      const d = r.prerequisites.length ? 1 + Math.max(...r.prerequisites.map(depth)) : 0;
+      depthMemo.set(id, d);
+      return d;
+    };
+    // lay out each branch: a child takes the row of its first parent in the same branch when free
+    const W = 196, H = 176, COL = W + 44, ROW = H + 14, HEAD = 34, LANE_GAP = 16, PAD = 10;
+    const pos = new Map<string, { x: number; y: number }>();
+    const lanes: { id: string; y: number; h: number; done: number; total: number }[] = [];
+    let y = PAD;
+    for (const lane of RESEARCH_BRANCHES) {
+      const nodes = all
+        .filter((r) => (RESEARCH_BRANCH[r.id] ?? "logistics") === lane)
+        .sort((a, b) => depth(a.id) - depth(b.id) || a.cost - b.cost);
+      if (!nodes.length) continue;
+      const taken = new Set<string>();
+      const row = new Map<string, number>();
+      for (const r of nodes) {
+        const c = depth(r.id);
+        const parent = r.prerequisites.find((p) => row.has(p));
+        let rr = parent ? row.get(parent)! : 0;
+        while (taken.has(`${c}:${rr}`)) rr++;
+        taken.add(`${c}:${rr}`);
+        row.set(r.id, rr);
+      }
+      const rows = Math.max(...row.values()) + 1;
+      for (const r of nodes) pos.set(r.id, { x: PAD + depth(r.id) * COL, y: y + HEAD + row.get(r.id)! * ROW });
+      lanes.push({ id: lane, y, h: HEAD + rows * ROW - 14, done: nodes.filter((r) => sim.state.research.includes(r.id)).length, total: nodes.length });
+      y += HEAD + rows * ROW - 14 + LANE_GAP;
+    }
+    const width = PAD * 2 + (Math.max(...all.map((r) => depth(r.id))) + 1) * COL - 44;
+    const height = y - LANE_GAP + PAD;
+    const stateOf = (id: string) => {
+      const r = byId.get(id)!;
+      if (sim.state.research.includes(id)) return "done";
+      if (r.prerequisites.some((p) => !sim.state.research.includes(p))) return "locked";
+      return sim.canResearch(id).ok ? "ready" : "poor";
+    };
+    // links: parent's right edge → child's left edge
+    const links = all
+      .flatMap((r) =>
+        r.prerequisites.map((p) => {
+          const a = pos.get(p), b = pos.get(r.id);
+          if (!a || !b) return "";
+          const x1 = a.x + W, y1 = a.y + H / 2, x2 = b.x, y2 = b.y + H / 2, mx = (x1 + x2) / 2;
+          const st = sim.state.research.includes(r.id) ? "done" : sim.state.research.includes(p) ? "open" : "locked";
+          return `<path class="rt-link ${st}" d="M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2 - 6} ${y2}"/><circle class="rt-dot ${st}" cx="${x2 - 4}" cy="${y2}" r="4"/>`;
+        }),
+      )
+      .join("");
+    const lanesHTML = lanes
+      .map((l) => `<div class="rt-lane" style="top:${l.y}px;height:${l.h}px"><span class="rt-lane-name">${uiIcon(RESEARCH_BRANCH_ICON[l.id], 1)} ${t(`research.branch.${l.id}`)}</span><span class="rt-lane-count num">${l.done}/${l.total}</span></div>`)
+      .join("");
+    const nodes = all
       .map((r) => {
-        const done = sim.state.research.includes(r.id);
-        const can = sim.canResearch(r.id);
-        const missing = r.prerequisites.filter((p) => !sim.state.research.includes(p));
-        const state = done ? "done" : missing.length ? "locked" : can.ok ? "ready" : "poor";
-        return `<div class="rcard ${state}">
-          <div class="rc-art">${this.researchArt(r)}${done ? `<span class="rc-check">✔</span>` : ""}</div>
-          <b>${esc(r.name)}</b>
-          <p>${esc(r.description)}</p>
-          ${r.prerequisites.length ? `<small class="${missing.length ? "warn" : "muted"}">${t("research.requires", { list: r.prerequisites.map((p) => sim.cat.res(p).name).join(", ") })}</small>` : ""}
-          ${done ? `<span class="badge">✔ ${t("research.done")}</span>` : `<button class="${state === "ready" ? "primary" : ""}" data-act="research" data-id="${r.id}" ${missing.length ? "disabled" : ""}>${t("research.buy", { price: fmtNum(r.cost) })}</button>`}
-        </div>`;
+        const p = pos.get(r.id)!;
+        const st = stateOf(r.id);
+        const missing = r.prerequisites.filter((q) => !sim.state.research.includes(q));
+        const foot =
+          st === "done"
+            ? `<span class="badge">✔ ${t("research.done")}</span>`
+            : st === "locked"
+              ? `<small class="warn">🔒 ${t("research.requires", { list: missing.map((q) => sim.cat.res(q).name).join(", ") })}</small>`
+              : `<button class="price ${st === "ready" ? "primary" : "poor"}" data-act="research" data-id="${r.id}">${uiIcon("coin", 1)} ${fmtNum(r.cost)}</button>`;
+        return `<div class="rt-node ${st}" style="left:${p.x}px;top:${p.y}px;width:${W}px;height:${H}px" title="${esc(r.description)}">
+          <div class="rc-art">${this.researchArt(r)}${st === "done" ? `<span class="rc-check">✔</span>` : ""}</div>
+          <b class="rt-name">${esc(r.name)}</b><p>${esc(r.description)}</p>${foot}</div>`;
       })
       .join("");
-    return this.frame(t("research.title"), `<div class="rgrid">${cards}</div>`, this.moneyPill());
+    const doneN = sim.state.research.length;
+    return this.frame(
+      t("research.title"),
+      `<p class="muted small rt-help">${t("research.treeHelp")}</p>
+       <div class="rt-scroll"><div class="rtree" style="width:${width}px;height:${height}px">${lanesHTML}<svg class="rt-links" width="${width}" height="${height}">${links}</svg>${nodes}</div></div>`,
+      `<span class="money-pill rt-progress">${uiIcon("research", 1)}<b class="num">${doneN}<small>/${all.length}</small></b></span>${this.moneyPill()}`,
+    );
   }
 
   /** picture for a research card: the building it unlocks, the animals it brings, or an effect icon */

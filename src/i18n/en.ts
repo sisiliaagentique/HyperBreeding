@@ -100,4 +100,10 @@ export const en: Record<string, string> = {
   "market.emptyStock": "Empty warehouse: collect your enclosures to have something to sell.",
   "market.board": "Market prices",
   "rg.found": "{n}/{total} discovered",
+  "research.treeHelp": "Each branch reads left to right: a research unlocks once the ones leading to it are done.",
+  "research.branch.husbandry": "Husbandry",
+  "research.branch.genetics": "Genetics and lab",
+  "research.branch.fauna": "Fauna",
+  "research.branch.processing": "Processing",
+  "research.branch.logistics": "Logistics and trade",
 };
