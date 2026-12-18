@@ -52,7 +52,7 @@ const STRATEGIES: Strategy[] = [
     expand: true,
     breed: false,
     industry: false,
-    research: ["husbandry", "storage_2", "productivity"],
+    research: ["husbandry", "storage_2", "productivity", "troughs", "vet_care", "coop_heating", "pen_pasture", "quality_label", "productivity_2"],
   },
   {
     id: "breeder",
@@ -61,7 +61,7 @@ const STRATEGIES: Strategy[] = [
     expand: true,
     breed: true,
     industry: false,
-    research: ["genetics_1", "husbandry", "merchant_network", "exotic_fauna", "genetics_2", "productivity", "biolab"],
+    research: ["genetics_1", "husbandry", "fertility", "nursery", "merchant_network", "exotic_fauna", "genetics_2", "productivity", "biolab", "genetics_3"],
   },
   {
     id: "industrial",
@@ -70,7 +70,7 @@ const STRATEGIES: Strategy[] = [
     expand: true,
     breed: false,
     industry: true,
-    research: ["automation_1", "auto_shipping", "husbandry", "storage_2", "logistics_2", "productivity"],
+    research: ["automation_1", "auto_shipping", "husbandry", "storage_2", "logistics_2", "productivity", "storage_3", "troughs", "vet_care", "productivity_2"],
   },
 ];
 

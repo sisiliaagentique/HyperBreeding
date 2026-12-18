@@ -345,7 +345,8 @@ export const fr: Record<string, string> = {
   "research.branch.genetics": "Génétique et labo",
   "research.branch.fauna": "Faune",
   "research.branch.processing": "Transformation",
-  "research.branch.logistics": "Logistique et commerce",
+  "research.branch.logistics": "Logistique",
+  "research.branch.trade": "Commerce",
   "insp.lineage": "Lignée",
   "insp.lineageGen": "Génération {n}",
   "insp.pureLine": "Lignée pure",
@@ -397,4 +398,5 @@ export const fr: Record<string, string> = {
   "shop.catalogInfo": "· la race de départ de chaque espèce débloquée, toujours en stock (plus chère que chez le marchand)",
   "shop.catalogEmpty": "Rien ici pour l'instant : débloquez des espèces dans Recherche.",
   "shop.all": "Toutes",
+  "research.readyHint": "Une recherche est achetable ici",
 };

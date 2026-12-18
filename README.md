@@ -80,7 +80,7 @@ npm run dev        # http://localhost:5178
   yesterday's net, stock with its cap, collection), a bottom dock of pixel
   icons, a big round *Collecter* button with a badge, stroked numbers, candy
   buttons, a build tray, objective card.
-- **24 research nodes in a tree** (five branches, prerequisite links), 7-step skippable tutorial, encyclopedia with
+- **53 research nodes in a tree** (six branches with tabs, prerequisite links; upkeep, growth, machine speed, sale price, order and per-building bonuses), 7-step skippable tutorial, encyclopedia with
   silhouettes, filters, hints and collection progress, production dashboard
   with bottlenecks.
 - **Saves** — autosave every 60 s, checksum, atomic write with backup rotation,

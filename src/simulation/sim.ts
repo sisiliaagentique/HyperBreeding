@@ -68,6 +68,28 @@ export interface Effects {
   productionMult: number;
   conveyorSpeedMult: number;
   breedTimeMult: number;
+  /** daily animal upkeep × */
+  upkeepMult: number;
+  /** production × per building habitat (coop, pen, exotic, lab) */
+  habitatProduction: Record<string, number>;
+  /** extra goods an enclosure holds before it needs collecting */
+  bufferBonus: number;
+  /** babies' growing time × */
+  growTimeMult: number;
+  /** rest between two breedings × */
+  breedCooldownMult: number;
+  /** machines craft this many times faster */
+  machineSpeedMult: number;
+  /** market sales pay × */
+  saleMult: number;
+  /** extra client orders open at once */
+  orderSlots: number;
+  /** order rewards × */
+  orderRewardMult: number;
+  /** co-op and merchant prices × */
+  shopPriceMult: number;
+  /** price when selling an animal back × */
+  animalSellMult: number;
 }
 
 export const TUTORIAL_STEPS = [
@@ -173,6 +195,17 @@ export class Sim {
       merchantOffers: 0,
       auctions: false,
       productionMult: 1,
+      upkeepMult: 1,
+      habitatProduction: {},
+      bufferBonus: 0,
+      growTimeMult: 1,
+      breedCooldownMult: 1,
+      machineSpeedMult: 1,
+      saleMult: 1,
+      orderSlots: 0,
+      orderRewardMult: 1,
+      shopPriceMult: 1,
+      animalSellMult: 1,
       conveyorSpeedMult: 1,
       breedTimeMult: 1,
     };
@@ -189,6 +222,17 @@ export class Sim {
           case "productionMult": e.productionMult *= fx.value; break;
           case "conveyorSpeedMult": e.conveyorSpeedMult *= fx.value; break;
           case "breedTimeMult": e.breedTimeMult *= fx.value; break;
+          case "upkeepMult": e.upkeepMult *= fx.value; break;
+          case "habitatProductionMult": e.habitatProduction[fx.id] = (e.habitatProduction[fx.id] ?? 1) * fx.value; break;
+          case "bufferBonus": e.bufferBonus += fx.value; break;
+          case "growTimeMult": e.growTimeMult *= fx.value; break;
+          case "breedCooldownMult": e.breedCooldownMult *= fx.value; break;
+          case "machineSpeedMult": e.machineSpeedMult *= fx.value; break;
+          case "saleMult": e.saleMult *= fx.value; break;
+          case "orderSlots": e.orderSlots += fx.value; break;
+          case "orderRewardMult": e.orderRewardMult *= fx.value; break;
+          case "shopPriceMult": e.shopPriceMult *= fx.value; break;
+          case "animalSellMult": e.animalSellMult *= fx.value; break;
         }
       }
     }
@@ -255,7 +299,7 @@ export class Sim {
       const sp = this.cat.speciesOf(a.varietyId);
       cost += this.isAdult(a) ? sp.baseUpkeep : sp.baseUpkeep / 2;
     }
-    cost = Math.round(cost);
+    cost = Math.round(cost * this.effects.upkeepMult);
     if (cost > 0) {
       if (s.money >= cost) {
         this.spend(cost);
@@ -574,7 +618,7 @@ export class Sim {
       varietyId,
       name: this.newName(),
       bornTick: this.state.tick,
-      adultAtTick: adult ? this.state.tick : this.state.tick + this.seconds(sp.growSeconds),
+      adultAtTick: adult ? this.state.tick : this.state.tick + this.seconds(this.growSeconds(sp.id)),
       enclosureId,
       condition: 1,
       progress: Object.fromEntries(sp.products.map((p) => [p.itemId, range(this.state.rng, 0, p.seconds * 0.5)])),
@@ -626,7 +670,18 @@ export class Sim {
   coopPrice(varietyId: string) {
     const bal = this.cat.balance.coop;
     const m = bal.stock.includes(varietyId) ? bal.markup : bal.catalogMarkup;
-    return Math.round(this.cat.variety(varietyId).baseValue * m);
+    return Math.round(this.cat.variety(varietyId).baseValue * m * this.effects.shopPriceMult);
+  }
+
+  /** seconds a baby of this species takes to grow up (research shortens it) */
+  growSeconds(speciesId: string): number {
+    return this.cat.sp(speciesId).growSeconds * this.effects.growTimeMult;
+  }
+
+  /** goods an enclosure (or collector) holds before it is full */
+  bufferCap(b: BuildingInstance): number {
+    const def = this.def(b);
+    return (def.buffer ?? 0) + (def.kind === "enclosure" ? this.effects.bufferBonus : 0);
   }
 
   buyFromCoop(varietyId: string, enclosureId?: string): Result<AnimalInstance> {
@@ -657,7 +712,7 @@ export class Sim {
   animalSellPrice(a: AnimalInstance): number {
     const v = this.cat.variety(a.varietyId);
     const ratio = this.cat.balance.merchant.sellRatio * (this.isAdult(a) ? 1 : 0.5);
-    return Math.max(1, Math.floor(v.baseValue * ratio));
+    return Math.max(1, Math.floor(v.baseValue * ratio * this.effects.animalSellMult));
   }
 
   private isBreeding(animalId: string) {
@@ -770,8 +825,8 @@ export class Sim {
       const enc = s.buildings[a.enclosureId];
       if (!enc) continue;
       const sp = this.cat.speciesOf(a.varietyId);
-      const mult = pm * (a.condition >= 1 ? 1 : hungry);
-      const cap = this.def(enc).buffer ?? 0;
+      const mult = pm * (this.effects.habitatProduction[sp.habitat] ?? 1) * (a.condition >= 1 ? 1 : hungry);
+      const cap = this.bufferCap(enc);
       for (const p of sp.products) {
         let prog = (a.progress[p.itemId] ?? 0) + dt * mult;
         if (prog >= p.seconds) {
@@ -856,7 +911,7 @@ export class Sim {
       if (!a || !b || !s.buildings[br.enclosureId]) continue;
       const sp = this.cat.speciesOf(a.varietyId);
       const res = rollOffspring(this.cat, s.rng, a.varietyId, b.varietyId, this.breedingMultiplier(sp.id) * this.lineageBonus(a.id, b.id));
-      const cd = this.seconds(sp.breedCooldown);
+      const cd = this.seconds(sp.breedCooldown * this.effects.breedCooldownMult);
       a.breedCooldownUntil = s.tick + cd;
       b.breedCooldownUntil = s.tick + cd;
       s.stats.breedings++;
@@ -971,14 +1026,14 @@ export class Sim {
   }
 
   quote(itemId: string, qty: number): number {
-    return Math.floor(quoteSale(this.cat.item(itemId), this.state.market[itemId], this.cat.balance.market, qty));
+    return Math.floor(quoteSale(this.cat.item(itemId), this.state.market[itemId], this.cat.balance.market, qty) * this.effects.saleMult);
   }
 
   sellItem(itemId: string, qty: number): Result<number> {
     const have = this.state.inventory[itemId] ?? 0;
     if (!Number.isInteger(qty) || qty <= 0) return fail("err.badQty");
     if (qty > have) return fail("err.notEnough");
-    const revenue = Math.floor(applySale(this.cat.item(itemId), this.state.market[itemId], this.cat.balance.market, qty));
+    const revenue = Math.floor(applySale(this.cat.item(itemId), this.state.market[itemId], this.cat.balance.market, qty) * this.effects.saleMult);
     this.state.inventory[itemId] = have - qty;
     if (this.state.inventory[itemId] === 0) delete this.state.inventory[itemId];
     this.earn(revenue, { source: "sale", itemId, qty });
@@ -1018,7 +1073,7 @@ export class Sim {
     const day = Math.floor(s.tick / this.ticksPerDay);
     if (day < bal.firstDay) return;
     let added = 0;
-    while (s.orders.length < bal.open) {
+    while (s.orders.length < bal.open + this.effects.orderSlots) {
       const o = this.makeOrder();
       if (!o) break;
       s.orders.push(o);
@@ -1050,7 +1105,7 @@ export class Sim {
     const item = this.cat.item(itemId);
     const target = Math.min(bal.maxValue, bal.baseValue + bal.valuePerDay * day) * range(r, 0.7, 1.3);
     const qty = Math.max(item.refPrice >= 100 ? 1 : 2, Math.min(80, Math.round(target / item.refPrice)));
-    const mult = (item.category === "processed" ? bal.processedBonus : bal.rawBonus) * (1 + bal.repBonus * this.reputationLevel());
+    const mult = (item.category === "processed" ? bal.processedBonus : bal.rawBonus) * (1 + bal.repBonus * this.reputationLevel()) * this.effects.orderRewardMult;
     return {
       id: `o${s.tick}-${s.stats.ordersDone}-${s.orders.length}`,
       client: int(r, 0, ORDER_CLIENTS - 1),
@@ -1171,7 +1226,7 @@ export class Sim {
       const lean = owned.size > 0 && next(s.rng) < bal.ownedSpeciesBias;
       const v = (lean ? this.pickByTier(bal.tierWeights, "merchant", owned) : null) ?? this.pickByTier(bal.tierWeights, "merchant");
       if (!v) break;
-      const price = Math.round(v.baseValue * bal.markup * range(s.rng, 0.92, 1.15));
+      const price = Math.round(v.baseValue * bal.markup * range(s.rng, 0.92, 1.15) * this.effects.shopPriceMult);
       s.merchant.offers.push({ varietyId: v.id, price, sold: false });
     }
     s.merchant.nextRefreshTick = s.tick + Math.round(bal.refreshDays * this.ticksPerDay);
@@ -1410,7 +1465,7 @@ export class Sim {
       }
       if (b.crafting) {
         b.status = "working";
-        b.progress += dt;
+        b.progress += dt * this.effects.machineSpeedMult;
         if (b.progress >= recipe.seconds) {
           for (const o of recipe.outputs) b.output[o.itemId] = (b.output[o.itemId] ?? 0) + o.qty;
           this.events.emit("crafted", { buildingId: b.id, items: Object.fromEntries(recipe.outputs.map((o) => [o.itemId, o.qty])) });

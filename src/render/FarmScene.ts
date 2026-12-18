@@ -471,7 +471,7 @@ export class FarmScene extends Phaser.Scene {
   /** Babies: a small growth bar under their feet until they are adults. */
   private drawGrowth(v: AnimalView, varietyId: string, adultAtTick: number) {
     const sim = this.sim;
-    const total = Math.max(1, sim.cat.speciesOf(varietyId).growSeconds * sim.tps);
+    const total = Math.max(1, sim.growSeconds(sim.cat.speciesOf(varietyId).id) * sim.tps);
     const frac = Phaser.Math.Clamp(1 - (adultAtTick - sim.state.tick) / total, 0, 1);
     const g = this.loveGfx;
     const w = 10;
@@ -552,7 +552,7 @@ export class FarmScene extends Phaser.Scene {
     const def = this.sim.def(b);
     const bad = ["outputFull", "blocked", "noEnclosure", "noOutput", "wrongInput"].includes(b.status);
     const wait = def.kind === "machine" && (b.status === "waitingInput" || b.status === "noRecipe") && Object.keys(b.input).length > 0;
-    const encFull = def.kind === "enclosure" && Object.values(b.buffer).reduce((a, c) => a + c, 0) >= (def.buffer ?? 0);
+    const encFull = def.kind === "enclosure" && Object.values(b.buffer).reduce((a, c) => a + c, 0) >= this.sim.bufferCap(b);
     const show = visible && (bad || wait || encFull) && def.kind !== "conveyor";
     if (!show) {
       v.status?.setVisible(false);

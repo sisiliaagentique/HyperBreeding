@@ -424,7 +424,10 @@
   "boost": 21,
   "speed": 22,
   "gavel": 23,
-  "hourglass": 24
+  "medic": 24,
+  "heart": 25,
+  "scroll": 26,
+  "hourglass": 27
  },
  "decorCount": 11,
  "tree": {

@@ -105,7 +105,8 @@ export const en: Record<string, string> = {
   "research.branch.genetics": "Genetics and lab",
   "research.branch.fauna": "Fauna",
   "research.branch.processing": "Processing",
-  "research.branch.logistics": "Logistics and trade",
+  "research.branch.logistics": "Logistics",
+  "research.branch.trade": "Trade",
   "insp.lineage": "Line",
   "insp.lineageGen": "Generation {n}",
   "insp.pureLine": "Pure line",
@@ -157,4 +158,5 @@ export const en: Record<string, string> = {
   "shop.catalogInfo": "· the starting breed of every unlocked species, always in stock (dearer than the merchant)",
   "shop.catalogEmpty": "Nothing here yet: unlock species in Research.",
   "shop.all": "All",
+  "research.readyHint": "Something here can be researched now",
 };

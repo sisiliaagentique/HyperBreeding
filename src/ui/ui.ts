@@ -43,15 +43,21 @@ function gameDuration(ticks: number, ticksPerDay: number): string {
 
 
 /** research tree branches (rows of the tree), top to bottom */
-const RESEARCH_BRANCHES = ["husbandry", "genetics", "fauna", "processing", "logistics"] as const;
+const RESEARCH_BRANCHES = ["husbandry", "genetics", "fauna", "processing", "logistics", "trade"] as const;
 const RESEARCH_BRANCH: Record<string, (typeof RESEARCH_BRANCHES)[number]> = {
   husbandry: "husbandry", productivity: "husbandry", microlivestock: "husbandry",
   genetics_1: "genetics", genetics_2: "genetics", biolab: "genetics", sericulture: "genetics", bioengineering: "genetics", bioengineering_2: "genetics",
   exotic_fauna: "fauna", aviary: "fauna", tundra: "fauna", andes: "fauna", tropics: "fauna",
   dairy_processing: "processing", meat_processing: "processing", textile: "processing", down_processing: "processing", biogas: "processing",
-  automation_1: "logistics", logistics_2: "logistics", auto_shipping: "logistics", storage_2: "logistics", merchant_network: "logistics",
+  automation_1: "logistics", logistics_2: "logistics", auto_shipping: "logistics", storage_2: "logistics", merchant_network: "trade",
+  troughs: "husbandry", troughs_2: "husbandry", husbandry_2: "husbandry", husbandry_3: "husbandry", vet_care: "husbandry", vet_clinic: "husbandry",
+  productivity_2: "husbandry", productivity_3: "husbandry", coop_heating: "husbandry", pen_pasture: "husbandry", exotic_climate: "husbandry", lab_incubators: "husbandry",
+  nursery: "genetics", nursery_2: "genetics", fertility: "genetics", genetics_3: "genetics", genetics_4: "genetics",
+  fast_motors: "processing", lean_lines: "processing", quality_label: "processing", terroir: "processing",
+  storage_3: "logistics", storage_4: "logistics", logistics_3: "logistics",
+  order_desk: "trade", loyalty: "trade", haggling: "trade", animal_broker: "trade", caravans: "trade",
 };
-const RESEARCH_BRANCH_ICON: Record<string, string> = { husbandry: "animals", genetics: "dna", fauna: "parcel", processing: "production", logistics: "crate" };
+const RESEARCH_BRANCH_ICON: Record<string, string> = { husbandry: "animals", genetics: "dna", fauna: "parcel", processing: "production", logistics: "crate", trade: "market" };
 
 export class UI {
   private panel: PanelId = null;
@@ -60,6 +66,8 @@ export class UI {
   /** animal whose family tree is shown */
   private familyOf: string | null = null;
   private coopHabitat: "" | "coop" | "pen" | "exotic" | "lab" = "";
+  /** research branch shown in the tree ("" = every branch) */
+  private researchLane = "husbandry";
   private encFilter = { species: "", tier: "", found: false, sort: "species", q: "" };
   private encDetail: string | null = null;
   private buildCat: "enclosure" | "industry" | "logistics" = "enclosure";
@@ -324,6 +332,10 @@ export class UI {
         }, true);
         break;
       }
+      case "researchLane":
+        this.researchLane = d.id ?? "";
+        this.renderPanel(true);
+        break;
       case "coopHab":
         this.coopHabitat = (d.id ?? "") as typeof this.coopHabitat;
         this.renderPanel(true);
@@ -808,7 +820,7 @@ export class UI {
         const adult = sim.isAdult(a);
         const busy = breedings.some((x) => x.parentA === a.id || x.parentB === a.id);
         const resting = adult && !busy && a.breedCooldownUntil > sim.state.tick;
-        const grow = adult ? 1 : 1 - (a.adultAtTick - sim.state.tick) / Math.max(1, sim.cat.speciesOf(a.varietyId).growSeconds * sim.tps);
+        const grow = adult ? 1 : 1 - (a.adultAtTick - sim.state.tick) / Math.max(1, sim.growSeconds(sim.cat.speciesOf(a.varietyId).id) * sim.tps);
         const tag = busy
           ? `<span class="atag love">♥ ${t("insp.tagBreeding")}</span>`
           : !adult
@@ -878,7 +890,7 @@ export class UI {
     return `<div class="encstats">
         <span class="es"><b class="num">${used}<small>/${cap}</small></b><small>${t("insp.places")}</small></span>
         <span class="es"><b class="num">${sim.ratePerMinute(b)}</b><small>${t("insp.perMin")}</small></span>
-        <span class="es stock"><span class="es-items">${this.bufferList(b.buffer)}</span><small>${t("insp.buffer")} ${stock}/${sim.def(b).buffer}</small></span>
+        <span class="es stock"><span class="es-items">${this.bufferList(b.buffer)}</span><small>${t("insp.buffer")} ${stock}/${sim.bufferCap(b)}</small></span>
         <button class="primary es-collect" data-act="collect" data-id="${b.id}" ${stock ? "" : "disabled"}>${uiIcon("collect", 1)} ${t("insp.collect")}</button>
       </div>
       ${bl ? `<div class="sub">${t("insp.inProgress")}</div>${bl}` : ""}
@@ -972,12 +984,15 @@ export class UI {
     }
     el.classList.remove("hidden");
     // a different panel or tab starts at the top (morph keeps the scroll of the old one otherwise)
-    const view = `${this.panel}:${this.panel === "market" ? this.marketTab : this.panel === "animals" ? this.shopTab : this.panel === "family" ? this.familyOf : ""}`;
+    const view = `${this.panel}:${this.panel === "market" ? this.marketTab : this.panel === "animals" ? this.shopTab : this.panel === "family" ? this.familyOf : this.panel === "research" ? this.researchLane : ""}`;
     const changed = el.dataset.view !== view;
     el.dataset.panel = this.panel;
     el.dataset.view = view;
     morph(el, html);
-    if (changed) el.querySelector(".pbody")?.scrollTo(0, 0);
+    if (changed) {
+      el.querySelector(".pbody")?.scrollTo(0, 0);
+      el.querySelector(".rt-scroll")?.scrollTo(0, 0);
+    }
     void keepFocus;
   }
 
@@ -1178,6 +1193,7 @@ export class UI {
     const lanes: { id: string; y: number; h: number; done: number; total: number }[] = [];
     let y = PAD;
     for (const lane of RESEARCH_BRANCHES) {
+      if (this.researchLane && lane !== this.researchLane) continue;
       const nodes = all
         .filter((r) => (RESEARCH_BRANCH[r.id] ?? "logistics") === lane)
         .sort((a, b) => depth(a.id) - depth(b.id) || a.cost - b.cost);
@@ -1193,11 +1209,12 @@ export class UI {
         row.set(r.id, rr);
       }
       const rows = Math.max(...row.values()) + 1;
-      for (const r of nodes) pos.set(r.id, { x: PAD + depth(r.id) * COL, y: y + HEAD + row.get(r.id)! * ROW });
+      const d0 = this.researchLane ? Math.min(...nodes.map((r) => depth(r.id))) : 0;
+      for (const r of nodes) pos.set(r.id, { x: PAD + (depth(r.id) - d0) * COL, y: y + HEAD + row.get(r.id)! * ROW });
       lanes.push({ id: lane, y, h: HEAD + rows * ROW - 14, done: nodes.filter((r) => sim.state.research.includes(r.id)).length, total: nodes.length });
       y += HEAD + rows * ROW - 14 + LANE_GAP;
     }
-    const width = PAD * 2 + (Math.max(...all.map((r) => depth(r.id))) + 1) * COL - 44;
+    const width = PAD * 2 + (Math.max(...[...pos.values()].map((p) => (p.x - PAD) / COL)) + 1) * COL - 44;
     const height = y - LANE_GAP + PAD;
     const stateOf = (id: string) => {
       const r = byId.get(id)!;
@@ -1221,6 +1238,7 @@ export class UI {
       .map((l) => `<div class="rt-lane" style="top:${l.y}px;height:${l.h}px"><span class="rt-lane-name">${uiIcon(RESEARCH_BRANCH_ICON[l.id], 1)} ${t(`research.branch.${l.id}`)}</span><span class="rt-lane-count num">${l.done}/${l.total}</span></div>`)
       .join("");
     const nodes = all
+      .filter((r) => pos.has(r.id))
       .map((r) => {
         const p = pos.get(r.id)!;
         const st = stateOf(r.id);
@@ -1239,7 +1257,15 @@ export class UI {
     const doneN = sim.state.research.length;
     return this.frame(
       t("research.title"),
-      `<p class="muted small rt-help">${t("research.treeHelp")}</p>
+      `<div class="chiprow rt-tabs">${["", ...RESEARCH_BRANCHES]
+        .map((l) => {
+          const ids = all.filter((r) => !l || (RESEARCH_BRANCH[r.id] ?? "logistics") === l);
+          const done = ids.filter((r) => sim.state.research.includes(r.id)).length;
+          const ready = ids.some((r) => stateOf(r.id) === "ready");
+          return `<button class="chipbtn ${this.researchLane === l ? "on" : ""}" data-act="researchLane" data-id="${l}">${l ? `${uiIcon(RESEARCH_BRANCH_ICON[l], 1)} ${t(`research.branch.${l}`)}` : t("shop.all")} <small>${done}/${ids.length}</small>${ready ? `<i class="rt-ready" title="${t("research.readyHint")}"></i>` : ""}</button>`;
+        })
+        .join("")}</div>
+       <p class="muted small rt-help">${t("research.treeHelp")}</p>
        <div class="rt-scroll"><div class="rtree" style="width:${width}px;height:${height}px">${lanesHTML}<svg class="rt-links" width="${width}" height="${height}">${links}</svg>${nodes}</div></div>`,
       `<span class="money-pill rt-progress">${uiIcon("research", 1)}<b class="num">${doneN}<small>/${all.length}</small></b></span>${this.moneyPill()}`,
     );
@@ -1324,10 +1350,17 @@ export class UI {
     // the most common variety of each species stands in for it
     const animals = species.slice(0, buildings.length ? 2 : 4).map((sp) => sim.cat.varietiesByRank.find((v) => v.speciesId === sp && !v.secret)).filter(Boolean);
     for (const v of animals) parts.push(spriteHTML(v!.id, buildings.length || animals.length > 3 ? 3 : 4));
+    // a building-specific bonus shows that building with a boost arrow
+    for (const e of r.effects) if (e.type === "habitatProductionMult" && e.id) parts.push(`<img class="bimg" alt="" src="assets/sprites/buildings/${e.id}.png" style="width:${Math.min(76, sim.cat.building(e.id).w * 16 * 2)}px">`, uiIcon("boost", 3));
     if (!parts.length) {
-      const icon: Record<string, string> = { storageBonus: "shelves", capacityBonus: "fence", mutationMult: "dna", breedTimeMult: "hourglass", productionMult: "boost", conveyorSpeedMult: "speed", merchantOffers: "gavel", unlockAuctions: "gavel" };
+      const icon: Record<string, string> = {
+        storageBonus: "shelves", capacityBonus: "fence", mutationMult: "dna", breedTimeMult: "hourglass", productionMult: "boost", conveyorSpeedMult: "speed",
+        merchantOffers: "gavel", unlockAuctions: "gavel", upkeepMult: "medic", bufferBonus: "collect", growTimeMult: "heart", breedCooldownMult: "heart",
+        machineSpeedMult: "production", saleMult: "coin", orderSlots: "scroll", orderRewardMult: "scroll", shopPriceMult: "coin", animalSellMult: "animals",
+      };
       const first = r.effects.map((e) => icon[e.type]).find(Boolean) ?? "research";
-      const second = r.effects.map((e) => icon[e.type]).filter(Boolean).find((x) => x !== first);
+      const extra: Record<string, string> = { growTimeMult: "hourglass", breedCooldownMult: "hourglass", machineSpeedMult: "speed", animalSellMult: "coin", orderRewardMult: "coin", shopPriceMult: "market" };
+      const second = r.effects.map((e) => icon[e.type]).filter(Boolean).find((x) => x !== first) ?? r.effects.map((e) => extra[e.type]).find(Boolean);
       parts.push(uiIcon(first, 4));
       if (second) parts.push(uiIcon(second, 3));
     }
@@ -1465,7 +1498,7 @@ export class UI {
     const bottlenecks = Object.values(sim.state.buildings)
       .filter((b) => {
         const k = sim.def(b).kind;
-        if (k === "enclosure") return Object.values(b.buffer).reduce((a, c) => a + c, 0) >= (sim.def(b).buffer ?? 0);
+        if (k === "enclosure") return Object.values(b.buffer).reduce((a, c) => a + c, 0) >= sim.bufferCap(b);
         return ["outputFull", "blocked", "noOutput", "noEnclosure", "wrongInput"].includes(b.status) && (k !== "conveyor" || b.item);
       })
       .slice(0, 12)

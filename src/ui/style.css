@@ -629,3 +629,6 @@ button.chipbtn.on { --b-top: #ffd76a; --b-bot: #e8a92c; color: var(--ink); }
 .encstats { grid-template-columns: 1fr 1fr; }
 .encstats .es.stock { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 10px; }
 .encstats .es.stock > small { margin-left: auto; }
+.rt-tabs { margin: 0 0 6px; }
+.rt-tabs .chipbtn { display: inline-flex; align-items: center; gap: 5px; position: relative; }
+.rt-ready { position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: #7dff5a; border: 2px solid var(--ink); }

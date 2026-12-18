@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.12.0 — 2026-12-18
+
+### Added
+- 29 new research nodes (53 in all), each with a real effect in the game:
+  - Husbandry: collection troughs and enclosure silos (+20 / +40 goods before
+    an enclosure is full), larger enclosures II and modular enclosures (+2 / +3
+    slots), vet care and vet clinic (upkeep −15 % each), precision nutrition
+    and precision husbandry (+15 % production each), and one +20 % production
+    bonus per building (heated coop, rotational grazing, exotic climate
+    control, lab incubators).
+  - Genetics: nursery and heated incubators (babies grow 40 % then 30 %
+    faster), fertility tracking (rest between breedings −40 %), genomics and
+    gene editing (mutation odds ×1.3 each, the second also shortens breeding).
+  - Processing: fast motors and lean lines (machines +25 % each), quality
+    label and protected origin (every market sale +5 % each).
+  - Logistics: vertical warehouse and automated silo (+300 / +600 storage),
+    magnetic belts (conveyors +50 %).
+  - Trade (new branch): order desk and loyalty contracts (more client orders
+    open at once, +15 % order rewards), haggling (co-op and merchant −10 %),
+    animal broker (+25 % when selling animals), caravans (+2 merchant offers).
+- Branch tabs above the research tree (with done/total and a green dot where
+  something can be bought now), so a branch fits on screen.
+- Three hand-drawn UI icons for research cards: vet cross, heart, order scroll.
+
+### Changed
+- The "Logistique et commerce" branch is split into "Logistique" and
+  "Commerce".
+- Balance bots also buy a few of the new nodes.
+
 ## 0.11.0 — 2026-12-18
 
 ### Added

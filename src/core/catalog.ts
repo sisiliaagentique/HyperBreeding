@@ -118,7 +118,18 @@ export type ResearchEffect =
   | { type: "unlockAuctions" }
   | { type: "productionMult"; value: number }
   | { type: "conveyorSpeedMult"; value: number }
-  | { type: "breedTimeMult"; value: number };
+  | { type: "breedTimeMult"; value: number }
+  | { type: "upkeepMult"; value: number }
+  | { type: "habitatProductionMult"; id: Habitat; value: number }
+  | { type: "bufferBonus"; value: number }
+  | { type: "growTimeMult"; value: number }
+  | { type: "breedCooldownMult"; value: number }
+  | { type: "machineSpeedMult"; value: number }
+  | { type: "saleMult"; value: number }
+  | { type: "orderSlots"; value: number }
+  | { type: "orderRewardMult"; value: number }
+  | { type: "shopPriceMult"; value: number }
+  | { type: "animalSellMult"; value: number };
 
 export interface ResearchDef {
   id: string;

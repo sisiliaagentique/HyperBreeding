@@ -563,3 +563,71 @@ describe("co-op catalogue (0.11)", () => {
     expect(sim.buyFromCoop("vigogne_soleil").ok).toBe(false);
   });
 });
+
+describe("research content (0.12)", () => {
+  const researchAll = (sim: ReturnType<typeof newSim>, id: string): void => {
+    if (sim.state.research.includes(id)) return;
+    for (const pre of cat.research.get(id)!.prerequisites) researchAll(sim, pre);
+    expect(sim.doResearch(id).ok, id).toBe(true);
+  };
+
+  it("53 research nodes, all reachable, none circular", () => {
+    expect(cat.research.size).toBe(53);
+    const sim = rich(newSim());
+    sim.state.money = 1e9;
+    for (const id of cat.research.keys()) researchAll(sim, id);
+    expect(sim.state.research.length).toBe(53);
+  });
+
+  it("upkeep, buffer, growth, cooldown and per-building production bonuses apply", () => {
+    const sim = rich(newSim());
+    const enc = enclosureOf(sim);
+    const capBefore = sim.bufferCap(enc);
+    const growBefore = sim.growSeconds("chicken");
+    researchAll(sim, "troughs");
+    researchAll(sim, "nursery");
+    researchAll(sim, "vet_care");
+    researchAll(sim, "fertility");
+    researchAll(sim, "coop_heating");
+    expect(sim.bufferCap(enc)).toBe(capBefore + 20);
+    expect(sim.growSeconds("chicken")).toBeCloseTo(growBefore * 0.6);
+    expect(sim.effects.upkeepMult).toBeCloseTo(0.85);
+    expect(sim.effects.breedCooldownMult).toBeCloseTo(0.6);
+    expect(sim.effects.habitatProduction.coop).toBeCloseTo(1.2);
+    expect(sim.effects.habitatProduction.pen).toBeUndefined();
+    // coop production really is faster: count eggs over the same time
+    const eggs = (s: ReturnType<typeof newSim>) => {
+      const b = enclosureOf(s);
+      for (const k of Object.keys(b.buffer)) delete b.buffer[k];
+      seconds(s, 200);
+      return b.buffer.egg ?? 0;
+    };
+    const plain = rich(newSim());
+    expect(eggs(sim)).toBeGreaterThan(eggs(plain));
+  });
+
+  it("sale, order, shop and animal-resale bonuses apply", () => {
+    const a = rich(newSim());
+    const b = rich(newSim());
+    researchAll(b, "quality_label");
+    researchAll(b, "haggling");
+    researchAll(b, "animal_broker");
+    researchAll(b, "loyalty");
+    expect(b.quote("egg", 10)).toBeGreaterThan(a.quote("egg", 10));
+    expect(b.coopPrice("leghorn")).toBeLessThan(a.coopPrice("leghorn"));
+    const hen = Object.values(b.state.animals)[0];
+    const henA = Object.values(a.state.animals)[0];
+    expect(b.animalSellPrice(hen)).toBeGreaterThan(a.animalSellPrice(henA));
+    expect(b.effects.orderSlots).toBe(2);
+    // order slots fill up on the next day
+    seconds(b, 120 * 3);
+    expect(b.state.orders.length).toBeLessThanOrEqual(cat.balance.orders.open + 2);
+  });
+
+  it("machine speed research stacks", () => {
+    expect(rich(newSim()).effects.machineSpeedMult).toBe(1);
+    const sim = rich(newSim());
+    researchAll(sim, "lean_lines");
+    expect(sim.effects.machineSpeedMult).toBeCloseTo(1.5625);
+  });
+});
